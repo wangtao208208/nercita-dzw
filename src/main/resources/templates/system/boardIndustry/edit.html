@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<form class="layui-form form-80" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <input id="images" name="images" type="hidden" th:value="${model.images}"/>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">标题</label>
+        <div class="layui-input-block">
+            <input id="name" name="name" th:value="${model.name}" type="text" class="layui-input" placeholder="请输入名称" lay-verify="required"/>
+        </div>
+    </div>
+    <!--图片上传-->
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">图标</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="img_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传图片</p>
+            </div>
+        </div>
+        <div class="layui-input-inline">
+            <img id="img_logo" class="upload_img" th:style="${model.images != null and model.images !='' ? '':'display: none;'}"
+                 th:src="${@system.getDownloadUrl()+model.images}" onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">是否启用</label>
+        <div class="layui-input-block">
+            <input name="isshow" type="radio" th:checked="${model.isshow eq 0}" th:value='0' th:title="启用" />
+            <input name="isshow" type="radio" th:checked="${model.isshow eq 1}"  th:value='1'th:title="禁用" />
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/boardIndustry/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+</body>
+</html>

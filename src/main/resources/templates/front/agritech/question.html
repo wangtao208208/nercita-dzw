@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+
+<!--二级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">农技<i class="fa fa-angle-right"></i>农技问答</span>
+    </div>
+    <!--当前位置 end-->
+
+    <!--二级内容背景 start-->
+    <div class="secondlevel-container-bg clearfix">
+        <div class="width1160">
+            <!--日志左侧 start-->
+            <!--二级标题 start-->
+            <div class="agrsituation2-secondlevel-container">
+                <span class="title-secondlevel-container-header">农技问答</span>
+                <span class="title-secondlevel-container-content">专业解答 农技问题</span>
+            </div>
+
+            <!--历史问答列表 start-->
+            <div class="qanda2-content-border">
+                <ul class="clearfix" id="list">
+
+                </ul>
+
+                <!--分页 start-->
+                <div id="change_page" style="text-align: center;float:none"></div>
+                <!--分页 end-->
+            </div>
+            <!--历史日志列表 end-->
+        </div>
+    </div>
+    <!--二级内容背景 end-->
+</div>
+<!--二级页面 end-->
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/agritech/question.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

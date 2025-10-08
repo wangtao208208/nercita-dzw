@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.ExpertMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.Expert">
+        <id column="Id" jdbcType="INTEGER" property="id"/>
+        <result column="Name" jdbcType="VARCHAR" property="name"/>
+        <result column="Sex" jdbcType="VARCHAR" property="sex"/>
+        <result column="IdCardNo" jdbcType="VARCHAR" property="idcardno"/>
+        <result column="photo" jdbcType="VARCHAR" property="photo"/>
+        <result column="Birthday" jdbcType="TIMESTAMP" property="birthday"/>
+        <result column="Nationality" jdbcType="VARCHAR" property="nationality"/>
+        <result column="Politics" jdbcType="VARCHAR" property="politics"/>
+        <result column="Education" jdbcType="VARCHAR" property="education"/>
+        <result column="Degree" jdbcType="VARCHAR" property="degree"/>
+        <result column="MajorType" jdbcType="VARCHAR" property="majortype"/>
+        <result column="MyAttention" jdbcType="VARCHAR" property="myattention"/>
+        <result column="Posts" jdbcType="VARCHAR" property="posts"/>
+        <result column="TecTitle" jdbcType="VARCHAR" property="tectitle"/>
+        <result column="Position" jdbcType="VARCHAR" property="position"/>
+        <result column="EmployTime" jdbcType="VARCHAR" property="employtime"/>
+        <result column="Post" jdbcType="VARCHAR" property="post"/>
+        <result column="State" jdbcType="VARCHAR" property="state"/>
+        <result column="EntryTime" jdbcType="TIMESTAMP" property="entrytime"/>
+        <result column="QuitTime" jdbcType="TIMESTAMP" property="quittime"/>
+        <result column="Industry" jdbcType="VARCHAR" property="industry"/>
+        <result column="Address" jdbcType="VARCHAR" property="address"/>
+        <result column="ZipCode" jdbcType="VARCHAR" property="zipcode"/>
+        <result column="Telephone" jdbcType="VARCHAR" property="telephone"/>
+        <result column="OfficePhone" jdbcType="VARCHAR" property="officephone"/>
+        <result column="Fax" jdbcType="VARCHAR" property="fax"/>
+        <result column="Email" jdbcType="VARCHAR" property="email"/>
+        <result column="QQ" jdbcType="VARCHAR" property="qq"/>
+        <result column="Wechat" jdbcType="VARCHAR" property="wechat"/>
+        <result column="WorkUnit" jdbcType="VARCHAR" property="workunit"/>
+        <result column="ServiceArea" jdbcType="VARCHAR" property="servicearea"/>
+        <result column="PromoteDate" jdbcType="INTEGER" property="promotedate"/>
+        <result column="TypeId" jdbcType="INTEGER" property="typeid"/>
+        <result column="OrganizationCode" jdbcType="VARCHAR" property="organizationcode"/>
+        <result column="QuesTypeId" jdbcType="INTEGER" property="questypeid"/>
+        <result column="Province" jdbcType="VARCHAR" property="province"/>
+        <result column="City" jdbcType="VARCHAR" property="city"/>
+        <result column="County" jdbcType="VARCHAR" property="county"/>
+        <result column="XzqhCode" jdbcType="INTEGER" property="xzqhcode"/>
+        <result column="Verify" jdbcType="INTEGER" property="verify"/>
+        <result column="Products" jdbcType="VARCHAR" property="products"/>
+        <result column="IDcardFront" jdbcType="VARCHAR" property="idcardfront"/>
+        <result column="IDcardBack" jdbcType="VARCHAR" property="idcardback"/>
+        <result column="backup" jdbcType="VARCHAR" property="backup"/>
+        <result column="IsImport" jdbcType="INTEGER" property="isimport"/>
+        <result column="IsIndustry" jdbcType="BIT" property="isindustry"/>
+        <result column="IsChief" jdbcType="INTEGER" property="ischief"/>
+        <result column="BoardIndustry" jdbcType="VARCHAR" property="boardindustry"/>
+        <result column="IndustryType" jdbcType="INTEGER" property="industrytype"/>
+        <result column="QuestionField" jdbcType="VARCHAR" property="questionfield"/>
+        <result column="AccountId" jdbcType="INTEGER" property="accountid"/>
+        <result column="OrgLevel" jdbcType="VARCHAR" property="orglevel"/>
+        <result column="VerifyPic" jdbcType="VARCHAR" property="verifypic"/>
+        <result column="VerifyName" jdbcType="VARCHAR" property="verifyname"/>
+        <result column="VerifyDate" jdbcType="TIMESTAMP" property="verifydate"/>
+        <result column="partitionType" jdbcType="INTEGER" property="partitiontype"/>
+        <result column="Status" jdbcType="INTEGER" property="status"/>
+        <result column="talkScore" jdbcType="REAL" property="talkscore"/>
+        <result column="ResponseSpeed" jdbcType="INTEGER" property="responsespeed"/>
+        <result column="AnswerQuality" jdbcType="REAL" property="answerquality"/>
+        <result column="AnswerNumber" jdbcType="INTEGER" property="answernumber"/>
+        <result column="answerCount" jdbcType="INTEGER" property="answercount"/>
+        <result column="videoCount" jdbcType="INTEGER" property="videocount"/>
+        <result column="evaluationCount" jdbcType="INTEGER" property="evaluationcount"/>
+        <result column="expertQuesCount" jdbcType="INTEGER" property="expertquescount"/>
+        <result column="DesFulfilment" jdbcType="LONGVARCHAR" property="desfulfilment"/>
+        <result column="DesField" jdbcType="LONGVARCHAR" property="desfield"/>
+        <result column="Description" jdbcType="LONGVARCHAR" property="description"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    Id, `Name`, Sex, IdCardNo, photo, Birthday, Nationality, Politics, Education, `Degree`, 
+    MajorType, MyAttention, Posts, TecTitle, `Position`, EmployTime, Post, `State`, EntryTime, 
+    QuitTime, Industry, Address, ZipCode, Telephone, OfficePhone, Fax, Email, QQ, Wechat, 
+    WorkUnit, ServiceArea, PromoteDate, TypeId, OrganizationCode, QuesTypeId, Province, 
+    City, County, XzqhCode, Verify, Products, IDcardFront, IDcardBack, `backup`, IsImport, 
+    IsIndustry, IsChief, BoardIndustry, IndustryType, QuestionField, AccountId, OrgLevel, 
+    VerifyPic, VerifyName, VerifyDate, partitionType, `Status`, talkScore, ResponseSpeed, 
+    AnswerQuality, AnswerNumber, answerCount, videoCount, evaluationCount, expertQuesCount,
+    DesFulfilment, DesField, Description
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from core_expert
+        where Id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from core_expert
+        where 1=1
+        <if test="typeid != null">
+            and TypeId = #{typeid,jdbcType=INTEGER}
+        </if>
+        <if test="xzqhcode != null and xzqhcode !='' ">
+            and xzqhcode = #{xzqhcode,jdbcType=VARCHAR}
+        </if>
+        <if test="name != null and name !='' ">
+            and name like concat('%',#{name,jdbcType=VARCHAR},'%')
+        </if>
+        order by id desc
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from core_expert
+        where Id in(${ids})
+    </delete>
+
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.nercita.platform.domain.Expert" useGeneratedKeys="true">
+        insert into core_expert
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">
+                `Name`,
+            </if>
+            <if test="sex != null">
+                Sex,
+            </if>
+            <if test="idcardno != null">
+                IdCardNo,
+            </if>
+            <if test="photo != null">
+                photo,
+            </if>
+            <if test="birthday != null">
+                Birthday,
+            </if>
+            <if test="nationality != null">
+                Nationality,
+            </if>
+            <if test="politics != null">
+                Politics,
+            </if>
+            <if test="education != null">
+                Education,
+            </if>
+            <if test="degree != null">
+                `Degree`,
+            </if>
+            <if test="majortype != null">
+                MajorType,
+            </if>
+            <if test="myattention != null">
+                MyAttention,
+            </if>
+            <if test="posts != null">
+                Posts,
+            </if>
+            <if test="tectitle != null">
+                TecTitle,
+            </if>
+            <if test="position != null">
+                `Position`,
+            </if>
+            <if test="employtime != null">
+                EmployTime,
+            </if>
+            <if test="post != null">
+                Post,
+            </if>
+            <if test="state != null">
+                `State`,
+            </if>
+            <if test="entrytime != null">
+                EntryTime,
+            </if>
+            <if test="quittime != null">
+                QuitTime,
+            </if>
+            <if test="industry != null">
+                Industry,
+            </if>
+            <if test="address != null">
+                Address,
+            </if>
+            <if test="zipcode != null">
+                ZipCode,
+            </if>
+            <if test="telephone != null">
+                Telephone,
+            </if>
+            <if test="officephone != null">
+                OfficePhone,
+            </if>
+            <if test="fax != null">
+                Fax,
+            </if>
+            <if test="email != null">
+                Email,
+            </if>
+            <if test="qq != null">
+                QQ,
+            </if>
+            <if test="wechat != null">
+                Wechat,
+            </if>
+            <if test="workunit != null">
+                WorkUnit,
+            </if>
+            <if test="servicearea != null">
+                ServiceArea,
+            </if>
+            <if test="promotedate != null">
+                PromoteDate,
+            </if>
+            <if test="typeid != null">
+                TypeId,
+            </if>
+            <if test="organizationcode != null">
+                OrganizationCode,
+            </if>
+            <if test="questypeid != null">
+                QuesTypeId,
+            </if>
+            <if test="province != null">
+                Province,
+            </if>
+            <if test="city != null">
+                City,
+            </if>
+            <if test="county != null">
+                County,
+            </if>
+            <if test="xzqhcode != null">
+                XzqhCode,
+            </if>
+            <if test="verify != null">
+                Verify,
+            </if>
+            <if test="products != null">
+                Products,
+            </if>
+            <if test="idcardfront != null">
+                IDcardFront,
+            </if>
+            <if test="idcardback != null">
+                IDcardBack,
+            </if>
+            <if test="backup != null">
+                `backup`,
+            </if>
+            <if test="isimport != null">
+                IsImport,
+            </if>
+            <if test="isindustry != null">
+                IsIndustry,
+            </if>
+            <if test="ischief != null">
+                IsChief,
+            </if>
+            <if test="boardindustry != null">
+                BoardIndustry,
+            </if>
+            <if test="industrytype != null">
+                IndustryType,
+            </if>
+            <if test="questionfield != null">
+                QuestionField,
+            </if>
+            <if test="accountid != null">
+                AccountId,
+            </if>
+            <if test="orglevel != null">
+                OrgLevel,
+            </if>
+            <if test="verifypic != null">
+                VerifyPic,
+            </if>
+            <if test="verifyname != null">
+                VerifyName,
+            </if>
+            <if test="verifydate != null">
+                VerifyDate,
+            </if>
+            <if test="partitiontype != null">
+                partitionType,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="talkscore != null">
+                talkScore,
+            </if>
+            <if test="responsespeed != null">
+                ResponseSpeed,
+            </if>
+            <if test="answerquality != null">
+                AnswerQuality,
+            </if>
+            <if test="answernumber != null">
+                AnswerNumber,
+            </if>
+            <if test="answercount != null">
+                answerCount,
+            </if>
+            <if test="videocount != null">
+                videoCount,
+            </if>
+            <if test="evaluationcount != null">
+                evaluationCount,
+            </if>
+            <if test="expertquescount != null">
+                expertQuesCount,
+            </if>
+            <if test="desfulfilment != null">
+                DesFulfilment,
+            </if>
+            <if test="desfield != null">
+                DesField,
+            </if>
+            <if test="description != null">
+                Description,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="sex != null">
+                #{sex,jdbcType=VARCHAR},
+            </if>
+            <if test="idcardno != null">
+                #{idcardno,jdbcType=VARCHAR},
+            </if>
+            <if test="photo != null">
+                #{photo,jdbcType=VARCHAR},
+            </if>
+            <if test="birthday != null">
+                #{birthday,jdbcType=TIMESTAMP},
+            </if>
+            <if test="nationality != null">
+                #{nationality,jdbcType=VARCHAR},
+            </if>
+            <if test="politics != null">
+                #{politics,jdbcType=VARCHAR},
+            </if>
+            <if test="education != null">
+                #{education,jdbcType=VARCHAR},
+            </if>
+            <if test="degree != null">
+                #{degree,jdbcType=VARCHAR},
+            </if>
+            <if test="majortype != null">
+                #{majortype,jdbcType=VARCHAR},
+            </if>
+            <if test="myattention != null">
+                #{myattention,jdbcType=VARCHAR},
+            </if>
+            <if test="posts != null">
+                #{posts,jdbcType=VARCHAR},
+            </if>
+            <if test="tectitle != null">
+                #{tectitle,jdbcType=VARCHAR},
+            </if>
+            <if test="position != null">
+                #{position,jdbcType=VARCHAR},
+            </if>
+            <if test="employtime != null">
+                #{employtime,jdbcType=VARCHAR},
+            </if>
+            <if test="post != null">
+                #{post,jdbcType=VARCHAR},
+            </if>
+            <if test="state != null">
+                #{state,jdbcType=VARCHAR},
+            </if>
+            <if test="entrytime != null">
+                #{entrytime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="quittime != null">
+                #{quittime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="industry != null">
+                #{industry,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="zipcode != null">
+                #{zipcode,jdbcType=VARCHAR},
+            </if>
+            <if test="telephone != null">
+                #{telephone,jdbcType=VARCHAR},
+            </if>
+            <if test="officephone != null">
+                #{officephone,jdbcType=VARCHAR},
+            </if>
+            <if test="fax != null">
+                #{fax,jdbcType=VARCHAR},
+            </if>
+            <if test="email != null">
+                #{email,jdbcType=VARCHAR},
+            </if>
+            <if test="qq != null">
+                #{qq,jdbcType=VARCHAR},
+            </if>
+            <if test="wechat != null">
+                #{wechat,jdbcType=VARCHAR},
+            </if>
+            <if test="workunit != null">
+                #{workunit,jdbcType=VARCHAR},
+            </if>
+            <if test="servicearea != null">
+                #{servicearea,jdbcType=VARCHAR},
+            </if>
+            <if test="promotedate != null">
+                #{promotedate,jdbcType=INTEGER},
+            </if>
+            <if test="typeid != null">
+                #{typeid,jdbcType=INTEGER},
+            </if>
+            <if test="organizationcode != null">
+                #{organizationcode,jdbcType=VARCHAR},
+            </if>
+            <if test="questypeid != null">
+                #{questypeid,jdbcType=INTEGER},
+            </if>
+            <if test="province != null">
+                #{province,jdbcType=VARCHAR},
+            </if>
+            <if test="city != null">
+                #{city,jdbcType=VARCHAR},
+            </if>
+            <if test="county != null">
+                #{county,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                #{xzqhcode,jdbcType=INTEGER},
+            </if>
+            <if test="verify != null">
+                #{verify,jdbcType=INTEGER},
+            </if>
+            <if test="products != null">
+                #{products,jdbcType=VARCHAR},
+            </if>
+            <if test="idcardfront != null">
+                #{idcardfront,jdbcType=VARCHAR},
+            </if>
+            <if test="idcardback != null">
+                #{idcardback,jdbcType=VARCHAR},
+            </if>
+            <if test="backup != null">
+                #{backup,jdbcType=VARCHAR},
+            </if>
+            <if test="isimport != null">
+                #{isimport,jdbcType=INTEGER},
+            </if>
+            <if test="isindustry != null">
+                #{isindustry,jdbcType=BIT},
+            </if>
+            <if test="ischief != null">
+                #{ischief,jdbcType=INTEGER},
+            </if>
+            <if test="boardindustry != null">
+                #{boardindustry,jdbcType=VARCHAR},
+            </if>
+            <if test="industrytype != null">
+                #{industrytype,jdbcType=INTEGER},
+            </if>
+            <if test="questionfield != null">
+                #{questionfield,jdbcType=VARCHAR},
+            </if>
+            <if test="accountid != null">
+                #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="orglevel != null">
+                #{orglevel,jdbcType=VARCHAR},
+            </if>
+            <if test="verifypic != null">
+                #{verifypic,jdbcType=VARCHAR},
+            </if>
+            <if test="verifyname != null">
+                #{verifyname,jdbcType=VARCHAR},
+            </if>
+            <if test="verifydate != null">
+                #{verifydate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="partitiontype != null">
+                #{partitiontype,jdbcType=INTEGER},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="talkscore != null">
+                #{talkscore,jdbcType=REAL},
+            </if>
+            <if test="responsespeed != null">
+                #{responsespeed,jdbcType=INTEGER},
+            </if>
+            <if test="answerquality != null">
+                #{answerquality,jdbcType=REAL},
+            </if>
+            <if test="answernumber != null">
+                #{answernumber,jdbcType=INTEGER},
+            </if>
+            <if test="answercount != null">
+                #{answercount,jdbcType=INTEGER},
+            </if>
+            <if test="videocount != null">
+                #{videocount,jdbcType=INTEGER},
+            </if>
+            <if test="evaluationcount != null">
+                #{evaluationcount,jdbcType=INTEGER},
+            </if>
+            <if test="expertquescount != null">
+                #{expertquescount,jdbcType=INTEGER},
+            </if>
+            <if test="desfulfilment != null">
+                #{desfulfilment,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="desfield != null">
+                #{desfield,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="description != null">
+                #{description,jdbcType=LONGVARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.Expert">
+        update core_expert
+        <set>
+            <if test="name != null">
+                `Name` = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="sex != null">
+                Sex = #{sex,jdbcType=VARCHAR},
+            </if>
+            <if test="idcardno != null">
+                IdCardNo = #{idcardno,jdbcType=VARCHAR},
+            </if>
+            <if test="photo != null">
+                photo = #{photo,jdbcType=VARCHAR},
+            </if>
+            <if test="birthday != null">
+                Birthday = #{birthday,jdbcType=TIMESTAMP},
+            </if>
+            <if test="nationality != null">
+                Nationality = #{nationality,jdbcType=VARCHAR},
+            </if>
+            <if test="politics != null">
+                Politics = #{politics,jdbcType=VARCHAR},
+            </if>
+            <if test="education != null">
+                Education = #{education,jdbcType=VARCHAR},
+            </if>
+            <if test="degree != null">
+                `Degree` = #{degree,jdbcType=VARCHAR},
+            </if>
+            <if test="majortype != null">
+                MajorType = #{majortype,jdbcType=VARCHAR},
+            </if>
+            <if test="myattention != null">
+                MyAttention = #{myattention,jdbcType=VARCHAR},
+            </if>
+            <if test="posts != null">
+                Posts = #{posts,jdbcType=VARCHAR},
+            </if>
+            <if test="tectitle != null">
+                TecTitle = #{tectitle,jdbcType=VARCHAR},
+            </if>
+            <if test="position != null">
+                `Position` = #{position,jdbcType=VARCHAR},
+            </if>
+            <if test="employtime != null">
+                EmployTime = #{employtime,jdbcType=VARCHAR},
+            </if>
+            <if test="post != null">
+                Post = #{post,jdbcType=VARCHAR},
+            </if>
+            <if test="state != null">
+                `State` = #{state,jdbcType=VARCHAR},
+            </if>
+            <if test="entrytime != null">
+                EntryTime = #{entrytime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="quittime != null">
+                QuitTime = #{quittime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="industry != null">
+                Industry = #{industry,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                Address = #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="zipcode != null">
+                ZipCode = #{zipcode,jdbcType=VARCHAR},
+            </if>
+            <if test="telephone != null">
+                Telephone = #{telephone,jdbcType=VARCHAR},
+            </if>
+            <if test="officephone != null">
+                OfficePhone = #{officephone,jdbcType=VARCHAR},
+            </if>
+            <if test="fax != null">
+                Fax = #{fax,jdbcType=VARCHAR},
+            </if>
+            <if test="email != null">
+                Email = #{email,jdbcType=VARCHAR},
+            </if>
+            <if test="qq != null">
+                QQ = #{qq,jdbcType=VARCHAR},
+            </if>
+            <if test="wechat != null">
+                Wechat = #{wechat,jdbcType=VARCHAR},
+            </if>
+            <if test="workunit != null">
+                WorkUnit = #{workunit,jdbcType=VARCHAR},
+            </if>
+            <if test="servicearea != null">
+                ServiceArea = #{servicearea,jdbcType=VARCHAR},
+            </if>
+            <if test="promotedate != null">
+                PromoteDate = #{promotedate,jdbcType=INTEGER},
+            </if>
+            <if test="typeid != null">
+                TypeId = #{typeid,jdbcType=INTEGER},
+            </if>
+            <if test="organizationcode != null">
+                OrganizationCode = #{organizationcode,jdbcType=VARCHAR},
+            </if>
+            <if test="questypeid != null">
+                QuesTypeId = #{questypeid,jdbcType=INTEGER},
+            </if>
+            <if test="province != null">
+                Province = #{province,jdbcType=VARCHAR},
+            </if>
+            <if test="city != null">
+                City = #{city,jdbcType=VARCHAR},
+            </if>
+            <if test="county != null">
+                County = #{county,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                XzqhCode = #{xzqhcode,jdbcType=INTEGER},
+            </if>
+            <if test="verify != null">
+                Verify = #{verify,jdbcType=INTEGER},
+            </if>
+            <if test="products != null">
+                Products = #{products,jdbcType=VARCHAR},
+            </if>
+            <if test="idcardfront != null">
+                IDcardFront = #{idcardfront,jdbcType=VARCHAR},
+            </if>
+            <if test="idcardback != null">
+                IDcardBack = #{idcardback,jdbcType=VARCHAR},
+            </if>
+            <if test="backup != null">
+                `backup` = #{backup,jdbcType=VARCHAR},
+            </if>
+            <if test="isimport != null">
+                IsImport = #{isimport,jdbcType=INTEGER},
+            </if>
+            <if test="isindustry != null">
+                IsIndustry = #{isindustry,jdbcType=BIT},
+            </if>
+            <if test="ischief != null">
+                IsChief = #{ischief,jdbcType=INTEGER},
+            </if>
+            <if test="boardindustry != null">
+                BoardIndustry = #{boardindustry,jdbcType=VARCHAR},
+            </if>
+            <if test="industrytype != null">
+                IndustryType = #{industrytype,jdbcType=INTEGER},
+            </if>
+            <if test="questionfield != null">
+                QuestionField = #{questionfield,jdbcType=VARCHAR},
+            </if>
+            <if test="accountid != null">
+                AccountId = #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="orglevel != null">
+                OrgLevel = #{orglevel,jdbcType=VARCHAR},
+            </if>
+            <if test="verifypic != null">
+                VerifyPic = #{verifypic,jdbcType=VARCHAR},
+            </if>
+            <if test="verifyname != null">
+                VerifyName = #{verifyname,jdbcType=VARCHAR},
+            </if>
+            <if test="verifydate != null">
+                VerifyDate = #{verifydate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="partitiontype != null">
+                partitionType = #{partitiontype,jdbcType=INTEGER},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="talkscore != null">
+                talkScore = #{talkscore,jdbcType=REAL},
+            </if>
+            <if test="responsespeed != null">
+                ResponseSpeed = #{responsespeed,jdbcType=INTEGER},
+            </if>
+            <if test="answerquality != null">
+                AnswerQuality = #{answerquality,jdbcType=REAL},
+            </if>
+            <if test="answernumber != null">
+                AnswerNumber = #{answernumber,jdbcType=INTEGER},
+            </if>
+            <if test="answercount != null">
+                answerCount = #{answercount,jdbcType=INTEGER},
+            </if>
+            <if test="videocount != null">
+                videoCount = #{videocount,jdbcType=INTEGER},
+            </if>
+            <if test="evaluationcount != null">
+                evaluationCount = #{evaluationcount,jdbcType=INTEGER},
+            </if>
+            <if test="expertquescount != null">
+                expertQuesCount = #{expertquescount,jdbcType=INTEGER},
+            </if>
+            <if test="desfulfilment != null">
+                DesFulfilment = #{desfulfilment,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="desfield != null">
+                DesField = #{desfield,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="description != null">
+                Description = #{description,jdbcType=LONGVARCHAR},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

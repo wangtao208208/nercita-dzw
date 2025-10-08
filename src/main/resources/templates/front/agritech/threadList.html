@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+
+<div class="agrtechnology-body-bg">
+    <div class="agrtechnology-border">
+        <div class="excellent-recommend-border">
+            <div class="agrtech-title" style="border-bottom: 2px #d9d9d9 double; padding-bottom: 10px;">
+                <h4>实用技术</h4>
+            </div>
+            <div class="technical-container clearfix">
+                <ul id="list_threads">
+
+                </ul>
+
+                <!--分页 start-->
+                <div id="change_page" style="text-align: center;float:none"></div>
+                <!--分页 end-->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/agritech/threadList.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

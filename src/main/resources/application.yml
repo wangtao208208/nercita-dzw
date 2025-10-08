@@ -1,0 +1,158 @@
+# 项目相关配置
+platform:
+  # 获取ip地址开关
+  addressEnabled: true
+  profile: D:/profile/
+# 开发环境配置
+server:
+  # 服务端口
+  port: 7777
+  servlet:
+    # 项目contextPath
+    context-path: /nongji
+  tomcat:
+    # tomcat的URI编码
+    uri-encoding: UTF-8
+    # tomcat最大线程数，默认为200
+    max-threads: 800
+    # Tomcat启动初始化的线程数，默认值25
+    min-spare-threads: 30
+ 
+# 日志配置
+logging:
+  level:
+    com.nercita: debug
+    org.springframework: WARN
+    org.spring.springboot.dao: debug
+
+# 用户配置
+user:
+  password:
+    # 密码错误{maxRetryCount}次锁定10分钟
+    maxRetryCount: 5
+
+# Spring配置
+spring:
+  # 模板引擎
+  thymeleaf:
+    mode: HTML
+    encoding: utf-8
+    # 禁用缓存
+    cache: false
+  # 自定义静态路径
+  resources:
+    static-locations: classpath:/public/,classpath:/static/,classpath:/platform/
+  # 资源信息
+  messages:
+    # 国际化资源文件路径
+    basename: config/i18n-messages
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  profiles: 
+    active: druid
+  # 文件上传
+  servlet:
+     multipart:
+       max-file-size:  30MB
+       max-request-size:  30MB
+  # 服务模块
+  devtools:
+    restart:
+      # 热部署开关
+      enabled: true
+  mvc:
+    log-request-details: false
+# MyBatis
+mybatis:
+    # 搜索指定包别名
+    typeAliasesPackage: com.nercita.platform
+    # 配置mapper的扫描，找到所有的mapper.xml映射文件
+    mapperLocations: classpath:mapper/**/*Mapper.xml
+    # 加载全局的配置文件
+    configLocation: classpath:config/mybatis-config.xml
+
+# PageHelper分页插件
+pagehelper: 
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql 
+
+# Shiro
+shiro:
+  user:
+    # 登录地址
+    loginUrl: /
+    # 权限认证失败地址
+    unauthorizedUrl: /unauth
+    # 首页地址
+    indexUrl: /index
+    # 验证码开关
+    captchaEnabled: true
+    # 验证码类型 math 数组计算 char 字符
+    captchaType: math
+  cookie:
+    # 设置Cookie的域名 默认空，即当前访问的域名
+    domain: 
+    # 设置cookie的有效访问路径
+    path: /
+    # 设置HttpOnly属性
+    httpOnly: true
+    # 设置Cookie的过期时间，天为单位
+    maxAge: 30
+  session:
+    # Session超时时间（默认30分钟）
+    expireTime: 30
+    # 同步session到数据库的周期（默认1分钟）
+    dbSyncPeriod: 1
+    # 相隔多久检查一次session的有效性，默认就是10分钟
+    validationInterval: 10
+
+ftp:
+  hostName:
+  port:
+  userName:
+  password:
+  rootDirectory: /
+  downloadUrl: http://njtg.nercita.org.cn/
+
+# 防止XSS攻击
+xss: 
+  # 过滤开关
+  enabled: true
+  # 排除链接（多个用逗号分隔）
+  excludes: /system/*
+  # 匹配链接
+  urlPatterns: /system/*,/monitor/*
+
+#elasticsearch:
+#  host: 127.0.0.1
+#  port: 9300
+#  triggerUrl: http://127.0.0.1:7000/public/es/trigger.shtml
+
+redis:
+  hosts: 192.168.234.131:6379
+  password:
+  maxActive: 200
+  maxIdle: 100
+  maxWait: 1000
+
+external:
+  baidu:
+    idcardUrl: https://aip.baidubce.com/rest/2.0/ocr/v1/idcard
+    tokenUrl: https://aip.baidubce.com/oauth/2.0/token
+    APIKey: 11W8oW8kPGeUhMDCY0Ht6mVV
+    SecretKey: o7AzWpFpjUIqhTsk2HuFwhnQzdz8gGtF
+
+app:
+  langchain:
+    base-url: http://127.0.0.1:7861
+    kb-name: crop_varieties
+    model: qwen:0.5b
+    temperature: 0.7
+    top-k: 3
+    score-threshold: 2.0
+    prompt-name: default
+    return-direct: false
+

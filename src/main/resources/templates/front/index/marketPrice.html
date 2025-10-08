@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+
+<!--二级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">首页<i class="fa fa-angle-right"></i>市场价格</span>
+    </div>
+    <!--当前位置 end-->
+
+    <!--二级内容背景 start-->
+    <div class="secondlevel-container-bg">
+        <!--二级标题 start-->
+        <div class="title-secondlevel-container">
+            <span class="title-secondlevel-container-header">市场价格</span>
+        </div>
+        <!--二级标题 end-->
+
+        <!--历史企业名录列表 start-->
+        <div class="companylist2-content-border clearfix">
+            <table cellspacing="0" cellpadding="0" lay-skin="line" border="0" class="layui-table">
+                <thead>
+                <tr style="background: #0067ca; border: #0067ca solid 1px;">
+                    <th data-field="city" data-key="1-0-3">
+                        <div class="layui-table-cell laytable-cell-1-0-3">
+                            <span style="color: #fff;">品种</span>
+                        </div>
+                    </th>
+                    <th data-field="city" data-key="1-0-3">
+                        <div class="layui-table-cell laytable-cell-1-0-3">
+                            <span style="color: #fff;">价格</span>
+                        </div>
+                    </th>
+                    <th data-field="city" data-key="1-0-3">
+                        <div class="layui-table-cell laytable-cell-1-0-3">
+                            <span style="color: #fff;">日期</span>
+                        </div>
+                    </th>
+                    <th data-field="city" data-key="1-0-3">
+                        <div class="layui-table-cell laytable-cell-1-0-3">
+                            <span style="color: #fff;">市场</span>
+                        </div>
+                    </th>
+                </tr>
+                </thead>
+                <tbody id="list">
+
+                </tbody>
+            </table>
+        </div>
+        <!--历史企业名录列表 end-->
+
+        <!--分页 start-->
+        <div id="change_page" style="text-align: center;float:none"></div>
+        <!--分页 end-->
+
+    </div>
+    <!--二级内容背景 end-->
+</div>
+<!--二级页面 end-->
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/index/marketPrice.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

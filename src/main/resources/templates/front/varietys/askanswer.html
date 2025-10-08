@@ -1,0 +1,190 @@
+[<title="AJAX 提交问题并接收回答">]
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8" />
+    <title>智能问答系统</title>
+    <!-- Bootstrap CSS -->
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+    <style>
+        .question-box {
+            border-left: 4px solid #007bff;
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .answer-box {
+            border-left: 4px solid #28a745;
+            background-color: #e9ffe9;
+            padding: 15px;
+            margin: 20px 0;
+        }
+         .feedback-box {
+            border-left: 4px solid #28a745;
+            background-color: #e9ffe9;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-4">
+    <h2>💬 智能问答系统</h2>
+
+    <!-- 提问表单 -->
+    <form id="questionForm">
+<!--        <div class="form-group">-->
+<!--            <label for="title">问题标题：</label>-->
+<!--            <input type="text" id="title" name="title" class="form-control" placeholder="请输入问题标题" required />-->
+<!--        </div>-->
+
+<!--        <div class="form-group">-->
+<!--            <label for="category">分类（必选）：</label>-->
+<!--            <input type="text" id="category" name="category" class="form-control" placeholder="如：向日葵、油菜、甜瓜" />-->
+<!--        </div>-->
+
+        <div class="form-group">
+            <label for="content">问题内容：</label>
+            <textarea id="content" name="content" class="form-control" rows="5"
+                      placeholder="请详细描述您的问题..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">提交并获取答案</button>
+    </form>
+
+    <form id="feedbackForm">
+        <input type="hidden" id="status" name="status" value="1"/>
+        <input type="hidden" id="id" name="id" />
+        <button type="submit" id="satisfiedBtn" style="display: none;" class="btn btn-primary">满意</button>
+        <button type="submit" id="unsatisfiedBtn" style="display: none;" class="btn btn-primary">不满意</button>
+    </form>
+
+
+    <hr />
+
+    <!-- 显示问题和答案 -->
+    <div id="qaDisplay"></div>
+</div>
+
+<!-- 引入 jQuery（若依项目中通常已有） -->
+<script th:src="@{/js/jquery.min.js}"></script>
+
+<script>
+    document.getElementById('questionForm').onsubmit = function (e) {
+        e.preventDefault(); // 阻止默认提交
+
+        //const title = $('#title').val().trim();
+        //const category = $('#category').val().trim();
+        const content = $('#content').val().trim();
+
+        if (!content) {
+            alert("请填写标题和内容！");
+            return;
+        }
+
+        // 显示用户问题（临时）
+        const qaDisplay = $('#qaDisplay');
+        qaDisplay.html(`
+            <div class="question-box">
+                <h5>📌 您的问题：</h5>
+                <p>${escapeHtml(content)}</p>
+            </div>
+            <div class="answer-box">
+                <p class="loading">⏳ 正在获取答案...</p>
+            </div>
+           <div class="feedback-box">
+            </div>
+        `);
+        var prefix = "/nongji/";
+        // 使用 AJAX 提交到后端
+        $.ajax({
+
+            url: prefix + 'question/answer',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                content: content
+            }),
+            success: function(res) {
+                if (res.code === 0) {
+                    // 替换加载状态为真实答案
+                    $('.answer-box').html(`
+                        <h5>✅ 参考回答：</h5>
+                        <p>特性特征：</p>
+                        <p style="color:green">${res.characteristics}</p>
+                         <p>栽培/养殖要点：</p>
+                         <p style="color:brue">${res.cultivationTechniques}</p>
+                         <p>适应区域：</p>
+                         <p style="color:green">${res.suitablePlantingArea}</p>
+                         <p>注意事项：</p>
+                         <p style="color:red">${res.precautions}</p>
+                   `);
+                   document.getElementById("satisfiedBtn").style.display = "block";
+                   document.getElementById("unsatisfiedBtn").style.display = "block";
+                   document.getElementById("id").value = res.id;
+
+                } else {
+                    $('.answer-box').html(`<p style="color:red">❌ 回答生成失败：${res.msg}</p>`);
+                }
+            },
+            error: function() {
+                $('.answer-box').html(`<p style="color:red">❌ 请求失败，请检查网络或服务状态。</p>`);
+            }
+        });
+
+        // 可选：清空表单
+        // this.reset();
+    };
+
+    document.getElementById('feedbackForm').onsubmit = function (e) {
+        const activeBtn = document.activeElement;
+        if (activeBtn.id === 'unsatisfiedBtn') {
+             document.getElementById("status").value="2";
+             console.log("status=2");
+        }
+        const  id = $('#id').val().trim();
+        const  status = $('#status').val().trim();
+
+        e.preventDefault(); // 阻止默认提交
+		var prefix = "/nongji/";
+        // 使用 AJAX 提交到后端
+        $.ajax({
+            url: prefix + 'question/feedback',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                id: id,
+                status: status
+            }),
+            success: function(res) {
+                if (res.code === 0) {
+                    // 替换加载状态为真实答案
+                    $('.feedback-box').html(`
+                        <h5>✅ 感谢您的反馈!</h5>
+                        <p style="color:green">${res.msg}</p>
+                   `);
+                } else {
+                    $('.feedback-box').html(`<p style="color:red">❌ 回答生成失败：${res.msg}</p>`);
+                }
+            },
+            error: function() {
+                $('.feedback-box').html(`<p style="color:red">❌ 请求失败，请检查网络或服务状态。</p>`);
+            }
+        });
+    };
+
+
+    // 防止 XSS
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+
+</body>
+</html>

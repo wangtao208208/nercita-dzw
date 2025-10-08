@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<form class="layui-form form-80" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <input id="pic" name="pics" type="hidden" th:value="${model.pics}"/>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">名称</label>
+        <div class="layui-input-block">
+            <input id="name" name="name" th:value="${model.name}" type="text" class="layui-input" placeholder="请输入名称" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">英文名称</label>
+        <div class="layui-input-block">
+            <input id="engName" name="engName" th:value="${model.engName}" type="text" class="layui-input" placeholder="请输入名称" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">类别</label>
+        <div class="layui-input-block">
+            <select name="type">
+                <option value="1" th:selected="${model.type eq '1'}">病害</option>
+                <option value="2" th:selected="${model.type eq '2'}">虫害</option>
+            </select>
+        </div>
+    </div>
+    <!--图片上传-->
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">图片</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="img_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传图片</p>
+            </div>
+        </div>
+
+
+        <div class="layui-input-inline" th:if="${model.pics ne null and model.pics ne '' and  not #strings.contains(model.pics,'http')}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" th:src="@{'/profile/'+${model.pics}} " onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+        <div class="layui-input-inline" th:if="${model.pics ne null and model.pics ne '' and    #strings.contains(model.pics,'http')}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" th:src="@{${model.pics}} " onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+        <div class="layui-input-inline" th:if="${model.pics ==null or model.pics ==''}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">症状</label>
+        <div class="layui-input-block">
+            <input id="symptoms" name="symptoms" th:value="${model.symptoms}" type="text" class="layui-input" placeholder="请输入来源" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">病原物</label>
+        <div class="layui-input-block">
+            <input id="pathogens"  name="pathogens" th:value="${model.pathogens}" type="text" class="layui-input" placeholder="请输入作者" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">发生因素</label>
+        <div class="layui-input-block">
+            <input id="driver"  name="driver" th:value="${model.driver}" type="text" class="layui-input" placeholder="请输入作者" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">防治方法</label>
+        <div class="layui-input-block">
+            <input id="prevention"  name="prevention" th:value="${model.prevention}" type="text" class="layui-input" placeholder="请输入作者" lay-verify="required"/>
+        </div>
+    </div>
+
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">内容</label>
+        <div class="layui-input-block">
+            <textarea id="description" name="description" class="layui-textarea " lay-verify="content"/>[[${model.description}]]</textarea>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/bugDisease/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+</body>
+</html>

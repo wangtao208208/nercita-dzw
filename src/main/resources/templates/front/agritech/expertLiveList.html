@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+<style>
+    .agrtech-livelist-content-border ul li .Bigbmp img{height: 180px;}
+    .agrtech-livelist-content-border ul li{float: left;
+        height: 220px;
+        width: 24.0%;
+        margin-right: 1%;
+        background: #fafafa;
+        position: relative;
+        margin-bottom: 20px;}
+    .agrtech-livelist-content-border ul li:nth-child(4n){ margin-right:0;}
+    .agrtech-livelist-content-border ul li:nth-child(2n){ margin-right:1%;}
+</style>
+<!--二级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">农技<i class="fa fa-angle-right"></i>直播课堂</span>
+    </div>
+    <!--当前位置 end-->
+
+    <!--二级内容背景 start-->
+    <div class="secondlevel-container-bg clearfix">
+        <div class="width1160">
+            <!--日志左侧 start-->
+
+            <!--历史日志列表 start-->
+            <div class="agrtech-livelist-content-border">
+                <ul class="clearfix" id="list">
+
+                </ul>
+
+                <!--分页 start-->
+                <div id="change_page" style="text-align: center;float:none"></div>
+                <!--分页 end-->
+            </div>
+            <!--历史日志列表 end-->
+        </div>
+    </div>
+    <!--二级内容背景 end-->
+</div>
+<!--二级页面 end-->
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/agritech/expertLiveList.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+<link rel="stylesheet" th:href="@{/js/player/plyr.css}">
+<script th:src="@{/js/player/plyr.js}"></script>
+</body>
+             

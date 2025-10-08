@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+
+
+<!--产品详情三级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content"><i class="fa fa-angle-right"></i><i class="fa fa-angle-right"></i>病虫害详情</span>
+    </div>
+    <!--当前位置 end-->
+
+    <!--三级内容背景 start-->
+    <div class="secondlevel-container-bg"><div class="width1160">
+        <!--三级标题 start-->
+        <div class="title-thirdtext-container">
+            <h4>病虫害详情</h4>
+        </div>
+        <!--三级标题 end-->
+        <!--产品详情内容 start-->
+        <div class="attribute3-border clearfix" style="height: fit-content !important;">
+            <div class="Bigbmp">
+
+                <img th:if="${model.pics ne null and model.pics ne '' and  not #strings.contains(model.pics,'http')}" th:src="@{'/profile/'+${model.pics}}">
+                <img th:if="${model.pics ne null and model.pics ne '' and    #strings.contains(model.pics,'http')}" th:src="${model.pics}">
+
+
+            </div>
+            <h4>[[${model.name}]]</h4>
+            <div class="price"><label >症状：</label><span  >[[${model.symptoms}]] </span> </div>
+<!--            <div class="price"><label>类别：</label><div th:if="${model.type =='1'}">病害</div><div th:if="${model.type== '2'}">虫害</div></div>-->
+            <div class="price"><label>病原物：</label><span>[[${model.pathogens}]]</span></div>
+            <div class="price"><label>发生因素：</label><span >[[${model.driver}]]</span></div>
+            <div class="price"><label>防治方法：</label><span>[[${model.prevention}]]</span></div>
+
+        </div>
+
+        <!--详细介绍 end-->
+    </div></div>
+    <!--三级内容背景 end-->
+</div>
+<!--产品详情三级页面 end-->
+
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

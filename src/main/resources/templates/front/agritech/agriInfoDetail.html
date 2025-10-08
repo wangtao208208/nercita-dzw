@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var id = '[[${id}]]';
+</script>
+<style>
+    #content{ min-height: 450px;}
+    #content p{line-height: 30px; text-indent: 2rem; color: #333; font-size: 16px!important;}
+    .title-thirdtext-container span{width:45%; text-align: left; padding-left: 5%;}
+</style>
+
+<!--产品详情三级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">农技<i class="fa fa-angle-right"></i>农情报送<i class="fa fa-angle-right"></i>农情报送详情</span>
+    </div>
+    <!--当前位置 end-->
+
+    <div class="secondlevel-container-bg">
+        <div class="width1160">
+            <div class="title-thirdtext-container">
+                <h4 style="width: 100%; text-align: center">[[${model.title}]]</h4>
+                <span>报送人：[[${model.nickname}]]</span>
+                <span>报送类型：[[${model.typename}]]</span>
+                <span>报送地点：[[${model.address}]]</span>
+                <span>上报日期：[[${#dates.format(model.createtime, 'yyyy-MM-dd HH:mm:ss')}]]</span>
+            </div>
+            <!--详细介绍 start-->
+            <div class="introduction3-border clearfix" id="content">
+                <div th:if="${model.pics ne null}">
+                    <img style="width: 60%;margin: 15px 20%;" th:each="item,stat:${model.pics.split(',')}" th:src="@{'http://njtg.nercita.org.cn/'+${item}}" />
+                </div>
+                <p>[(${model.content})]</p>
+            </div>
+            <!--详细介绍 end-->
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+<script>
+    function closeWindow1(){
+        window.opener=null;
+        window.open('','_self');
+        window.close();
+    }
+</script>
+</body>
+             

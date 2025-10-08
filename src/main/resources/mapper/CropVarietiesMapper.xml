@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.nercita.platform.mapper.CropVarietiesMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.CropVarieties">
+        <id property="id" column="id"/>
+        <result property="registrationNumber" column="registration_number"/>
+        <result property="cropType" column="crop_type"/>
+        <result property="varietyName" column="variety_name"/>
+        <result property="applicant" column="applicant"/>
+        <result property="breeder" column="breeder"/>
+        <result property="varietyOrigin" column="variety_origin"/>
+        <result property="characteristics" column="characteristics"/>
+        <result property="cultivationTechniques" column="cultivation_techniques"/>
+        <result property="suitablePlantingArea" column="suitable_planting_area"/>
+        <result property="precautions" column="precautions"/>
+        <result property="createtime"  column="create_time"/>
+    </resultMap>
+
+    <!-- 插入 -->
+    <insert id="insert" parameterType="com.nercita.platform.domain.CropVarieties">
+        INSERT INTO crop_varieties (
+        id,
+        registration_number,
+        crop_type,
+        variety_name,
+        applicant,
+        breeder,
+        variety_origin,
+        characteristics,
+        cultivation_techniques,
+        suitable_planting_area,
+        precautions
+        ) VALUES (
+        #{id},
+        #{registrationNumber},
+        #{cropType},
+        #{varietyName},
+        #{applicant},
+        #{breeder},
+        #{varietyOrigin},
+        #{characteristics},
+        #{cultivationTechniques},
+        #{suitablePlantingArea},
+        #{precautions}
+        )
+    </insert>
+
+    <!-- 更新（只更新非 null 字段） -->
+    <update id="updateById" parameterType="com.nercita.platform.domain.CropVarieties">
+        UPDATE crop_varieties
+        <set>
+            <if test="registrationNumber != null">
+                registration_number = #{registrationNumber},
+            </if>
+            <if test="cropType != null">
+                crop_type = #{cropType},
+            </if>
+            <if test="varietyName != null">
+                variety_name = #{varietyName},
+            </if>
+            <if test="applicant != null">
+                applicant = #{applicant},
+            </if>
+            <if test="breeder != null">
+                breeder = #{breeder},
+            </if>
+            <if test="varietyOrigin != null">
+                variety_origin = #{varietyOrigin},
+            </if>
+            <if test="characteristics != null">
+                characteristics = #{characteristics},
+            </if>
+            <if test="cultivationTechniques != null">
+                cultivation_techniques = #{cultivationTechniques},
+            </if>
+            <if test="suitablePlantingArea != null">
+                suitable_planting_area = #{suitablePlantingArea},
+            </if>
+            <if test="precautions != null">
+                precautions = #{precautions},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据 ID 查询 -->
+    <select id="selectById" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT * FROM crop_varieties WHERE id = #{id}
+    </select>
+
+    <!-- 根据行业查询 -->
+    <select id="selectByIndustry" resultMap="BaseResultMap">
+        SELECT * FROM crop_varieties WHERE
+        FIND_IN_SET(crop_type, #{industrys}) > 0 limit 0,10
+    </select>
+
+
+
+    <!-- 按品种名称模糊查询 -->
+    <select id="selectByVarietyName" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT * FROM crop_varieties
+        WHERE variety_name LIKE CONCAT('%', #{varietyName}, '%')
+    </select>
+
+    <!-- 按申请单位查询 -->
+    <select id="selectByApplicant" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT * FROM crop_varieties
+        WHERE applicant = #{applicant}
+    </select>
+
+
+    <select id="selectMap" resultMap="BaseResultMap" parameterType="HashMap">
+        SELECT * FROM crop_varieties
+        <where>
+        1=1
+        <if test="cropType != null and cropType !=''">
+            and crop_type  = #{cropType}
+        </if>
+        </where>
+        <if test="pageNum1!=null and pageSize1!=null">limit ${pageNum1},${pageSize1}</if>
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM crop_varieties
+        where 1=1
+        <if test="cropType != null and cropType !=''">
+            and crop_type like CONCAT("%",#{cropType},"%")
+        </if>
+        <if test="characteristics != null and characteristics !=''">
+            and characteristics like CONCAT("%",#{characteristics},"%")
+        </if>
+        <if test="breeder != null and breeder !=''">
+            and breeder like CONCAT("%",#{breeder},"%")
+        </if>
+        <if test="applicant != null and applicant !=''">
+            and applicant like CONCAT("%",#{applicant},"%")
+        </if>
+        order by create_time desc
+        <if test="pageNum1!=null and pageSize1!=null">limit ${pageNum1},${pageSize1}</if>
+    </select>
+
+
+    <!-- 按申请单位查询 -->
+    <select id="selectByCondition" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT * FROM crop_varieties
+        <where>
+            1=1
+            <if test="condition != null and condition !=''">
+                and (${condition})
+            </if>
+        </where>
+    </select>
+
+    <!-- 删除 -->
+    <delete id="deleteByIds" parameterType="java.lang.String">
+        DELETE FROM crop_varieties WHERE id in(#{ids})
+    </delete>
+
+</mapper>

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.BaseInfosMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.BaseInfos">
+        <id column="Id" jdbcType="INTEGER" property="id"/>
+        <result column="Title" jdbcType="VARCHAR" property="title"/>
+        <result column="Pic" jdbcType="VARCHAR" property="pic"/>
+        <result column="Thumb" jdbcType="VARCHAR" property="thumb"/>
+        <result column="DeptId" jdbcType="INTEGER" property="deptid"/>
+        <result column="SourceName" jdbcType="VARCHAR" property="sourcename"/>
+        <result column="ClickNum" jdbcType="INTEGER" property="clicknum"/>
+        <result column="CollectNum" jdbcType="INTEGER" property="collectnum"/>
+        <result column="ShareNum" jdbcType="INTEGER" property="sharenum"/>
+        <result column="CreateTime" jdbcType="TIMESTAMP" property="createtime"/>
+        <result column="TypeId" jdbcType="INTEGER" property="typeid"/>
+        <result column="AccountId" jdbcType="INTEGER" property="accountid"/>
+        <result column="IsTurn" jdbcType="BIT" property="isturn"/>
+        <result column="Introduction" jdbcType="VARCHAR" property="introduction"/>
+        <result column="Province" jdbcType="VARCHAR" property="province"/>
+        <result column="City" jdbcType="VARCHAR" property="city"/>
+        <result column="County" jdbcType="VARCHAR" property="county"/>
+        <result column="XzqhCode" jdbcType="VARCHAR" property="xzqhcode"/>
+        <result column="Important" jdbcType="INTEGER" property="important"/>
+        <result column="AllowRoles" jdbcType="VARCHAR" property="allowroles"/>
+        <result column="Attach" jdbcType="VARCHAR" property="attach"/>
+        <result column="AttachName" jdbcType="VARCHAR" property="attachname"/>
+        <result column="IsTop" jdbcType="INTEGER" property="istop"/>
+        <result column="audit" jdbcType="INTEGER" property="audit"/>
+        <result column="Author" jdbcType="VARCHAR" property="author"/>
+        <result column="Varieties" jdbcType="VARCHAR" property="varieties"/>
+        <result column="VideoUrl" jdbcType="VARCHAR" property="videourl"/>
+        <result column="VideoPic" jdbcType="VARCHAR" property="videopic"/>
+        <result column="Url" jdbcType="VARCHAR" property="url"/>
+        <result column="Content" jdbcType="LONGVARCHAR" property="content"/>
+        <result column="typeids" jdbcType="VARCHAR" property="typeids"/>
+        <result column="category" jdbcType="INTEGER" property="category"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        Id, Title, Pic, Thumb, DeptId, SourceName, ClickNum, CollectNum, ShareNum, CreateTime, 
+        TypeId, AccountId, IsTurn, Introduction, Province, City, County, XzqhCode, Important, 
+        AllowRoles, Attach, AttachName, IsTop, `audit`, Author, Varieties, VideoUrl, VideoPic, Content, Url, category
+    </sql>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_base_infos
+        where Id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectBySql" resultMap="BaseResultMap">
+            ${sql}
+        order by createtime desc
+        <if test="pageNum1!=null and pageSize1!=null">limit ${pageNum1},${pageSize1}</if>
+    </select>
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_base_infos
+        where 1=1
+        <if test="typeid != null">
+            and TypeId = #{typeid}
+        </if>
+        <if test="typeids != null">
+            and TypeId in(#{typeids})
+        </if>
+        <if test="userId != null">
+            and AccountId = #{userId}
+        </if>
+        <if test="category != null">
+            and category = #{category}
+        </if>
+        <if test="xzqhCode != null">
+            and xzqhCode = #{xzqhCode}
+        </if>
+        <if test="title != null and title !=''">
+            and Title  like CONCAT("%",#{title},"%")
+        </if>
+        <if test="content != null and content !=''">
+            and Content  like CONCAT("%",#{content},"%")
+        </if>
+        order by createtime desc
+        <if test="pageNum1!=null and pageSize1!=null">limit ${pageNum1},${pageSize1}</if>
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from my_base_infos
+        where Id in(${ids})
+    </delete>
+
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.nercita.platform.domain.BaseInfos"
+            useGeneratedKeys="true">
+        insert into my_base_infos
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                Title,
+            </if>
+            <if test="pic != null">
+                Pic,
+            </if>
+            <if test="thumb != null">
+                Thumb,
+            </if>
+            <if test="deptid != null">
+                DeptId,
+            </if>
+            <if test="sourcename != null">
+                SourceName,
+            </if>
+            <if test="clicknum != null">
+                ClickNum,
+            </if>
+            <if test="collectnum != null">
+                CollectNum,
+            </if>
+            <if test="sharenum != null">
+                ShareNum,
+            </if>
+            <if test="createtime != null">
+                CreateTime,
+            </if>
+            <if test="typeid != null">
+                TypeId,
+            </if>
+            <if test="accountid != null">
+                AccountId,
+            </if>
+            <if test="isturn != null">
+                IsTurn,
+            </if>
+            <if test="introduction != null">
+                Introduction,
+            </if>
+            <if test="province != null">
+                Province,
+            </if>
+            <if test="city != null">
+                City,
+            </if>
+            <if test="county != null">
+                County,
+            </if>
+            <if test="xzqhcode != null">
+                XzqhCode,
+            </if>
+            <if test="important != null">
+                Important,
+            </if>
+            <if test="allowroles != null">
+                AllowRoles,
+            </if>
+            <if test="attach != null">
+                Attach,
+            </if>
+            <if test="attachname != null">
+                AttachName,
+            </if>
+            <if test="istop != null">
+                IsTop,
+            </if>
+            <if test="audit != null">
+                `audit`,
+            </if>
+            <if test="author != null">
+                Author,
+            </if>
+            <if test="varieties != null">
+                Varieties,
+            </if>
+            <if test="videourl != null">
+                VideoUrl,
+            </if>
+            <if test="videopic != null">
+                VideoPic,
+            </if>
+            <if test="url != null">
+                Url,
+            </if>
+            <if test="content != null">
+                Content,
+            </if>
+            <if test="category != null">
+                category,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="pic != null">
+                #{pic,jdbcType=VARCHAR},
+            </if>
+            <if test="thumb != null">
+                #{thumb,jdbcType=VARCHAR},
+            </if>
+            <if test="deptid != null">
+                #{deptid,jdbcType=INTEGER},
+            </if>
+            <if test="sourcename != null">
+                #{sourcename,jdbcType=VARCHAR},
+            </if>
+            <if test="clicknum != null">
+                #{clicknum,jdbcType=INTEGER},
+            </if>
+            <if test="collectnum != null">
+                #{collectnum,jdbcType=INTEGER},
+            </if>
+            <if test="sharenum != null">
+                #{sharenum,jdbcType=INTEGER},
+            </if>
+            <if test="createtime != null">
+                #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="typeid != null">
+                #{typeid,jdbcType=INTEGER},
+            </if>
+            <if test="accountid != null">
+                #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="isturn != null">
+                #{isturn,jdbcType=BIT},
+            </if>
+            <if test="introduction != null">
+                #{introduction,jdbcType=VARCHAR},
+            </if>
+            <if test="province != null">
+                #{province,jdbcType=VARCHAR},
+            </if>
+            <if test="city != null">
+                #{city,jdbcType=VARCHAR},
+            </if>
+            <if test="county != null">
+                #{county,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="important != null">
+                #{important,jdbcType=INTEGER},
+            </if>
+            <if test="allowroles != null">
+                #{allowroles,jdbcType=VARCHAR},
+            </if>
+            <if test="attach != null">
+                #{attach,jdbcType=VARCHAR},
+            </if>
+            <if test="attachname != null">
+                #{attachname,jdbcType=VARCHAR},
+            </if>
+            <if test="istop != null">
+                #{istop,jdbcType=INTEGER},
+            </if>
+            <if test="audit != null">
+                #{audit,jdbcType=INTEGER},
+            </if>
+            <if test="author != null">
+                #{author,jdbcType=VARCHAR},
+            </if>
+            <if test="varieties != null">
+                #{varieties,jdbcType=VARCHAR},
+            </if>
+            <if test="videourl != null">
+                #{videourl,jdbcType=VARCHAR},
+            </if>
+            <if test="videopic != null">
+                #{videopic,jdbcType=VARCHAR},
+            </if>
+            <if test="url != null">
+                #{url,jdbcType=VARCHAR},
+            </if>
+            <if test="content != null">
+                #{content,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="category != null">
+                #{category,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.BaseInfos">
+        update my_base_infos
+        <set>
+            <if test="title != null">
+                Title = #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="pic != null">
+                Pic = #{pic,jdbcType=VARCHAR},
+            </if>
+            <if test="thumb != null">
+                Thumb = #{thumb,jdbcType=VARCHAR},
+            </if>
+            <if test="deptid != null">
+                DeptId = #{deptid,jdbcType=INTEGER},
+            </if>
+            <if test="sourcename != null">
+                SourceName = #{sourcename,jdbcType=VARCHAR},
+            </if>
+            <if test="clicknum != null">
+                ClickNum = #{clicknum,jdbcType=INTEGER},
+            </if>
+            <if test="collectnum != null">
+                CollectNum = #{collectnum,jdbcType=INTEGER},
+            </if>
+            <if test="sharenum != null">
+                ShareNum = #{sharenum,jdbcType=INTEGER},
+            </if>
+            <if test="createtime != null">
+                CreateTime = #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="typeid != null">
+                TypeId = #{typeid,jdbcType=INTEGER},
+            </if>
+            <if test="accountid != null">
+                AccountId = #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="isturn != null">
+                IsTurn = #{isturn,jdbcType=BIT},
+            </if>
+            <if test="introduction != null">
+                Introduction = #{introduction,jdbcType=VARCHAR},
+            </if>
+            <if test="province != null">
+                Province = #{province,jdbcType=VARCHAR},
+            </if>
+            <if test="city != null">
+                City = #{city,jdbcType=VARCHAR},
+            </if>
+            <if test="county != null">
+                County = #{county,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                XzqhCode = #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="important != null">
+                Important = #{important,jdbcType=INTEGER},
+            </if>
+            <if test="category != null">
+                category = #{category,jdbcType=INTEGER},
+            </if>
+            <if test="allowroles != null">
+                AllowRoles = #{allowroles,jdbcType=VARCHAR},
+            </if>
+            <if test="attach != null">
+                Attach = #{attach,jdbcType=VARCHAR},
+            </if>
+            <if test="attachname != null">
+                AttachName = #{attachname,jdbcType=VARCHAR},
+            </if>
+            <if test="istop != null">
+                IsTop = #{istop,jdbcType=INTEGER},
+            </if>
+            <if test="audit != null">
+                `audit` = #{audit,jdbcType=INTEGER},
+            </if>
+            <if test="author != null">
+                Author = #{author,jdbcType=VARCHAR},
+            </if>
+            <if test="varieties != null">
+                Varieties = #{varieties,jdbcType=VARCHAR},
+            </if>
+            <if test="videourl != null">
+                VideoUrl = #{videourl,jdbcType=VARCHAR},
+            </if>
+            <if test="videopic != null">
+                VideoPic = #{videopic,jdbcType=VARCHAR},
+            </if>
+            <if test="url != null">
+                Url = #{url,jdbcType=VARCHAR},
+            </if>
+            <if test="content != null">
+                Content = #{content,jdbcType=LONGVARCHAR},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.system.SystemAccountMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.system.SystemAccount">
+        <id column="Id" jdbcType="INTEGER" property="id"/>
+        <result column="UserName" jdbcType="VARCHAR" property="username"/>
+        <result column="NickName" jdbcType="VARCHAR" property="nickname"/>
+        <result column="Email" jdbcType="VARCHAR" property="email"/>
+        <result column="Password" jdbcType="VARCHAR" property="password"/>
+        <result column="OriginalPass" jdbcType="VARCHAR" property="originalpass"/>
+        <result column="RegisterTime" jdbcType="TIMESTAMP" property="registertime"/>
+        <result column="LastLoginTime" jdbcType="TIMESTAMP" property="lastlogintime"/>
+        <result column="IsEnabled" jdbcType="INTEGER" property="isenabled"/>
+        <result column="UserId" jdbcType="INTEGER" property="userid"/>
+        <result column="LoginNum" jdbcType="INTEGER" property="loginnum"/>
+        <result column="AllLoginNum" jdbcType="INTEGER" property="allloginnum"/>
+        <result column="CreateTime" jdbcType="TIMESTAMP" property="createtime"/>
+        <result column="Province" jdbcType="VARCHAR" property="province"/>
+        <result column="City" jdbcType="VARCHAR" property="city"/>
+        <result column="County" jdbcType="VARCHAR" property="county"/>
+        <result column="XzqhCode" jdbcType="INTEGER" property="xzqhcode"/>
+        <result column="Score" jdbcType="REAL" property="score"/>
+        <result column="HScore" jdbcType="REAL" property="hscore"/>
+        <result column="HRank" jdbcType="INTEGER" property="hrank"/>
+        <result column="Tocken" jdbcType="VARCHAR" property="tocken"/>
+        <result column="Role" jdbcType="INTEGER" property="role"/>
+        <result column="Photo" jdbcType="VARCHAR" property="photo"/>
+        <result column="ExpertType" jdbcType="INTEGER" property="experttype"/>
+        <result column="ShopCost" jdbcType="REAL" property="shopcost"/>
+        <result column="ServiceCount" jdbcType="INTEGER" property="servicecount"/>
+        <result column="QuestionCount" jdbcType="INTEGER" property="questioncount"/>
+        <result column="ReplyCount" jdbcType="INTEGER" property="replycount"/>
+        <result column="CommentsCount" jdbcType="INTEGER" property="commentscount"/>
+        <result column="LikeCount" jdbcType="INTEGER" property="likecount"/>
+        <result column="AgriCount" jdbcType="INTEGER" property="agricount"/>
+        <result column="UserArea" jdbcType="INTEGER" property="userarea"/>
+        <result column="IdentityCode" jdbcType="INTEGER" property="identitycode"/>
+        <result column="LastDayScore" jdbcType="INTEGER" property="lastdayscore"/>
+        <result column="Telphone" jdbcType="VARCHAR" property="telphone"/>
+        <result column="MultiRole" jdbcType="INTEGER" property="multirole"/>
+        <result column="DepartId" jdbcType="INTEGER" property="departid"/>
+        <result column="LoginWay" jdbcType="INTEGER" property="loginway"/>
+        <result column="IsLive" jdbcType="INTEGER" property="islive"/>
+        <result column="LoginDay" jdbcType="INTEGER" property="loginday"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+      Id, UserName, NickName, Email, `Password`, OriginalPass, RegisterTime, LastLoginTime,
+      IsEnabled, UserId, LoginNum, AllLoginNum, CreateTime, Province, City, County, XzqhCode,
+      Score, HScore, HRank, Tocken, `Role`, Photo, ExpertType, ShopCost, ServiceCount,
+      QuestionCount, ReplyCount, CommentsCount, LikeCount, AgriCount, UserArea, IdentityCode,
+      LastDayScore, Telphone, MultiRole, DepartId, LoginWay, IsLive, LoginDay
+    </sql>
+
+    <select id="selectUserByLoginName" parameterType="String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from system_account u
+        where u.UserName = #{userName}
+    </select>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from system_account
+        where Id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+      delete from system_account
+      where Id in(${ids})
+    </delete>
+
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id"
+            parameterType="com.nercita.platform.domain.system.SystemAccount" useGeneratedKeys="true">
+        insert into system_account
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null">
+                UserName,
+            </if>
+            <if test="nickname != null">
+                NickName,
+            </if>
+            <if test="email != null">
+                Email,
+            </if>
+            <if test="password != null">
+                `Password`,
+            </if>
+            <if test="originalpass != null">
+                OriginalPass,
+            </if>
+            <if test="registertime != null">
+                RegisterTime,
+            </if>
+            <if test="lastlogintime != null">
+                LastLoginTime,
+            </if>
+            <if test="isenabled != null">
+                IsEnabled,
+            </if>
+            <if test="userid != null">
+                UserId,
+            </if>
+            <if test="loginnum != null">
+                LoginNum,
+            </if>
+            <if test="allloginnum != null">
+                AllLoginNum,
+            </if>
+            <if test="createtime != null">
+                CreateTime,
+            </if>
+            <if test="province != null">
+                Province,
+            </if>
+            <if test="city != null">
+                City,
+            </if>
+            <if test="county != null">
+                County,
+            </if>
+            <if test="xzqhcode != null">
+                XzqhCode,
+            </if>
+            <if test="score != null">
+                Score,
+            </if>
+            <if test="hscore != null">
+                HScore,
+            </if>
+            <if test="hrank != null">
+                HRank,
+            </if>
+            <if test="tocken != null">
+                Tocken,
+            </if>
+            <if test="role != null">
+                `Role`,
+            </if>
+            <if test="photo != null">
+                Photo,
+            </if>
+            <if test="experttype != null">
+                ExpertType,
+            </if>
+            <if test="shopcost != null">
+                ShopCost,
+            </if>
+            <if test="servicecount != null">
+                ServiceCount,
+            </if>
+            <if test="questioncount != null">
+                QuestionCount,
+            </if>
+            <if test="replycount != null">
+                ReplyCount,
+            </if>
+            <if test="commentscount != null">
+                CommentsCount,
+            </if>
+            <if test="likecount != null">
+                LikeCount,
+            </if>
+            <if test="agricount != null">
+                AgriCount,
+            </if>
+            <if test="userarea != null">
+                UserArea,
+            </if>
+            <if test="identitycode != null">
+                IdentityCode,
+            </if>
+            <if test="lastdayscore != null">
+                LastDayScore,
+            </if>
+            <if test="telphone != null">
+                Telphone,
+            </if>
+            <if test="multirole != null">
+                MultiRole,
+            </if>
+            <if test="departid != null">
+                DepartId,
+            </if>
+            <if test="loginway != null">
+                LoginWay,
+            </if>
+            <if test="islive != null">
+                IsLive,
+            </if>
+            <if test="loginday != null">
+                LoginDay,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="username != null">
+                #{username,jdbcType=VARCHAR},
+            </if>
+            <if test="nickname != null">
+                #{nickname,jdbcType=VARCHAR},
+            </if>
+            <if test="email != null">
+                #{email,jdbcType=VARCHAR},
+            </if>
+            <if test="password != null">
+                #{password,jdbcType=VARCHAR},
+            </if>
+            <if test="originalpass != null">
+                #{originalpass,jdbcType=VARCHAR},
+            </if>
+            <if test="registertime != null">
+                #{registertime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastlogintime != null">
+                #{lastlogintime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="isenabled != null">
+                #{isenabled,jdbcType=INTEGER},
+            </if>
+            <if test="userid != null">
+                #{userid,jdbcType=INTEGER},
+            </if>
+            <if test="loginnum != null">
+                #{loginnum,jdbcType=INTEGER},
+            </if>
+            <if test="allloginnum != null">
+                #{allloginnum,jdbcType=INTEGER},
+            </if>
+            <if test="createtime != null">
+                #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="province != null">
+                #{province,jdbcType=VARCHAR},
+            </if>
+            <if test="city != null">
+                #{city,jdbcType=VARCHAR},
+            </if>
+            <if test="county != null">
+                #{county,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                #{xzqhcode,jdbcType=INTEGER},
+            </if>
+            <if test="score != null">
+                #{score,jdbcType=REAL},
+            </if>
+            <if test="hscore != null">
+                #{hscore,jdbcType=REAL},
+            </if>
+            <if test="hrank != null">
+                #{hrank,jdbcType=INTEGER},
+            </if>
+            <if test="tocken != null">
+                #{tocken,jdbcType=VARCHAR},
+            </if>
+            <if test="role != null">
+                #{role,jdbcType=INTEGER},
+            </if>
+            <if test="photo != null">
+                #{photo,jdbcType=VARCHAR},
+            </if>
+            <if test="experttype != null">
+                #{experttype,jdbcType=INTEGER},
+            </if>
+            <if test="shopcost != null">
+                #{shopcost,jdbcType=REAL},
+            </if>
+            <if test="servicecount != null">
+                #{servicecount,jdbcType=INTEGER},
+            </if>
+            <if test="questioncount != null">
+                #{questioncount,jdbcType=INTEGER},
+            </if>
+            <if test="replycount != null">
+                #{replycount,jdbcType=INTEGER},
+            </if>
+            <if test="commentscount != null">
+                #{commentscount,jdbcType=INTEGER},
+            </if>
+            <if test="likecount != null">
+                #{likecount,jdbcType=INTEGER},
+            </if>
+            <if test="agricount != null">
+                #{agricount,jdbcType=INTEGER},
+            </if>
+            <if test="userarea != null">
+                #{userarea,jdbcType=INTEGER},
+            </if>
+            <if test="identitycode != null">
+                #{identitycode,jdbcType=INTEGER},
+            </if>
+            <if test="lastdayscore != null">
+                #{lastdayscore,jdbcType=INTEGER},
+            </if>
+            <if test="telphone != null">
+                #{telphone,jdbcType=VARCHAR},
+            </if>
+            <if test="multirole != null">
+                #{multirole,jdbcType=INTEGER},
+            </if>
+            <if test="departid != null">
+                #{departid,jdbcType=INTEGER},
+            </if>
+            <if test="loginway != null">
+                #{loginway,jdbcType=INTEGER},
+            </if>
+            <if test="islive != null">
+                #{islive,jdbcType=INTEGER},
+            </if>
+            <if test="loginday != null">
+                #{loginday,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.system.SystemAccount">
+        update system_account
+        <set>
+            <if test="username != null">
+                UserName = #{username,jdbcType=VARCHAR},
+            </if>
+            <if test="nickname != null">
+                NickName = #{nickname,jdbcType=VARCHAR},
+            </if>
+            <if test="email != null">
+                Email = #{email,jdbcType=VARCHAR},
+            </if>
+            <if test="password != null">
+                `Password` = #{password,jdbcType=VARCHAR},
+            </if>
+            <if test="originalpass != null">
+                OriginalPass = #{originalpass,jdbcType=VARCHAR},
+            </if>
+            <if test="registertime != null">
+                RegisterTime = #{registertime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastlogintime != null">
+                LastLoginTime = #{lastlogintime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="isenabled != null">
+                IsEnabled = #{isenabled,jdbcType=INTEGER},
+            </if>
+            <if test="userid != null">
+                UserId = #{userid,jdbcType=INTEGER},
+            </if>
+            <if test="loginnum != null">
+                LoginNum = #{loginnum,jdbcType=INTEGER},
+            </if>
+            <if test="allloginnum != null">
+                AllLoginNum = #{allloginnum,jdbcType=INTEGER},
+            </if>
+            <if test="createtime != null">
+                CreateTime = #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="province != null">
+                Province = #{province,jdbcType=VARCHAR},
+            </if>
+            <if test="city != null">
+                City = #{city,jdbcType=VARCHAR},
+            </if>
+            <if test="county != null">
+                County = #{county,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                XzqhCode = #{xzqhcode,jdbcType=INTEGER},
+            </if>
+            <if test="score != null">
+                Score = #{score,jdbcType=REAL},
+            </if>
+            <if test="hscore != null">
+                HScore = #{hscore,jdbcType=REAL},
+            </if>
+            <if test="hrank != null">
+                HRank = #{hrank,jdbcType=INTEGER},
+            </if>
+            <if test="tocken != null">
+                Tocken = #{tocken,jdbcType=VARCHAR},
+            </if>
+            <if test="role != null">
+                `Role` = #{role,jdbcType=INTEGER},
+            </if>
+            <if test="photo != null">
+                Photo = #{photo,jdbcType=VARCHAR},
+            </if>
+            <if test="experttype != null">
+                ExpertType = #{experttype,jdbcType=INTEGER},
+            </if>
+            <if test="shopcost != null">
+                ShopCost = #{shopcost,jdbcType=REAL},
+            </if>
+            <if test="servicecount != null">
+                ServiceCount = #{servicecount,jdbcType=INTEGER},
+            </if>
+            <if test="questioncount != null">
+                QuestionCount = #{questioncount,jdbcType=INTEGER},
+            </if>
+            <if test="replycount != null">
+                ReplyCount = #{replycount,jdbcType=INTEGER},
+            </if>
+            <if test="commentscount != null">
+                CommentsCount = #{commentscount,jdbcType=INTEGER},
+            </if>
+            <if test="likecount != null">
+                LikeCount = #{likecount,jdbcType=INTEGER},
+            </if>
+            <if test="agricount != null">
+                AgriCount = #{agricount,jdbcType=INTEGER},
+            </if>
+            <if test="userarea != null">
+                UserArea = #{userarea,jdbcType=INTEGER},
+            </if>
+            <if test="identitycode != null">
+                IdentityCode = #{identitycode,jdbcType=INTEGER},
+            </if>
+            <if test="lastdayscore != null">
+                LastDayScore = #{lastdayscore,jdbcType=INTEGER},
+            </if>
+            <if test="telphone != null">
+                Telphone = #{telphone,jdbcType=VARCHAR},
+            </if>
+            <if test="multirole != null">
+                MultiRole = #{multirole,jdbcType=INTEGER},
+            </if>
+            <if test="departid != null">
+                DepartId = #{departid,jdbcType=INTEGER},
+            </if>
+            <if test="loginway != null">
+                LoginWay = #{loginway,jdbcType=INTEGER},
+            </if>
+            <if test="islive != null">
+                IsLive = #{islive,jdbcType=INTEGER},
+            </if>
+            <if test="loginday != null">
+                LoginDay = #{loginday,jdbcType=INTEGER},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

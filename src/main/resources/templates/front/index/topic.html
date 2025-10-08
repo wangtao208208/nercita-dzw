@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+
+<!--二级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">首页<i class="fa fa-angle-right"></i>清远名片</span>
+    </div>
+    <!--当前位置 end-->
+
+    <div class="secondlevel-container-bg">
+        <!--二级标题 start-->
+        <div class="title-secondlevel-container">
+            <span class="title-secondlevel-container-header">清远名片</span>
+            <span class="title-secondlevel-container-content">带你发现美丽清远</span>
+        </div>
+        <!--二级标题 end-->
+
+        <!--清远名片列表 start-->
+        <div class="qingyuancard2-content-border clearfix">
+            <ul id="list">
+
+            </ul>
+
+            <!--分页 start-->
+<!--            <div id="change_page" style="text-align: center;float:none"></div>-->
+            <!--分页 end-->
+        </div>
+        <!--清远名片列表 end-->
+    </div>
+</div>
+<!--二级页面 end-->
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/index/topic.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

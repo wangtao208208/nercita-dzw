@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var id = '[[${id}]]';
+</script>
+
+
+<!--产品详情三级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">农技<i class="fa fa-angle-right"></i>农技问答<i class="fa fa-angle-right"></i>问答详情</span>
+    </div>
+    <!--当前位置 end-->
+
+    <div class="qanda2-content-border">
+        <div class="width1160">
+            <input id="address" th:value="${model.address}" type="hidden"/>
+            <input id="createtime" th:value="${model.createtime}" type="hidden"/>
+            <ul class="clearfix">
+                <li>
+                    <div class="keyword clearfix"></div>
+                    <div class="question"><span class="content">
+                        <svg t="1597648807645" style="vertical-align: middle" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2841" width="28" height="28"><path
+                                d="M512 913.794c230.303 0 417-190.233 417-424.897S742.303 64 512 64 95 254.233 95 488.897v452.608s310.147-27.71 417-27.71zM324.663 260c24.395 18.074 71.481 61.565 91.337 85.287L385.365 382c-19.288-28.24-63.538-72.861-87.365-91.5l26.663-30.5zM727 683.717c0 58.799-18.152 72.368-90.193 78.021L607.31 764l-15.883-43.534 39.708-2.261c44.812-2.827 52.754-13.004 52.754-47.492V339.97H436V297h291v386.717zM296 372l44 1.7V764h-44V372z m115 52h199v218H411V424z m41 40v139h117V464H452z"
+                                fill="#e16531" p-id="2842"></path></svg>
+                        [(${model.content})]</span></div>
+                    <div class="Bigbmp"><a th:each="item,stat:${model.pics.split(',')}"><img th:src="@{'http://njtg.nercita.org.cn/'+${item}}" ></a></div>
+                    <div class="author clearfix">
+                        <span class="smallbmp"><img th:src="@{'http://njtg.nercita.org.cn/'+${model.accountPic}} " onerror="this.src='/images/touxiang_img2.png'"></span>
+                        <span class="name">[[${model.nickname}]]</span>
+                        <span class="dress">地址：<label id="lab_address"></label></span>
+                        <span class="time"><label id="lab_createtime"></label></span>
+                        <span><i class="fa fa-eye" style="margin-right: 3px; color: #ff9a4e"></i>[[${model.readcount}]]</span>
+                        <span><i class="fa fa-commenting" style="margin-right: 3px; margin-left: 10px; color: #54a2de"></i>[[${model.replyCount}]]</span>
+                        <span><i class="fa fa-heart" style="margin-right: 3px; margin-left: 10px; color: #ff7373"></i>[[${model.likeCount}]]</span></div>
+                </li>
+            </ul>
+            <ul class="clearfix" id="list" style="border-radius: 10px; padding: 10px 20px; box-shadow: 0px 0px 10px #dddddd;">
+
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/agritech/questionDetail.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+<script>
+    function closeWindow1() {
+        window.opener = null;
+        window.open('', '_self');
+        window.close();
+    }
+
+    $(function () {
+
+        var address = $.parseJSON($("#address").val());
+        var addressDesc = "";
+        if (address.Province != null && (typeof address.Province != 'undefined')) addressDesc += address.Province;
+        if (address.City != null && (typeof address.City != 'undefined')) addressDesc += address.City;
+        if (address.County != null && (typeof address.County != 'undefined')) addressDesc += address.County;
+        if (address.Town != null && (typeof address.Town != 'undefined')) addressDesc += address.Town;
+
+        $("#lab_address").html(addressDesc);
+        $("#lab_createtime").html(getTimer($("#createtime").val()));
+    });
+</script>
+</body>
+             

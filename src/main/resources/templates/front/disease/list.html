@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<link rel="stylesheet" href="../static/css/stylenow.css"
+      th:href="@{/css/stylegrass.css?r={r}(r=${new java.util.Date().getTime()})}"/>
+
+
+<div th:include="common/public :: nav"></div>
+
+<!--优品小一级页面 start-->
+<div class="agrtechnology-body-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content"> <i class="fa fa-angle-right"></i>病虫害诊断</span>
+    </div>
+    <!--当前位置 end-->
+
+    <div class="agrtechnology-border">
+        <div class="excellent-recommend-border">
+
+            <div class="fruits-content-border clearfix">
+                <div class="fruits-content-right">
+                    <ul id="list" class="clearfix">
+
+                    </ul>
+
+                    <!--分页 start-->
+                    <div id="change_page" style="text-align: center;float:none"></div>
+                    <!--分页 end-->
+                </div>
+            </div>
+        </div>
+
+        <div class="clearfix content_gx"  style=" margin:auto;">
+
+            <div class="right" style="padding-bottom:0px">
+                <div class="clearfix tra">
+                    <div class="fl tra_fl" style="display: flex;height: 517px">
+                        <div class="bs" style="display: flex;flex-direction: column;">
+
+                            <!--          <th:block th:each="item,itemStat : ${recordslist}">-->
+                            <img id="disease-img"/>
+
+                            <!--          </th:block>-->
+                            <div class="bxs" style="flex-shrink: 0">
+                                <span> <label id="cardfront" >本地上传</label> </span>
+                                <p>图片类型支持PNG、JPG、BMP，大小不超过2M。</p>
+                            </div>
+                        </div>
+                        <div class="wpa" style="overflow-y: scroll">
+                            <!--            <div class="fr tra_fr">-->
+                            <div style="display: flex;align-content: center">
+                                <img th:src="@{/images/asq.jpg}">
+                                <h2>诊断结果</h2>
+                            </div>
+                            <p id="resultDiv" style="padding-left: 10px"></p>
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- 内容 -->
+
+
+<!--优品小一级页面 end-->
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/disease/list.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+
+<div th:include="common/public :: foot" class="footer"></div>
+
+<script>
+    layui.use(['form', 'layer', 'layedit', 'laydate', 'upload', 'table'], function () {
+        var form = layui.form
+        layer = parent.layer === undefined ? layui.layer : top.layer,
+            laypage = layui.laypage,
+            upload = layui.upload,
+            layedit = layui.layedit,
+            laydate = layui.laydate,
+            $ = layui.jquery;
+
+
+        uploadfront = layui.upload; //得到 upload 对象
+
+        //创建一个上传组件
+        uploadfront.render({
+            elem: '#cardfront',
+            url: ctx + "plantlist/comparison",
+            accept: 'file',
+            exts: 'jpg|png|gif|bmp|jpeg',
+            size: 2 * 1024,
+            multiple: true,
+            before: function (obj) {
+                layer.load(2, {shade: [0.1, '#000']});
+                obj.preview(function (index, file, result) {
+                    $('#disease-img').attr('src', result); //图片链接（base64）
+                });
+            },
+            done: function (data) { //上传后的回调
+                layer.closeAll('loading'); //关闭loading
+                if (data != null && data != '') {
+
+                    var a = data;
+
+                    $("#resultDiv").empty()
+                    debugger
+                    var html = '';
+                    if (a.code == "200") {
+                        html += ' <span>\n' +
+                            '\t\t\t\t\t\t\t\t<span><br>' +
+
+                            '\t\t\t\t\t\t\t\t\t<span><i><b>疾病名称：</b></i><i>' + a.plantName + '</i></span><br><br>' +
+                            '\t\t\t\t\t\t\t\t\t<span><i><b>可信程度：</b></i><i>' + a.model + '%' + '</i></span><br><br>' +
+                            '\t\t\t\t\t\t\t\t\t<span><i><b>危害特征：</b></i><i>' + a.entity2.feature + '</i></span><br><br>' +
+                            '\t\t\t\t\t\t\t\t\t<span><i><b>发病原因：</b></i><i>' + a.entity2.reation + '</i></span><br><br>' +
+
+                            '\t\t\t\t\t\t\t\t\t<span><i><b>防治措施：</b></i><i>' + a.entity2.prevention + '%' + '</i></span><br>' +
+
+                            '\t\t\t\t\t\t\t</span>   ';
+
+                    } else {
+                        html += ' <span>\n' +
+                            '\t\t\t\t\t\t\t\t<span><br>' +
+
+                            '\t\t\t\t\t\t\t\t\t<span><i>未能识别该作物病害</i></span><br>' +
+
+                            '\t\t\t\t\t\t\t\t</span><br>' +
+                            '\t\t\t\t\t\t\t</span>   ';
+                    }
+
+                    $("#resultDiv").append(html);
+                }
+            }
+        });
+
+    });
+
+</script>
+
+</body>
+             

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.system.SystemAccountScoreMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.system.SystemAccountScore">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="accountId" jdbcType="INTEGER" property="accountid"/>
+        <result column="score" jdbcType="REAL" property="score"/>
+        <result column="createTime" jdbcType="TIMESTAMP" property="createtime"/>
+        <result column="scoreSouceId" jdbcType="INTEGER" property="scoresouceid"/>
+        <result column="isUsed" jdbcType="BIT" property="isused"/>
+        <result column="scoreId" jdbcType="INTEGER" property="scoreid"/>
+        <result column="SourceId" jdbcType="INTEGER" property="sourceid"/>
+        <result column="SourceTable" jdbcType="VARCHAR" property="sourcetable"/>
+        <result column="isDelete" property="isdelete" jdbcType="BIT"/>
+        <result column="DeleteTime" property="deletetime" jdbcType="TIMESTAMP"/>
+        <result column="DeleteAccountId" property="deleteaccountid" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, accountId, score, createTime, scoreSouceId, isUsed, scoreId ,SourceId, SourceTable, isDelete, DeleteTime, DeleteAccountId
+    </sql>
+
+    <!-- 获取积分排行   wangll 2017/8/10 -->
+    <select id="findScore" resultType="com.nercita.platform.domain.bo.SystemAccountScoreBo">
+        SELECT sa.Id as accountid, sa.score as score ,sa.NickName,sa.Role,sa.ExpertType,sa.XzqhCode,sa.photo,sa.userid,sa.UserName as username FROM system_account sa
+        where sa.lastLoginTime is not null
+        <include refid="where_findScore"/>
+        ORDER BY sa.score DESC
+        <include refid="limit_sql"/>
+    </select>
+
+    <select id="findScoreCount" resultType="java.lang.Integer">
+        SELECT count(sa.Id) from system_account sa
+        where sa.lastLoginTime is not null
+        <include refid="where_findScore"/>
+    </select>
+
+    <sql id="where_findScore">
+        <if test="role!=null">and sa.Role=#{role,jdbcType=INTEGER}</if>
+        <if test="experttype!=null">and sa.ExpertType=#{experttype,jdbcType=INTEGER}</if>
+        <if test="accountId!=null">and sa.Id=#{accountId,jdbcType=INTEGER}</if>
+        <if test="xzqhcode!=null and xzqhcode!=''">and sa.XzqhCode like CONCAT(#{xzqhcode,jdbcType=VARCHAR},'%')</if>
+        <if test="isEnable != null">and sa.IsEnabled=${isEnable}</if>
+    </sql>
+
+    <sql id="limit_sql">
+        <if test="page_sql != null and page_sql != ''">
+            ${page_sql}
+        </if>
+    </sql>
+</mapper>

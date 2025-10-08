@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+<script>
+    var pid = '[[${model.pid}]]';
+</script>
+<body class="childrenBody">
+<form class="layui-form form-80" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <input id="cropsname" name="cropsname" type="hidden" th:value="${model.cropsname}"/>
+    <input id="demandname" name="demandname" type="hidden" th:value="${model.demandname}"/>
+    <input id="images" name="images" type="hidden" th:value="${model.images}"/>
+    <input id="type" name="type" type="hidden" th:value="${type eq null ? model.type : type}"/>
+
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">标题</label>
+        <div class="layui-input-block">
+            <input id="title" name="title" th:value="${model.title}" type="text" class="layui-input" placeholder="请输入标题" lay-verify="required"/>
+        </div>
+    </div>
+    <!--图片上传-->
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">图片</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="img_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传图片</p>
+            </div>
+        </div>
+
+
+        <div class="layui-input-inline" th:if="${model.images ne null and model.images ne '' and  not #strings.contains(model.images,'http')}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" th:src="@{'/profile/'+${model.images}} " onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+        <div class="layui-input-inline" th:if="${model.images ne null and model.images ne '' and    #strings.contains(model.images,'http')}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" th:src="@{${model.images}} " onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+    </div>
+<!--    <div class="layui-form-item layui-row layui-col-xs6">-->
+<!--        <label class="layui-form-label">品种</label>-->
+<!--        <div class="layui-input-block">-->
+<!--            <select id="pid" name="pid" lay-filter="pid">-->
+<!--                <option value="">请选择品种</option>-->
+<!--            </select>-->
+<!--        </div>-->
+<!--    </div>-->
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">数量</label>
+        <div class="layui-input-block">
+            <input id="supplydemandnumber"  name="supplydemandnumber" th:value="${model.supplydemandnumber}" type="text" class="layui-input" placeholder="请输入数量" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">计量单位</label>
+        <div class="layui-input-block">
+            <input id="numberunit"  name="numberunit" th:value="${model.numberunit}" type="text" class="layui-input" placeholder="请输入计量单位" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">价格</label>
+        <div class="layui-input-block">
+            <input id="price"  name="price" th:value="${model.price}" type="text" class="layui-input" placeholder="请输入价格" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">价格单位</label>
+        <div class="layui-input-block">
+            <input id="unit"  name="unit" th:value="${model.unit}" type="text" class="layui-input" placeholder="请输入价格单位" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">联系人</label>
+        <div class="layui-input-block">
+            <input id="contact"  name="contact" th:value="${model.contact}" type="text" class="layui-input" placeholder="请输入联系人" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">联系电话</label>
+        <div class="layui-input-block">
+            <input id="telphone"  name="telphone" th:value="${model.telphone}" type="text" class="layui-input" placeholder="请输入联系电话" lay-verify="phone"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">发布地址</label>
+        <div class="layui-input-block">
+            <input id="address"  name="address" th:value="${model.address}" type="text" class="layui-input" placeholder="请输入发布地址" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">描述</label>
+        <div class="layui-input-block">
+            <textarea id="content" name="content" class="layui-textarea layui-hide" lay-verify="content"/>[[${model.content}]]</textarea>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/demand/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<form class="layui-form" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <input id="pics" name="pics" type="hidden" th:value="${model.pics}"/>
+    <input id="video" name="video" type="hidden" th:value="${model.video}"/>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">商品名称</label>
+        <div class="layui-input-block">
+            <input id="name" name="name" th:value="${model.name}" type="text" class="layui-input" placeholder="请输入商品名称" lay-verify="required"/>
+        </div>
+    </div>
+    <!--图片上传-->
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">商品图片</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="img_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传图片</p>
+            </div>
+        </div>
+        <div class="layui-input-inline">
+            <img id="img_logo" class="upload_img" th:style="${model.pics != null and model.pics !='' ? '':'display: none;'}"
+                 th:src="${@system.getDownloadUrl()+model.pics}" onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+    </div>
+    <!--视频上传-->
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">视频</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="video_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传视频</p>
+            </div>
+        </div>
+        <div class="layui-input-inline">
+            <a class="video_panel" th:onclick="showVideo()" th:style="${model.video != null and model.video !='' ? '':'display: none;'}" >
+                <i class="fa fa-play-circle-o"></i>
+                <img id="video_logo" th:src="${@system.getDownloadUrl()+model.pics}" onerror="this.onerror='';this.src='/images/notfound.png'"/>
+            </a>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">联系人</label>
+        <div class="layui-input-block">
+            <input id="linkMan" name="linkMan" th:value="${model.linkMan}" type="text" class="layui-input" placeholder="请输入联系人" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">联系电话</label>
+        <div class="layui-input-block">
+            <input id="linkPhone"  name="linkPhone" th:value="${model.linkPhone}" type="text" class="layui-input" placeholder="请输入联系电话" lay-verify="phone"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">产地</label>
+        <div class="layui-input-block">
+            <input id="address"  name="address" th:value="${model.address}" type="text" class="layui-input" placeholder="请输入产地" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">类别</label>
+        <div class="layui-input-block">
+            <select id="categoryId" name="categoryId">
+                <option value="">请选择类别</option>
+                <option th:each="dict : ${typeList}" th:selected="${dict.id eq model.categoryId}" th:text="${dict.name}" th:value="${dict.id}"></option>
+            </select>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">价格</label>
+        <div class="layui-input-block">
+            <input id="price"  name="price" th:value="${model.price}" type="text" class="layui-input" placeholder="请输入价格" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">市场价格</label>
+        <div class="layui-input-block">
+            <input id="marketPrice"  name="marketPrice" th:value="${model.marketPrice}" type="text" class="layui-input" placeholder="请输入市场价格" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">库存</label>
+        <div class="layui-input-block">
+            <input id="stock"  name="stock" th:value="${model.stock}" type="text" class="layui-input" placeholder="请输入库存" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">计量单位</label>
+        <div class="layui-input-block">
+            <input id="unit"  name="unit" th:value="${model.unit}" type="text" class="layui-input" placeholder="请输入计量单位" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">商品重量</label>
+        <div class="layui-input-block">
+            <input id="weight"  name="weight" th:value="${model.weight}" type="text" class="layui-input" placeholder="请输入商品重量（默认为克）" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">热销商品</label>
+        <div class="layui-input-block">
+            <input name="isHot" type="radio" th:checked="${model.isHot eq 1}" th:value='1' th:title="是" />
+            <input name="isHot" type="radio" th:checked="${model.isHot eq 0}" th:value='0'th:title="否" />
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">上架状态</label>
+        <div class="layui-input-block">
+            <input name="status" type="radio" th:checked="${model.status eq 1}" th:value='1' th:title="上架" />
+            <input name="status" type="radio" th:checked="${model.status eq 0}" th:value='0'th:title="下架" />
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">简介</label>
+        <div class="layui-input-block">
+            <textarea id="description" name="description" class="layui-textarea layui-hide" lay-verify="description"/>[[${model.description}]]</textarea>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/product/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<link rel="stylesheet" th:href="@{/js/player/plyr.css}">
+<script th:src="@{/js/player/plyr.js}"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<form class="layui-form" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <input id="pic" name="pic" type="hidden" th:value="${model.pic}"/>
+    <input id="videofile" name="videofile" type="hidden" th:value="${model.videofile}"/>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">标题</label>
+        <div class="layui-input-block">
+            <input id="title" name="title" th:value="${model.title}" type="text" class="layui-input" placeholder="请输入标题" lay-verify="required"/>
+        </div>
+    </div>
+    <!--图片上传-->
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">封面图</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="img_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传图片</p>
+            </div>
+        </div>
+        <div class="layui-input-inline">
+            <img id="img_logo" class="upload_img" th:style="${model.pic != null and model.pic !='' ? '':'display: none;'}"
+                 th:src="${model.pic}" onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+    </div>
+    <!--视频上传-->
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">视频</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="video_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传视频</p>
+            </div>
+        </div>
+        <div class="layui-input-inline">
+            <a class="video_panel" th:onclick="showVideo()" th:style="${model.videofile != null and model.videofile !='' ? '':'display: none;'}" >
+                <i class="fa fa-play-circle-o"></i>
+                <img id="video_logo" th:src="${model.pic}" onerror="this.onerror='';this.src='/images/notfound.png'"/>
+            </a>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">发布时间</label>
+        <div class="layui-input-block">
+            <input id="createtime" name="createtime" th:value="${#dates.format(model.createtime, 'yyyy-MM-dd')}"
+                   type="text" class="layui-input datetime" placeholder="请选择日期" readonly="readonly" lay-verify="date"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">浏览量</label>
+        <div class="layui-input-block">
+            <input id="readcount" name="readcount" th:value="${model.readcount}"   type="text" class="layui-input layui-disabled" />
+        </div>
+    </div>
+
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">内容</label>
+        <div class="layui-input-block">
+            <textarea id="content" name="content" class="layui-textarea layui-hide" lay-verify="content"/>[[${model.content}]]</textarea>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/transgenic/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<link rel="stylesheet" th:href="@{/js/player/plyr.css}">
+<script th:src="@{/js/player/plyr.js}"></script>
+<script>
+
+</script>
+</body>
+</html>

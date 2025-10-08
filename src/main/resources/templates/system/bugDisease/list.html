@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.w3.org/1999/xhtml">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<blockquote class="layui-elem-quote align_r">
+    <form class="layui-form" action="">
+        <div class="layui-inline">
+            <div class="layui-input-inline">
+                <input type="text" id="name" class="layui-input" placeholder="请输入标题..."/>
+            </div>
+            <div class="layui-input-inline">
+                <select id="type">
+                    <option value="" >请选择类型</option>
+                    <option value="1" >病害</option>
+                    <option value="2" >虫害</option>
+                </select>
+            </div>
+            <a class="layui-btn search_btn" data-type="reload"><i class="fa fa-search"></i>搜索</a>
+        </div>
+        <div class="layui-inline">
+            <a class="layui-btn layui-btn-normal add_btn"><i class="fa fa-plus"></i>添加</a>
+        </div>
+
+
+    </form>
+</blockquote>
+
+<table id="list" lay-filter="list"></table>
+
+<!--操作-->
+<script type="text/html" id="operation">
+    <a class="layui-btn layui-btn-xs layui-btn-normal" lay-event="edit"><i class="fa fa-edit"></i>编辑</a>
+    <a class="layui-btn layui-btn-xs layui-btn-danger" lay-event="del"><i class="fa fa-remove"></i>删除</a>
+</script>
+
+<!--详情操作-->
+<script type="text/html" id="detail">
+    <a lay-event="detail" class="layui-table-link" style="cursor: pointer;">{{d.title}}</a>
+</script>
+
+<script>
+    var typeid = [[${typeid}]];
+    var ishide = true;
+</script>
+<script type="text/html" id="pic">
+    {{#  if(d.pics != null && d.pics != ''){ }}
+    <img onerror="this.onerror='';this.src='/images/notfound.png'" src="{{d.pics}}">
+    {{#  }  }}
+</script>
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/bugDisease/list.js}"></script>
+<!-- 自动生成当前位置信息，需要时引入 -->
+<script type="text/javascript" th:src="@{/common/nav.js}"></script>
+</body>
+</html>

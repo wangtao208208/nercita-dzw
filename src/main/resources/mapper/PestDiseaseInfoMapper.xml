@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.PestDiseaseInfoMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.PestDiseaseInfo">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="feature" jdbcType="VARCHAR" property="feature"/>
+        <result column="reation" jdbcType="VARCHAR" property="reation"/>
+        <result column="prevention" jdbcType="VARCHAR" property="prevention"/>
+        <result column="coverPic" jdbcType="VARCHAR" property="coverPic"/>
+        <result column="createTime" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="addMan" jdbcType="VARCHAR" property="addMan"/>
+        <result column="linkPlantType" jdbcType="INTEGER" property="linkPlantType"/>
+        <result column="linkPlant" jdbcType="INTEGER" property="linkPlant"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id
+        , `name`, feature, reation, prevention, coverPic, createTime, addMan, linkPlantType,
+    linkPlant
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from pest_disease_info
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from pest_disease_info
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <delete id="deletByIds">
+        delete
+        from pest_disease_info
+        where id in (#{id,jdbcType=INTEGER})
+    </delete>
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.nercita.platform.domain.PestDiseaseInfo"
+            useGeneratedKeys="true">
+        insert into pest_disease_info (`name`, feature, reation,
+                                       prevention, coverPic, createTime,
+                                       addMan, linkPlantType, linkPlant)
+        values (#{name,jdbcType=VARCHAR}, #{feature,jdbcType=VARCHAR}, #{reation,jdbcType=VARCHAR},
+                #{prevention,jdbcType=VARCHAR}, #{coverPic,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP},
+                #{addMan,jdbcType=VARCHAR}, #{linkPlantType,jdbcType=INTEGER}, #{linkPlant,jdbcType=INTEGER})
+    </insert>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id"
+            parameterType="com.nercita.platform.domain.PestDiseaseInfo" useGeneratedKeys="true">
+        insert into pest_disease_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">
+                `name`,
+            </if>
+            <if test="feature != null">
+                feature,
+            </if>
+            <if test="reation != null">
+                reation,
+            </if>
+            <if test="prevention != null">
+                prevention,
+            </if>
+            <if test="coverPic != null">
+                coverPic,
+            </if>
+            <if test="createTime != null">
+                createTime,
+            </if>
+            <if test="addMan != null">
+                addMan,
+            </if>
+            <if test="linkPlantType != null">
+                linkPlantType,
+            </if>
+            <if test="linkPlant != null">
+                linkPlant,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="feature != null">
+                #{feature,jdbcType=VARCHAR},
+            </if>
+            <if test="reation != null">
+                #{reation,jdbcType=VARCHAR},
+            </if>
+            <if test="prevention != null">
+                #{prevention,jdbcType=VARCHAR},
+            </if>
+            <if test="coverPic != null">
+                #{coverPic,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="addMan != null">
+                #{addMan,jdbcType=VARCHAR},
+            </if>
+            <if test="linkPlantType != null">
+                #{linkPlantType,jdbcType=INTEGER},
+            </if>
+            <if test="linkPlant != null">
+                #{linkPlant,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.PestDiseaseInfo">
+        update pest_disease_info
+        <set>
+            <if test="name != null">
+                `name` = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="feature != null">
+                feature = #{feature,jdbcType=VARCHAR},
+            </if>
+            <if test="reation != null">
+                reation = #{reation,jdbcType=VARCHAR},
+            </if>
+            <if test="prevention != null">
+                prevention = #{prevention,jdbcType=VARCHAR},
+            </if>
+            <if test="coverPic != null">
+                coverPic = #{coverPic,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                createTime = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="addMan != null">
+                addMan = #{addMan,jdbcType=VARCHAR},
+            </if>
+            <if test="linkPlantType != null">
+                linkPlantType = #{linkPlantType,jdbcType=INTEGER},
+            </if>
+            <if test="linkPlant != null">
+                linkPlant = #{linkPlant,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.nercita.platform.domain.PestDiseaseInfo">
+        update pest_disease_info
+        set `name`        = #{name,jdbcType=VARCHAR},
+            feature       = #{feature,jdbcType=VARCHAR},
+            reation       = #{reation,jdbcType=VARCHAR},
+            prevention    = #{prevention,jdbcType=VARCHAR},
+            coverPic      = #{coverPic,jdbcType=VARCHAR},
+            createTime    = #{createTime,jdbcType=TIMESTAMP},
+            addMan        = #{addMan,jdbcType=VARCHAR},
+            linkPlantType = #{linkPlantType,jdbcType=INTEGER},
+            linkPlant     = #{linkPlant,jdbcType=INTEGER}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <select id="selectByMap" resultMap="BaseResultMap" parameterType="HashMap">
+        select * from pest_disease_info b
+        <where>
+            1=1
+            <if test="linkPlantType != null">
+                and b.linkPlantType= #{linkPlantType}
+            </if>
+            <if test="linkPlant != null">
+                and b.linkPlant= #{linkPlant}
+            </if>
+            <if test="name != null and name !=''">
+                and b.name like concat('%',#{name},'%')
+            </if>
+            <if test="feature != null and feature !=''">
+                and b.feature like concat('%',#{feature},'%')
+            </if>
+            <if test="pageNum1!=null and pageSize1!=null">limit ${pageNum1},${pageSize1}</if>
+        </where>
+
+    </select>
+    <!--随机取5条-->
+    <select id="selectByMapLimt" resultMap="BaseResultMap" parameterType="HashMap">
+        select * from pest_disease_info b left join dict_plant d on d.id=b.linkPlant
+        <where>
+            1=1
+            <if test="linkPlantType != null">
+                and b.linkPlantType= #{linkPlantType}
+            </if>
+            <if test="linkPlant != null">
+                and b.linkPlant= #{linkPlant}
+            </if>
+            <if test="name != null and name !=''">
+                and b.name like concat('%',#{name},'%')
+            </if>
+            <if test="feature != null and feature !=''">
+                and b.feature like concat('%',#{feature},'%')
+            </if>
+            <if test="plantName != null and plantName !=''">
+                and d.name like concat('%',#{plantName},'%')
+            </if>
+        </where>
+        limit 0,5
+    </select>
+<!--    <resultMap id="dpiListResultMap" type="com.nercita.project.domain.vo.PestDiseaseInfoVO">-->
+<!--        <id column="id" property="id"></id>-->
+<!--        <result column="name" property="name"></result>-->
+<!--        <result column="feature" property="feature"></result>-->
+<!--        <result column="reation" property="reation"></result>-->
+<!--        <result column="prevention" property="prevention"></result>-->
+<!--        <result column="coverPic" property="coverPic"></result>-->
+<!--        <result column="plantTypeName" property="plantTypeName"></result>-->
+<!--        <result column="plantName" property="plantName"></result>-->
+<!--    </resultMap>-->
+<!--    <select id="getList" resultMap="dpiListResultMap">-->
+<!--        select pdi.id,pdi.name,pdi.feature,pdi.reation,pdi.prevention,pdi.coverPic,dt.name as plantTypeName, dp.name as-->
+<!--        plantName from pest_disease_info pdi-->
+<!--        LEFT JOIN dict_type dt on pdi.linkPlantType = dt.id-->
+<!--        left join dict_plant dp on pdi.linkPlant = dp.id-->
+<!--        <where>-->
+<!--            1=1-->
+<!--            <if test="linkPlantType != null">-->
+<!--                and pdi.linkPlantType= #{linkPlantType}-->
+<!--            </if>-->
+<!--            <if test="linkPlant != null">-->
+<!--                and pdi.linkPlant= #{linkPlant}-->
+<!--            </if>-->
+<!--            <if test="name != null and name !=''">-->
+<!--                and pdi.name like concat('%',#{name},'%')-->
+<!--            </if>-->
+<!--            <if test="feature != null and feature !=''">-->
+<!--                and pdi.feature like concat('%',#{feature},'%')-->
+<!--            </if>-->
+<!--        </where>-->
+<!--        order by pdi.createTime desc-->
+<!--    </select>-->
+
+
+</mapper>

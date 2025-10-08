@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+
+<!--资讯二级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--二级内容 start-->
+    <div class="information_content_box1200" id="About">
+        <ul class="leftsidebar" style="margin-right: 0px;">
+            <li th:class="${typeid == 9 or typeid eq null ? 'bg_color' : ''}" onclick="tixi(9)"><span>技术成果</span><span class="fa fa-angle-right"></span></li>
+            <li th:class="${typeid == 8 ? 'bg_color' : ''}" onclick="tixi(8)"><span>示范帮扶</span><span class="fa fa-angle-right"></span></li>
+        </ul>
+
+        <div class="Agriculturalnews-content-border">
+            <div class="Agriculturalnews-content-ul">
+                <ul id="list">
+
+                </ul>
+
+                <!--分页 start-->
+                <div id="change_page" style="text-align: center;float:none"></div>
+                <!--分页 end-->
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+    <!--二级内容 end-->
+
+</div>
+<!--资讯二级页面 end-->
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/baseinfos/index.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

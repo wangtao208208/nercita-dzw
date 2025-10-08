@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<form class="layui-form form-80">
+    <input id="noticeId" type="hidden" th:value="${model.noticeId}"/>
+    <input id="noticeType" type="hidden" th:value="${noticeType eq null ? model.noticeType : noticeType}"/>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">标题</label>
+        <div class="layui-input-block">
+            <input id="noticeTitle" th:value="${model.noticeTitle}" type="text" class="layui-input" placeholder="请输入标题" lay-verify="required"/>
+        </div>
+    </div>
+    <!--<div class="layui-form-item layui-row layui-col-xs12">-->
+    <!--<label class="layui-form-label">发布日期</label>-->
+    <!--<div class="layui-input-block">-->
+    <!--<input id="createTime" th:value="${#dates.format(model.createTime, 'yyyy-MM-dd')}" type="text" class="layui-input datetime" placeholder="请选择日期" readonly="readonly" lay-verify="date"/>-->
+    <!--</div>-->
+    <!--</div>-->
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">内容</label>
+        <div class="layui-input-block">
+            <textarea id="noticeContent" class="layui-textarea layui-hide" lay-verify="content"/>[[${model.noticeContent}]]</textarea>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <div class="layui-input-block">
+            <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+            <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/notice/edit.js}"></script>
+</body>
+</html>

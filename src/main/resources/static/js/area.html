@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no, width=device-width">
+    <link rel="stylesheet" href="https://a.amap.com/jsapi_demos/static/demo-center/css/demo-center.css" type="text/css">
+    <style>
+        html, body, #container {
+            height: 100%
+        }
+
+        .btn {
+            width: 6rem;
+            margin: 0 1rem 0 4.5rem;
+        }
+
+        .input-card {
+            top: 1rem;
+            left: 1rem;
+            bottom: 0;
+            right: 0;
+            height: 11rem;
+            font-size: 14px;
+            width: 19rem;
+            text-align: center;
+        }
+        b{
+            font-weight: bold;
+            color:red;
+            font-family: Arial;
+        }
+    </style>
+    <title>距离、面积测量工具</title>
+</head>
+<body>
+<div id='container'></div>
+<div class="input-card">
+    <div class="input-item">
+        <input type="radio" name='func' value='measureArea' checked=""><span class="input-text">面积测量</span>
+        <input type="radio" name='func' value='rule'><span class="input-text">距离测量</span>
+    </div>
+    <div class="input-item">
+        <input id="close" type="button" class="btn" value="清除结果"/>
+    </div>
+    <div class="input-item" style="font-size: 12px; text-align: left; color:#666">
+        说明：鼠标单击左键绘制区域，绘制完成后单击右键显示结果。
+    </div>
+</div>
+<script src="https://webapi.amap.com/maps?v=1.4.15&key=2d55bb94475c6821816a95dd15918ea7&plugin=AMap.MouseTool"></script>
+<script type="text/javascript">
+    var map = new AMap.Map('container', {
+        zoom: 15
+    });
+
+    map.plugin(["AMap.MapType"],function(){
+        //地图类型切换
+        var type= new AMap.MapType({
+            defaultType:0
+        });
+        map.addControl(type);
+    });
+
+    var mouseTool = new AMap.MouseTool(map);
+
+    function draw(type) {
+        switch (type) {
+            case 'rule': {
+                mouseTool.rule({
+                    startMarkerOptions: {//可缺省
+                        icon: new AMap.Icon({
+                            size: new AMap.Size(19, 31),//图标大小
+                            imageSize: new AMap.Size(19, 31),
+                            image: "https://webapi.amap.com/theme/v1.3/markers/b/start.png"
+                        })
+                    },
+                    endMarkerOptions: {//可缺省
+                        icon: new AMap.Icon({
+                            size: new AMap.Size(19, 31),//图标大小
+                            imageSize: new AMap.Size(19, 31),
+                            image: "https://webapi.amap.com/theme/v1.3/markers/b/end.png"
+                        }),
+                        offset: new AMap.Pixel(-9, -31)
+                    },
+                    midMarkerOptions: {//可缺省
+                        icon: new AMap.Icon({
+                            size: new AMap.Size(19, 31),//图标大小
+                            imageSize: new AMap.Size(19, 31),
+                            image: "https://webapi.amap.com/theme/v1.3/markers/b/mid.png"
+                        }),
+                        offset: new AMap.Pixel(-9, -31)
+                    },
+                    lineOptions: {//可缺省
+                        strokeStyle: "solid",
+                        strokeColor: "#FF33FF",
+                        strokeOpacity: 1,
+                        strokeWeight: 2
+                    }
+                    //同 RangingTool 的 自定义 设置，缺省为默认样式
+                });
+                break;
+            }
+            case 'measureArea': {
+                //mouseTool.measureArea({
+                mouseTool.polygon({
+                    strokeColor: '#FF533A',
+                    fillColor: '#80d8ff',
+                    fillOpacity: 0.5
+                    //同 Polygon 的 Option 设置
+                });
+                break;
+            }
+        }
+    }
+
+    mouseTool.on('draw', function (type, obj) {
+        //取得绘制的多边形的每一个点坐标
+        var polygonItem = type.obj;
+        var path = polygonItem.getPath();//取得绘制的多边形的每一个点坐标
+
+        // 计算区域面积
+        var area = Math.round(AMap.GeometryUtil.ringArea(path));
+        //console.log('区域面积' + area + '平方米');
+
+        // 创建纯文本标记
+        var text = new AMap.Text({
+            text: '区域面积：<br/><b>' + area + '</b>平方米，<b>' + (area * 0.0015).toFixed(2) + '</b>亩',
+            anchor: 'center', // 设置文本标记锚点
+            cursor: 'pointer',
+            style: {
+                'padding': '.5rem 1rem',
+                'border-radius': '.25rem',
+                'background-color': 'white',
+                'border-width': 0,
+                'box-shadow': '0 2px 6px 0 rgba(114, 124, 245, .5)',
+                'text-align': 'left',
+                'font-size': '16px'
+            },
+            position: [path[0].lng, path[0].lat]
+        });
+
+        text.setMap(map);
+    });
+
+
+    var radios = document.getElementsByName('func');
+    for (var i = 0; i < radios.length; i += 1) {
+        radios[i].onchange = function (e) {
+            draw(e.target.value)
+        }
+    }
+    radios[0].checked = true;
+    draw('measureArea');
+
+    document.getElementById('close').onclick = function () {
+        mouseTool.close(true);//关闭，并清除覆盖物
+        map.clearMap();
+        radios[0].checked = true;
+        draw('measureArea');
+    }
+</script>
+</body>
+</html>

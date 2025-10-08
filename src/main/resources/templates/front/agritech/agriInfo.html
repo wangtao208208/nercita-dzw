@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+
+<!--二级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">农技<i class="fa fa-angle-right"></i>农情列表</span>
+    </div>
+    <!--当前位置 end-->
+
+    <!--二级内容背景 start-->
+    <div class="secondlevel-container-bg clearfix">
+        <div class="width1160">
+            <!--日志左侧 start-->
+            <!--二级标题 start-->
+            <div class="agrsituation2-secondlevel-container">
+                <span class="title-secondlevel-container-header">农情</span>
+                <span class="title-secondlevel-container-content">农情上报 及时反馈</span>
+            </div>
+            <!--二级标题 end-->
+            <!--小二级菜单 start-->
+            <div class="agrsituation2-secondnav-border clearfix">
+                <ul>
+                    <li id="li_" class="current"><a style="cursor: pointer"  onclick="selectData()">全部</a></li>
+                    <li id="li_1"><a style="cursor: pointer"  onclick="selectData(1)">病虫草害</a></li>
+                    <li id="li_2"><a style="cursor: pointer" onclick="selectData(2)">苗情</a></li>
+                    <li id="li_3"><a style="cursor: pointer" onclick="selectData(3)">自然灾害</a></li>
+                    <li id="li_4"><a style="cursor: pointer" onclick="selectData(4)">墒情</a></li>
+                    <li id="li_5"><a style="cursor: pointer" onclick="selectData(5)">技术咨询</a></li>
+                    <li id="li_6"><a style="cursor: pointer" onclick="selectData(6)">其他</a></li>
+                </ul>
+            </div>
+            <!--小二级菜单 end-->
+
+            <!--历史日志列表 start-->
+            <div class="dailyrecord2-content-border">
+                <ul class="clearfix" id="list">
+
+                </ul>
+
+                <!--分页 start-->
+                <div id="change_page" style="text-align: center;float:none"></div>
+                <!--分页 end-->
+            </div>
+            <!--历史日志列表 end-->
+        </div>
+    </div>
+    <!--二级内容背景 end-->
+</div>
+<!--二级页面 end-->
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/agritech/agriInfo.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

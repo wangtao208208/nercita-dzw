@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var id = '[[${id}]]';
+</script>
+<style>
+    #content p{line-height: 30px; text-indent: 2rem;}
+</style>
+
+<!--产品详情三级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">农技<i class="fa fa-angle-right"></i>实用技术<i class="fa fa-angle-right"></i>文章详情</span>
+    </div>
+    <!--当前位置 end-->
+
+    <div class="secondlevel-container-bg">
+        <div class="width1160">
+            <div class="title-thirdtext-container">
+                <h4 style="width: 100%; text-align: center"><label id="title"></label></h4>
+                <span style="text-align: center">作者：<label id="name"></label></span>
+                <span style="text-align: center">阅读次数：<label id="readCount"></label></span>
+                <span style="text-align: center">日期：<label id="createTime"></label></span>
+            </div>
+            <div class="introduction3-border clearfix" id="content">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/agritech/threadDetail.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

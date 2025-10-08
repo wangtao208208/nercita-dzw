@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+
+<!--资讯二级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+<!--    <div class="site-container">-->
+<!--        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>-->
+<!--        <span class="site-container-content">首页<i class="fa fa-angle-right"></i>资讯</span>-->
+<!--    </div>-->
+    <!--当前位置 end-->
+
+    <!--当前banner图 start--
+    <div class="information_box">
+        <div class="second_top_Bigbmp_box second_top_Bigbmp_bg01">
+            <div class="second_top_Bigbmp_content">
+                <h6>实用技术</h6>
+                <p>及时发布农业发展重大事件、科研创新、国际国内合作交流、科技服务等进展，保障呈现最新的农业科研和成果动态。</p>
+            </div>
+        </div>
+    </div>
+    当前banner图 end-->
+    <!--二级内容 start-->
+    <div class="information_content_box1200" id="About">
+<!--        <ul class="leftsidebar" style="margin-right: 0px;">-->
+<!--            <li th:class="${typeid == 2 or typeid eq null ? 'bg_color' : ''}" onclick="sub(2)"><span>三农资讯</span><span class="fa fa-angle-right"></span></li>-->
+<!--            <li th:class="${typeid == 3 ? 'bg_color' : ''}" onclick="sub(3)"><span>政策法规</span><span class="fa fa-angle-right"></span></li>-->
+<!--        </ul>-->
+                <div class="layui-inline" style="width: 100%; text-align: left;">
+                    <div class="layui-input-inline">
+                        <input type="text" id="title" class="layui-input" placeholder="请输入标题..."/>
+                    </div>
+                    <div class="layui-input-inline">
+                        <input type="text" id="content" class="layui-input" placeholder="请输入内容..."/>
+                    </div>
+                    <a class="layui-btn search_btn" data-type="reload"><i class="fa fa-search"></i> 搜索</a>
+                </div>
+                   <div style="display: flex; justify-content: space-between; width: 100%;">
+                        <div class="Agriculturalnews-content-ul">
+                            <ul id="list">
+                            </ul>
+                            <!--分页 start-->
+                            <div id="change_page" style="text-align: center;float:none"></div>
+                            <!--分页 end-->
+                       </div>
+                       <div>
+                           <h3 style="display: inline-block; border-bottom: 2px solid #007bff; padding-bottom: 5px;">
+                               🔭&nbsp;热门技术
+                           </h3>
+                           <ul id="list2" style="margin-top: 15px;"></ul>
+                       </div>
+                    </div>
+        <div class="clearfix"></div>
+    </div>
+    <!--二级内容 end-->
+
+</div>
+<!--资讯二级页面 end-->
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/baseinfos/index.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

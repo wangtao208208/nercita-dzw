@@ -1,0 +1,98 @@
+#mingcheng {
+    color: #ababab;
+}
+
+#xiahuaxian {
+    border-bottom: 1px solid #e2e2e2;
+    width: 80%;
+    height: 50px;
+}
+
+#form-text {
+    padding-left: 60px;
+}
+
+#xiahuaxian #mingcheng {
+    text-align: left !important;
+}
+
+#xiahuaxian .layui-input-block {
+    margin-left: 188px;
+}
+
+.layui-form-item {
+    border: 1px solid #ddd;
+    margin: 0;
+    border-bottom: none;
+}
+
+.layui-form-label {
+    background: #eee;
+    padding: 19px 10px;
+    text-align: center;
+}
+
+.layui-input-block {
+    padding: 10px 0;
+    margin-right: 10px;
+}
+
+.border_none {
+    border: none !important;
+}
+
+.table_border {
+    border-bottom: 1px solid #ddd;
+}
+
+
+.nmyy_xq_tab {
+    width: 90%;
+    margin: 0 auto;
+    padding:10px 0;
+}
+
+.nmyy_xq_tab table {
+    width: 100%;
+}
+
+.nmyy_xq_tab table tbody tr td {
+    height: 40px;
+    line-height: 40px;
+    border: 1px solid #e8e8e8;
+    font-size: 14px;
+    color: #666;
+}
+
+.nmyy_xq_tab table tbody tr td em {
+    padding: 10px;
+    font-style: normal;
+    color: #666;
+    line-height: 26px;
+    display: block;
+    text-align: justify;
+}
+
+.nmyy_xq_tab table tbody tr td em i {
+    margin-right: 15px;
+    font-style: normal;
+}
+
+.nmyy_xq_tab table tbody tr td.xq_tit_td {
+    width: 150px;
+    background: #f5faf6;
+}
+
+.nmyy_xq_tab table tbody tr td.xq_tit_td span {
+    padding: 10px;
+    font-size: 14px;
+    color: #333;
+    line-height: 20px;
+    display: block;
+    text-align: justify; /* font-weight:bold; */
+}
+
+.nmyy_xq_tab table tbody tr td img {
+    height: 180px;
+    max-width: 100%
+}

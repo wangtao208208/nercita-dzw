@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9; IE=10; IE=11"/>
+	<title>智能巡检长势及病虫害识别</title>
+	<link rel="stylesheet" href="css/style.css" th:href="@{/front/css/onespring_style.css}"  />
+	<link rel="stylesheet" th:href="@{/plant/css/style.css}">
+	<link rel="stylesheet" href="./layui/dist/css/layui.css" th:href="@{/js/dist/css/layui.css}">
+	<script src="./layui/dist/layui.js"  th:src="@{/js/dist/layui.js}"></script>
+	<script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<script th:inline="javascript">
+	var ctx = [[@{
+		/}]];
+	var captchaType = [[${captchaType}]];
+</script>
+<body class="chgyzht_indexbg">
+	<header><h1>智能巡检长势及病虫害识别</h1></header>
+	<nav>
+		<a th:href="@{'/front/index'}"  target="_blank" class="left ">长势监测</a>
+		<a th:href="@{'/plantlist/index'}"  target="_blank" class="left current">病害识别</a>
+		<a th:href="@{'/plantlist/index2'}"  target="_blank" class="left">长势识别</a>
+
+		<a th:href="@{'/index'}" target="_blank" class="right">系统管理</a>
+		<a th:href="@{'/front/pestDatabase'}"  target="_blank" class="right ">病虫害库</a>
+		<a th:href="@{'/front/record'}"  target="_blank" class="right ">现场采集</a>
+		<div class="clearfix"></div>
+	</nav>
+
+	<div class="chgyzht_index_container_box">
+		<div class="index_box2">
+			<div class="index_box2_con">
+				<div class="index_box2_t">拍照指南</div>
+				<div class="index_box2_tt">
+					<img th:src="@{/plant/images/index_icon5.png}">
+					<h2>病虫害识别</h2>
+				</div>
+
+				<div class="index_box2_tt1">为了能够更准确的诊断病情，请将识别主体放入框内拍摄！</div>
+			</div>
+		</div>
+		<div class="index_foot">
+			<ul class="index_foot_list"  >
+				<li><img th:src="@{/plant/images/index_icon1.png}" class="img1">
+					<h2>上传图片</h2>
+				</li>
+				<li id="cardfront" style="cursor:pointer" ><img th:src="@{/plant/images/index_icon2.png}"></li>
+				<li><img th:src="@{/plant/images/index_icon3.png}" class="img1">
+					<h2>识别记录</h2>
+				</li>
+			</ul>
+		</div>
+		<div class="clearfix"></div>
+	</div>
+
+<script>
+	layui.config({
+		version: false,
+		debug: false,
+		base: ctx+'layui/lay/modules/'
+
+	});
+	layui.use(['form', 'layer', 'layedit', 'laydate', 'upload', 'autocomplete'], function () {
+		var form = layui.form
+		layer = parent.layer === undefined ? layui.layer : top.layer,
+				laypage = layui.laypage,
+				upload = layui.upload,
+				layedit = layui.layedit,
+				laydate = layui.laydate,
+				$ = layui.jquery;
+		autocomplete = layui.autocomplete,
+				//用于同步编辑器内容到textarea
+
+				uploadfront = layui.upload; //得到 upload 对象
+		uploadback = layui.upload; //得到 upload 对象
+
+
+		//创建一个上传组件
+		uploadfront.render({
+			elem: '#cardfront',
+			url: ctx + "plantlist/upload/front/",
+			accept: 'file',
+			exts: 'jpg|png|gif|bmp|jpeg',
+			size: 1 * 1024,
+			multiple: true,
+			before: function (obj) {
+				layer.load(2, {shade: [0.1, '#000']});
+				obj.preview(function (index, file, result) {
+					$('#cardfrontimg').attr('src', result); //图片链接（base64）
+				});
+			},
+
+			done: function (data) { //上传后的回调
+				layer.closeAll('loading'); //关闭loading
+				if (data.code == 0) {
+					if (data.id != null && data.id != undefined) {
+						window.location.href=ctx+"plantlist/comparison?id="+data.id;
+					}
+					top.layer.msg(msg, {shade: 0.3, time: time}, function () {
+						$('#idphotoFront').val(data.filepath)
+						layer.close();
+					});
+				} else {
+					alert("失败");
+					top.layer.msg(data.msg, {shade: 0.3, time: 3000}, function () {
+						layer.close();
+					});
+				}
+			}
+		});
+
+
+	});
+</script>
+
+
+</body>
+
+</html>

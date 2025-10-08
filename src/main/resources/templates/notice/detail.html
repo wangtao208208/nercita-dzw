@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+<style>
+    .content {
+        width: 94%;
+        padding: 0 3%;
+        text-align: left;
+        line-height: 30px;
+        color: #333
+    }
+    .content a {
+        color: #1E9FFF
+    }
+    .content p {
+        text-indent: 2rem;
+    }
+</style>
+
+<body class="childrenBody">
+
+<fieldset class="layui-elem-field layui-field-title magt30">
+    <legend th:text="${model.noticeTitle}"></legend>
+</fieldset>
+<div style="width: 100%; text-align: center; margin-bottom: 30px;">
+    <span>发布日期：</span><span th:text="${#dates.format(model.createTime, 'yyyy-MM-dd')}"></span>
+</div>
+<div class="content" th:utext="${model.noticeContent}">
+</div>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/notice/detail.js}"></script>
+</body>
+</html>

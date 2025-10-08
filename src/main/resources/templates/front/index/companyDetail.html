@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<style>
+    .introduction3-border p, span {
+        font-size: 16px !important;
+        line-height: 30px;
+        color: #333;
+    }
+</style>
+
+<!--产品详情三级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">首页<i class="fa fa-angle-right"></i>企业名录<i class="fa fa-angle-right"></i>企业详情</span>
+    </div>
+    <!--当前位置 end-->
+
+    <!--三级内容背景 start-->
+    <div class="secondlevel-container-bg">
+        <div class="width1160">
+            <!--三级标题 start-->
+            <div class="title-thirdtext-container">
+                <h4>企业详情</h4>
+            </div>
+            <!--三级标题 end-->
+            <!--产品详情内容 start-->
+            <div class="attribute-company3-border clearfix">
+                <div class="Bigbmp"><img style="object-fit: cover; border-radius: 5px;" th:src="${model.pic}" onerror="this.src='/images/company.jpg'"></div>
+                <h4>[[${model.name}]]</h4>
+                <div class="incharge">负责人：<span>[[${model.linkman}]]</span></div>
+                <div class="phone">联系电话：<span>[[${model.phone}]]</span></div>
+                <div class="phone">主要产业：<span>[[${model.industry}]]</span></div>
+                <div class="dress">公司地址：<span>[[${model.address}]]</span></div>
+            </div>
+            <!--产品详情内容 end-->
+            <!--三级标题 start-->
+            <div class="title-thirdtext-container">
+                <h4>公司介绍</h4>
+            </div>
+            <!--三级标题 end-->
+            <!--详细介绍 start-->
+            <div class="company3-details-border clearfix">
+            [(${model.content})]
+            </div>
+        </div>
+    </div>
+    <!--三级内容背景 end-->
+</div>
+<!--产品详情三级页面 end-->
+
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

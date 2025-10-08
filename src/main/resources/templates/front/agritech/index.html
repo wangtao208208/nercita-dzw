@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+
+<!--农技小一级页面 start-->
+<div class="agrtechnology-body-bg">
+    <div class="agrtechnology-border">
+        <!--直播课堂 start-->
+        <div class="agrtech-LiveClass-border">
+            <div class="agrtech-title">
+                <h4>
+                    <div class="icon_main" style="float: left; margin: 0px 8px 0 0;">
+                        <svg t="1597837661311" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="17239" width="24" height="24">
+                            <path d="M796.444444 492.231111l129.848889-62.72A28.444444 28.444444 0 0 1 967.111111 455.111111V769.422222a28.444444 28.444444 0 0 1-40.817778 25.6L796.444444 732.273778V853.333333a56.888889 56.888889 0 0 1-56.888888 56.888889H113.777778a56.888889 56.888889 0 0 1-56.888889-56.888889V398.222222a56.888889 56.888889 0 0 1 56.888889-56.888889h625.777778a56.888889 56.888889 0 0 1 56.888888 56.888889v94.008889z m0 176.440889l111.786667 53.987556v-220.814223L796.444444 555.804444v112.839112zM113.777778 398.222222v455.111111h625.777778V398.222222H113.777778z m398.222222-85.333333a113.777778 113.777778 0 1 1 0-227.555556 113.777778 113.777778 0 0 1 0 227.555556z m0-56.888889a56.888889 56.888889 0 1 0 0-113.777778 56.888889 56.888889 0 0 0 0 113.777778z m-227.555556 56.888889a85.333333 85.333333 0 1 1 0-170.666667 85.333333 85.333333 0 0 1 0 170.666667z m0-56.888889a28.444444 28.444444 0 1 0 0-56.888889 28.444444 28.444444 0 0 0 0 56.888889z m56.888889 475.676444v-227.555555a28.444444 28.444444 0 0 1 42.552889-24.689778l199.111111 113.777778a28.444444 28.444444 0 0 1 0 49.379555l-199.111111 113.777778A28.444444 28.444444 0 0 1 341.333333 731.676444z m56.888889-178.545777V682.666667l113.322667-64.768L398.222222 553.130667z"
+                                  p-id="17240" fill="#ffffff"></path>
+                        </svg>
+                    </div>
+                    直播课堂
+                </h4>
+                <div class="title-more01"><a th:href="@{/agritech/expertLiveList}" target="_blank">更多<i class="fa fa-angle-double-right"></i></a></div>
+            </div>
+            <div class="agrtech-content-border clearfix">
+                <div class="agrtech-content-left" id="first_live">
+                    <div class="agrtech-living-content-border"><a href="javascript:void(0)"
+                                                                  onclick="showVideo('http://njtg.nercita.org.cn//group1/M00/13/68/wKgJm2Mf7QeAAgUbBZMB6I1v5lQ257.mp4','麦茬全秸秆覆盖花生机械化免耕播种技术','3533','2019-11-06','农业技术')">
+                        <div class="Bigbmp" style="box-shadow:0px 0px 10px #cfcfcf;border-radius: 10px;"><img src="http://njtg.nercita.org.cn//group1/M00/13/68/wKgJm2Mf7QWAT2VjAAI4na0XtrM404.jpg">
+                            <div class="info_title"><h3 class="layui-timeline-title" style="color:#fff; font-size: 20px; cursor: pointer;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+                                麦茬全秸秆覆盖花生机械化免耕播种技术</h3><span style="float: left; width: 50%;"></span><span
+                                    style="float: left; width: 50%;">观看人数：6996</span></div>
+                        </div>
+                        <div class="videoplay"><img th:src="@{/images/nongji-icon08.png}"></div>
+                    </a>
+                        <div class="living">推荐课堂</div>
+                    </div>
+                </div>
+                <div class="agrtech-content-right">
+                    <div class="agrtech-livelist-Rborder">
+                        <div class="agrtech-livelist-content-border">
+                            <ul id="list_live">
+                                <li onclick="showVideo('http://njtg.nercita.org.cn//group2/M00/0B/80/wKgJmV_1I02AXms1AVi8NudZ1GQ383.mp4','春种大麦秋种菜','','2604','2021-01-06','农业科技')">
+                                    <div class="Bigbmp" style="box-shadow:0px 0px 5px #cfcfcf;border-radius: 5px;"><img src="http://njtg.nercita.org.cn//group2/M00/03/FF/wKgJmF_1I0yAZdMYAA6U3LE2mOc297.jpg"></div>
+                                    <div class="videoplay"><img th:src="@{/images/nongji-icon08.png}"></div>
+                                    <h4>春种大麦秋种菜</h4>
+                                    <div class="speaker"><span>观看人次：4735</span></div>
+                                </li>
+                                <li onclick="showVideo('http://njtg.nercita.org.cn/resources/uploads/video/yn/春茶生产技术.mp4','春茶生产技术','null','16161','2020-04-07','云南频道')">
+                                    <div class="Bigbmp" style="box-shadow:0px 0px 5px #cfcfcf;border-radius: 5px;"><img th:src="@{http://njtg.nercita.org.cn/resources/uploads/video/yn/cc.jpg}"></div>
+                                    <div class="videoplay"><img th:src="@{/images/nongji-icon08.png}"></div>
+                                    <h4>春茶生产技术</h4>
+                                    <div class="speaker"><span>观看人次：5485</span></div>
+                                </li>
+                                <li onclick="showVideo('http://njtg.nercita.org.cn//group1/M00/03/5A/wKgJmmDGtWOAIUXfANrH6uV5eK0357.mp4','产业调查：“结构性产能过剩”如何破局？','','1800','2021-06-14','产业资讯')">
+                                    <div class="Bigbmp" style="box-shadow:0px 0px 5px #cfcfcf;border-radius: 5px;"><img src="http://njtg.nercita.org.cn//group1/M00/03/59/wKgJm2DGtWOAQHt8AB_Vw4pPGK0412.jpg"></div>
+                                    <div class="videoplay"><img th:src="@{/images/nongji-icon08.png}"></div>
+                                    <h4>产业调查：“结构性产能过剩”如何破局？</h4>
+                                    <div class="speaker"><span>观看人次：8472</span></div>
+                                </li>
+                                <li onclick="showVideo('http://njtg.nercita.org.cn//group1/M00/03/5A/wKgJmmDHAZ6ABFGCAFEqAy0B2II455.mp4','积极推进转型升级 为产业注入新生机','','1169','2021-06-14','三农资讯')">
+                                    <div class="Bigbmp" style="box-shadow:0px 0px 5px #cfcfcf;border-radius: 5px;"><img src="http://njtg.nercita.org.cn//group1/M00/03/59/wKgJm2DHAZ2ACuN1AATXaDIWDhA985.jpg"></div>
+                                    <div class="videoplay"><img th:src="@{/images/nongji-icon08.png}"></div>
+                                    <h4>积极推进转型升级 为产业注入新生机</h4>
+                                    <div class="speaker"><span>观看人次：2735</span></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--直播课堂 end-->
+
+
+
+
+        <!--实用技术 start-->
+        <div class="agrtech-LiveClass-border">
+            <div class="agrtech-title">
+                <h4>
+                    <div class="icon_main" style="float: left; margin: 0px 8px 0 0;">
+                        <svg t="1597838145826" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22813" width="24" height="24">
+                            <path d="M824.32 5.12 199.68 5.12c-86.016 0-155.648 68.608-155.648 153.6l0 707.584c0 84.992 69.632 153.6 155.648 153.6l623.616 0c86.016 0 155.648-68.608 155.648-153.6L978.944 158.72C979.968 73.728 910.336 5.12 824.32 5.12zM908.288 865.28c0 45.056-37.888 82.944-83.968 82.944l-623.616 0c-46.08 0-83.968-36.864-83.968-82.944l0-707.584c0-45.056 37.888-82.944 83.968-82.944l623.616 0c46.08 0 83.968 36.864 83.968 82.944L908.288 865.28z"
+                                  p-id="22814" fill="#ffffff"></path>
+                            <path d="M258.048 314.368l269.312 0c19.456 0 35.84-15.36 35.84-35.84 0-19.456-16.384-35.84-35.84-35.84L258.048 242.688c-19.456 0-35.84 15.36-35.84 35.84C221.184 299.008 237.568 314.368 258.048 314.368z"
+                                  p-id="22815" fill="#ffffff"></path>
+                            <path d="M765.952 476.16 258.048 476.16c-19.456 0-35.84 15.36-35.84 35.84 0 19.456 16.384 35.84 35.84 35.84l508.928 0c19.456 0 35.84-15.36 35.84-35.84S786.432 476.16 765.952 476.16z"
+                                  p-id="22816" fill="#ffffff"></path>
+                            <path d="M765.952 709.632 258.048 709.632c-19.456 0-35.84 15.36-35.84 35.84 0 19.456 16.384 35.84 35.84 35.84l508.928 0c19.456 0 35.84-15.36 35.84-35.84C802.816 724.992 786.432 709.632 765.952 709.632z"
+                                  p-id="22817" fill="#ffffff"></path>
+                        </svg>
+                    </div>
+                    实用技术
+                </h4>
+                <div class="title-more01"><a th:href="@{agritech/threadList}" target="_blank">更多<i class="fa fa-angle-double-right"></i></a></div>
+            </div>
+            <!--实用技术列表 start-->
+            <div class="technical-container">
+                <ul id="list_threads">
+
+                </ul>
+            </div>
+            <!--实用技术列表 end-->
+        </div>
+        <!--实用技术 end-->
+
+        <!--培训课堂 start-->
+        <div class="agrtech-LiveClass-border">
+            <div class="agrtech-title">
+                <h4>
+                    <div class="icon_main" style="float: left; margin: 0px 8px 0 0;">
+                        <svg t="1597838203210" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="23725" width="24" height="24">
+                            <path d="M897.982 141.131H666.279c-65.023 0-122.039 34.268-154.002 85.721-31.964-51.452-88.98-85.721-154.003-85.721H124.661c-50.038 0-90.59 40.553-90.59 90.589v513.054c0 50.034 40.553 90.59 90.59 90.59h282.574c22.916 32.854 60.986 54.354 104.085 54.354 43.095 0 81.168-21.5 104.085-54.354H897.98c50.019 0 90.589-40.556 90.589-90.59V231.72c-0.001-50.036-40.572-90.589-90.589-90.589z m36.236 603.64c0 20.012-16.225 36.235-36.235 36.235h-316.47c-8.045 31.257-36.422 54.354-70.19 54.354s-62.143-23.097-70.19-54.354h-316.47c-20.013 0-36.235-16.225-36.235-36.235V231.718c0-20.012 16.225-36.235 36.235-36.235h233.613c70.048 0 126.826 56.779 126.826 126.826v297.842h0.091c1.076 14.017 12.78 25.063 27.087 25.063 14.292 0 26.007-11.045 27.087-25.063h0.091V322.31c0-70.048 56.778-126.826 126.825-126.826h231.703c20.012 0 36.235 16.225 36.235 36.235l-0.001 513.052z"
+                                  fill="#ffffff" p-id="23726"></path>
+                            <path d="M390.398 389.991c0 12.494-10.128 22.624-22.624 22.624H223.548c-12.494 0-22.624-10.128-22.624-22.624s10.128-22.624 22.624-22.624h144.226c12.494 0 22.624 10.128 22.624 22.624z m0 197.957c0 12.494-10.128 22.624-22.624 22.624H223.548c-12.494 0-22.624-10.128-22.624-22.624s10.128-22.624 22.624-22.624h144.226c12.494 0 22.624 10.128 22.624 22.624z m432.678-197.957c0 12.494-10.128 22.624-22.624 22.624H656.226c-12.494 0-22.624-10.128-22.624-22.624s10.128-22.624 22.624-22.624h144.226c12.494 0 22.624 10.128 22.624 22.624z m0 197.957c0 12.494-10.128 22.624-22.624 22.624H656.226c-12.494 0-22.624-10.128-22.624-22.624s10.128-22.624 22.624-22.624h144.226c12.494 0 22.624 10.128 22.624 22.624z"
+                                  fill="#ffffff" p-id="23727"></path>
+                        </svg>
+                    </div>
+                    培训课堂
+                </h4>
+                <div class="title-more01"><a th:href="@{/agritech/transgenicInfoList}" target="_blank">更多<i class="fa fa-angle-double-right"></i></a></div>
+            </div>
+            <div class="agrlecturehall-content-border clearfix">
+                <ul id="list_transgenicInfo">
+
+                </ul>
+            </div>
+        </div>
+        <!--培训课堂 end-->
+    </div>
+</div>
+<!--农技小一级页面 end-->
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/agritech/index.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+<link rel="stylesheet" th:href="@{/js/player/plyr.css}">
+<script th:src="@{/js/player/plyr.js}"></script>
+</body>
+             

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var categoryId = '[[${industry.id}]]';
+</script>
+
+<!--优品小一级页面 start-->
+<div class="agrtechnology-body-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">优品<i class="fa fa-angle-right"></i>优品列表</span>
+    </div>
+    <!--当前位置 end-->
+
+    <div class="agrtechnology-border">
+        <div class="excellent-recommend-border">
+            <div class="agrtech-title" style="border-bottom: 2px #d9d9d9 double; padding-bottom: 10px;">
+                <h4><img th:src="${industry.images}" style="height:42px; margin-right: 8px;"/>[[${industry.name}]]</h4>
+            </div>
+            <div class="fruits-content-border clearfix">
+                <div class="fruits-content-right">
+                    <ul id="list" class="clearfix">
+
+                    </ul>
+
+                    <!--分页 start-->
+                    <div id="change_page" style="text-align: center;float:none"></div>
+                    <!--分页 end-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--优品小一级页面 end-->
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/product/list.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+<script>
+    var ptitle = '[[${model.ptitle}]]';
+    var title = '[[${model.title}]]';
+</script>
+<body class="childrenBody">
+<form class="layui-form form-80" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">类别</label>
+        <div class="layui-input-block">
+            <select name="ptitle" lay-filter="ptitle">
+                <option value="">请选择类别</option>
+                <option value="蔬菜" th:selected="${model.ptitle eq '蔬菜'}">蔬菜</option>
+                <option value="瓜果" th:selected="${model.ptitle eq '瓜果'}">瓜果</option>
+                <option value="粮油棉糖" th:selected="${model.ptitle eq '粮油棉糖'}">粮油棉糖</option>
+                <option value="副食品" th:selected="${model.ptitle eq '副食品'}">副食品</option>
+                <option value="水产品" th:selected="${model.ptitle eq '水产品'}">水产品</option>
+                <option value="畜禽" th:selected="${model.ptitle eq '畜禽'}">畜禽</option>
+                <option value="其他" th:selected="${model.ptitle eq '其他'}">其他</option>
+            </select>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">品种</label>
+        <div class="layui-input-block">
+            <select id="title" name="title">
+                <option value="">请选择品种</option>
+            </select>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">地址</label>
+        <div class="layui-input-block">
+            <input id="address"  name="address" th:value="${model.address}" type="text" class="layui-input" placeholder="请输入产地" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">价格</label>
+        <div class="layui-input-block">
+            <input id="price"  name="price" th:value="${model.price}" type="text" class="layui-input" placeholder="请输入价格" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">计量单位</label>
+        <div class="layui-input-block">
+            <input id="unit"  name="unit" th:value="${model.unit}" type="text" class="layui-input" placeholder="请输入计量单位" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/subPrice/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+</body>
+</html>

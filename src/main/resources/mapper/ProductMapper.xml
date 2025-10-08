@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.ProductMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.Product">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="product_sn" jdbcType="VARCHAR" property="productSn"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="type_id" jdbcType="INTEGER" property="typeId"/>
+        <result column="category_id" jdbcType="INTEGER" property="categoryId"/>
+        <result column="pics" jdbcType="VARCHAR" property="pics"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="sales" jdbcType="INTEGER" property="sales"/>
+        <result column="price" jdbcType="DECIMAL" property="price"/>
+        <result column="market_price" jdbcType="DECIMAL" property="marketPrice"/>
+        <result column="stock" jdbcType="INTEGER" property="stock"/>
+        <result column="unit" jdbcType="VARCHAR" property="unit"/>
+        <result column="weight" jdbcType="DECIMAL" property="weight"/>
+        <result column="note" jdbcType="VARCHAR" property="note"/>
+        <result column="is_hot" jdbcType="INTEGER" property="isHot"/>
+        <result column="is_delete" jdbcType="INTEGER" property="isDelete"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="audit_status" jdbcType="INTEGER" property="auditStatus"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="account_id" jdbcType="INTEGER" property="accountId"/>
+        <result column="link_man" jdbcType="VARCHAR" property="linkMan"/>
+        <result column="link_phone" jdbcType="VARCHAR" property="linkPhone"/>
+        <result column="address" jdbcType="VARCHAR" property="address"/>
+        <result column="xzqhcode" jdbcType="VARCHAR" property="xzqhcode"/>
+        <result column="description" jdbcType="LONGVARCHAR" property="description"/>
+        <result column="video" jdbcType="VARCHAR" property="video"/>
+        <result column="categoryName" jdbcType="VARCHAR" property="categoryName"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, product_sn, `name`, type_id, category_id, pics, sort, sales, price, market_price,
+        stock, unit, weight, note, is_hot, is_delete, `status`, audit_status, create_time,
+        account_id, link_man, link_phone, address, xzqhcode, description, video
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>,(select name from board_industry where id=s.category_id) as categoryName
+        from score_product s
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>,(select name from board_industry where id=s.category_id) as categoryName
+        from score_product s
+        where 1=1
+        <if test="typeId != null">
+            and type_id = #{typeId,jdbcType=INTEGER}
+        </if>
+        <if test="categoryId != null">
+            and category_id = #{categoryId,jdbcType=INTEGER}
+        </if>
+        <if test="xzqhcode != null">
+            and XzqhCode = #{xzqhcode,jdbcType=VARCHAR}
+        </if>
+        <if test="isHot != null">
+            and is_hot = #{isHot,jdbcType=VARCHAR}
+        </if>
+        order by id desc
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from score_product
+        where id in(${ids})
+    </delete>
+
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.nercita.platform.domain.Product" useGeneratedKeys="true">
+        insert into score_product
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productSn != null">
+                product_sn,
+            </if>
+            <if test="name != null">
+                `name`,
+            </if>
+            <if test="typeId != null">
+                type_id,
+            </if>
+            <if test="categoryId != null">
+                category_id,
+            </if>
+            <if test="pics != null">
+                pics,
+            </if>
+            <if test="sort != null">
+                sort,
+            </if>
+            <if test="sales != null">
+                sales,
+            </if>
+            <if test="price != null">
+                price,
+            </if>
+            <if test="marketPrice != null">
+                market_price,
+            </if>
+            <if test="stock != null">
+                stock,
+            </if>
+            <if test="unit != null">
+                unit,
+            </if>
+            <if test="weight != null">
+                weight,
+            </if>
+            <if test="note != null">
+                note,
+            </if>
+            <if test="isHot != null">
+                is_hot,
+            </if>
+            <if test="isDelete != null">
+                is_delete,
+            </if>
+            <if test="status != null">
+                `status`,
+            </if>
+            <if test="auditStatus != null">
+                audit_status,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="accountId != null">
+                account_id,
+            </if>
+            <if test="linkMan != null">
+                link_man,
+            </if>
+            <if test="linkPhone != null">
+                link_phone,
+            </if>
+            <if test="address != null">
+                address,
+            </if>
+            <if test="xzqhcode != null">
+                xzqhcode,
+            </if>
+            <if test="description != null">
+                description,
+            </if>
+            <if test="video != null">
+                video,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productSn != null">
+                #{productSn,jdbcType=VARCHAR},
+            </if>
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="typeId != null">
+                #{typeId,jdbcType=INTEGER},
+            </if>
+            <if test="categoryId != null">
+                #{categoryId,jdbcType=INTEGER},
+            </if>
+            <if test="pics != null">
+                #{pics,jdbcType=VARCHAR},
+            </if>
+            <if test="sort != null">
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="sales != null">
+                #{sales,jdbcType=INTEGER},
+            </if>
+            <if test="price != null">
+                #{price,jdbcType=DECIMAL},
+            </if>
+            <if test="marketPrice != null">
+                #{marketPrice,jdbcType=DECIMAL},
+            </if>
+            <if test="stock != null">
+                #{stock,jdbcType=INTEGER},
+            </if>
+            <if test="unit != null">
+                #{unit,jdbcType=VARCHAR},
+            </if>
+            <if test="weight != null">
+                #{weight,jdbcType=DECIMAL},
+            </if>
+            <if test="note != null">
+                #{note,jdbcType=VARCHAR},
+            </if>
+            <if test="isHot != null">
+                #{isHot,jdbcType=INTEGER},
+            </if>
+            <if test="isDelete != null">
+                #{isDelete,jdbcType=INTEGER},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="auditStatus != null">
+                #{auditStatus,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="accountId != null">
+                #{accountId,jdbcType=INTEGER},
+            </if>
+            <if test="linkMan != null">
+                #{linkMan,jdbcType=VARCHAR},
+            </if>
+            <if test="linkPhone != null">
+                #{linkPhone,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="description != null">
+                #{description,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="video != null">
+                #{video,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.Product">
+        update score_product
+        <set>
+            <if test="productSn != null">
+                product_sn = #{productSn,jdbcType=VARCHAR},
+            </if>
+            <if test="name != null">
+                `name` = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="typeId != null">
+                type_id = #{typeId,jdbcType=INTEGER},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId,jdbcType=INTEGER},
+            </if>
+            <if test="pics != null">
+                pics = #{pics,jdbcType=VARCHAR},
+            </if>
+            <if test="sort != null">
+                sort = #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="sales != null">
+                sales = #{sales,jdbcType=INTEGER},
+            </if>
+            <if test="price != null">
+                price = #{price,jdbcType=DECIMAL},
+            </if>
+            <if test="marketPrice != null">
+                market_price = #{marketPrice,jdbcType=DECIMAL},
+            </if>
+            <if test="stock != null">
+                stock = #{stock,jdbcType=INTEGER},
+            </if>
+            <if test="unit != null">
+                unit = #{unit,jdbcType=VARCHAR},
+            </if>
+            <if test="weight != null">
+                weight = #{weight,jdbcType=DECIMAL},
+            </if>
+            <if test="note != null">
+                note = #{note,jdbcType=VARCHAR},
+            </if>
+            <if test="isHot != null">
+                is_hot = #{isHot,jdbcType=INTEGER},
+            </if>
+            <if test="isDelete != null">
+                is_delete = #{isDelete,jdbcType=INTEGER},
+            </if>
+            <if test="status != null">
+                `status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="auditStatus != null">
+                audit_status = #{auditStatus,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="accountId != null">
+                account_id = #{accountId,jdbcType=INTEGER},
+            </if>
+            <if test="linkMan != null">
+                link_man = #{linkMan,jdbcType=VARCHAR},
+            </if>
+            <if test="linkPhone != null">
+                link_phone = #{linkPhone,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                address = #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                xzqhcode = #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="description != null">
+                description = #{description,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="video != null">
+                video = #{video,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

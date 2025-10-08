@@ -1,0 +1,43 @@
+<html lang="zh-cn" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no">
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta http-equiv="pragma" content="no-cache" />
+    <!--[if IE]><![endif]-->
+    <title>详情</title>
+    <script>
+        $(function(){
+            $("p").find("br").remove();
+            /* $("#content").find("br").remove(); */
+        });
+    </script>
+
+    <style>
+        .column img{
+            width:100% !important;
+            height:auto;
+            margin-left: -2em;
+        }
+    </style>
+</head>
+<body>
+<article>
+    <header>
+        <h1 th:text="${model.title}"></h1>
+        时间：<time pubdate="pubdate" th:text="${#dates.format(model.createtime, 'yyyy-MM-dd')}">2019-06-25</time>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        来源：<span th:text="${model.sourcename}"></span>
+    </header>
+    <div class="column">
+        <div>
+            <p class="p" align="justify" style="margin-left:0.0000pt;text-indent:24.0000pt;text-align:justify;background:#FFFFFF;line-height: 25px;" th:utext="${model.content}">
+
+            </p>
+        </div>
+    </div>
+</article>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<script>
+    var typeid = '[[${typeid}]]';
+</script>
+<div style="width: 60%; margin: 0 auto; padding: 10px;">
+    <form class="layui-form" action="">
+        <!-- 关键：给 .layui-inline 添加样式，使其内容右对齐 -->
+        <div class="layui-inline" style="width: 100%; text-align: right;">
+            <div class="layui-input-inline">
+                <input type="text" id="cropType" class="layui-input" placeholder="请输入作物类型..."/>
+            </div>
+            <div class="layui-input-inline">
+                <input type="text" id="characteristics" class="layui-input" placeholder="请输入品种特性..."/>
+            </div>
+            <a class="layui-btn search_btn" data-type="reload"><i class="fa fa-search"></i> 搜索</a>
+        </div>
+    </form>
+    <div class="Agriculturalnews-content-ul">
+        <ul id="list" style="margin-bottom: 10px;"></ul>
+        <!--分页 start-->
+        <div id="change_page" style="text-align: center;float:none"></div>
+        <!--分页 end-->
+    </div>
+</div>
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/varietys/index.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

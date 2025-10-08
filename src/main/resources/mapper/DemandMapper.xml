@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.DemandMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.Demand">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="unit" jdbcType="VARCHAR" property="unit"/>
+        <result column="supplyDemandNumber" jdbcType="VARCHAR" property="supplydemandnumber"/>
+        <result column="numberUnit" jdbcType="VARCHAR" property="numberunit"/>
+        <result column="price" jdbcType="REAL" property="price"/>
+        <result column="images" jdbcType="VARCHAR" property="images"/>
+        <result column="content" jdbcType="VARCHAR" property="content"/>
+        <result column="telphone" jdbcType="VARCHAR" property="telphone"/>
+        <result column="address" jdbcType="VARCHAR" property="address"/>
+        <result column="xzqhcode" jdbcType="VARCHAR" property="xzqhcode"/>
+        <result column="createdate" jdbcType="TIMESTAMP" property="createdate"/>
+        <result column="contact" jdbcType="VARCHAR" property="contact"/>
+        <result column="accountId" jdbcType="INTEGER" property="accountid"/>
+        <result column="longitude" jdbcType="VARCHAR" property="longitude"/>
+        <result column="latitude" jdbcType="VARCHAR" property="latitude"/>
+        <result column="startTime" jdbcType="TIMESTAMP" property="starttime"/>
+        <result column="endTime" jdbcType="TIMESTAMP" property="endtime"/>
+        <result column="isdelete" jdbcType="INTEGER" property="isdelete"/>
+        <result column="serviceArea" jdbcType="REAL" property="servicearea"/>
+        <result column="typeid" jdbcType="INTEGER" property="typeid"/>
+        <result column="cropsid" jdbcType="VARCHAR" property="cropsid"/>
+        <result column="views" jdbcType="INTEGER" property="views"/>
+        <result column="simulation" jdbcType="CHAR" property="simulation"/>
+        <result column="serviceName" jdbcType="VARCHAR" property="servicename"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="serviceRegion" jdbcType="VARCHAR" property="serviceregion"/>
+        <result column="demandName" jdbcType="VARCHAR" property="demandname"/>
+        <result column="demandType" jdbcType="INTEGER" property="demandtype"/>
+        <result column="synopsis" jdbcType="VARCHAR" property="synopsis"/>
+        <result column="cropsName" jdbcType="VARCHAR" property="cropsname"/>
+        <result column="pid" jdbcType="INTEGER" property="pid"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, title, unit, supplyDemandNumber, numberUnit, price, images, content, telphone, address, xzqhcode,
+        createdate, contact, accountId, longitude, latitude, startTime, endTime, isdelete,
+        serviceArea, typeid, cropsid, views, simulation, serviceName, `type`, serviceRegion,
+        demandName, demandType, synopsis, cropsName, pid
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_base_demand
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_base_demand
+        where 1=1
+        <if test="type != null">
+            and type = #{type}
+        </if>
+        <if test="title != null and title != ''">
+            AND title like concat('%', #{title}, '%')
+        </if>
+        order by id desc
+        <if test="pageNum1!=null and pageSize1!=null">limit ${pageNum1},${pageSize1}</if>
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from my_base_demand
+        where id in(${ids})
+    </delete>
+
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.nercita.platform.domain.Demand" useGeneratedKeys="true">
+        insert into my_base_demand
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                title,
+            </if>
+            <if test="unit != null">
+                unit,
+            </if>
+            <if test="supplydemandnumber != null">
+                supplyDemandNumber,
+            </if>
+            <if test="numberunit != null">
+                numberUnit,
+            </if>
+            <if test="price != null">
+                price,
+            </if>
+            <if test="images != null">
+                images,
+            </if>
+            <if test="content != null">
+                content,
+            </if>
+            <if test="telphone != null">
+                telphone,
+            </if>
+            <if test="address != null">
+                address,
+            </if>
+            <if test="xzqhcode != null">
+                xzqhcode,
+            </if>
+            <if test="createdate != null">
+                createdate,
+            </if>
+            <if test="contact != null">
+                contact,
+            </if>
+            <if test="accountid != null">
+                accountId,
+            </if>
+            <if test="longitude != null">
+                longitude,
+            </if>
+            <if test="latitude != null">
+                latitude,
+            </if>
+            <if test="starttime != null">
+                startTime,
+            </if>
+            <if test="endtime != null">
+                endTime,
+            </if>
+            <if test="isdelete != null">
+                isdelete,
+            </if>
+            <if test="servicearea != null">
+                serviceArea,
+            </if>
+            <if test="typeid != null">
+                typeid,
+            </if>
+            <if test="cropsid != null">
+                cropsid,
+            </if>
+            <if test="views != null">
+                views,
+            </if>
+            <if test="simulation != null">
+                simulation,
+            </if>
+            <if test="servicename != null">
+                serviceName,
+            </if>
+            <if test="type != null">
+                `type`,
+            </if>
+            <if test="serviceregion != null">
+                serviceRegion,
+            </if>
+            <if test="demandname != null">
+                demandName,
+            </if>
+            <if test="demandtype != null">
+                demandType,
+            </if>
+            <if test="synopsis != null">
+                synopsis,
+            </if>
+            <if test="cropsname != null">
+                cropsName,
+            </if>
+            <if test="pid != null">
+                pid,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="unit != null">
+                #{unit,jdbcType=VARCHAR},
+            </if>
+            <if test="supplydemandnumber != null">
+                #{supplydemandnumber,jdbcType=VARCHAR},
+            </if>
+            <if test="numberunit != null">
+                #{numberunit,jdbcType=VARCHAR},
+            </if>
+            <if test="price != null">
+                #{price,jdbcType=REAL},
+            </if>
+            <if test="images != null">
+                #{images,jdbcType=VARCHAR},
+            </if>
+            <if test="content != null">
+                #{content,jdbcType=VARCHAR},
+            </if>
+            <if test="telphone != null">
+                #{telphone,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="createdate != null">
+                #{createdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="contact != null">
+                #{contact,jdbcType=VARCHAR},
+            </if>
+            <if test="accountid != null">
+                #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="longitude != null">
+                #{longitude,jdbcType=VARCHAR},
+            </if>
+            <if test="latitude != null">
+                #{latitude,jdbcType=VARCHAR},
+            </if>
+            <if test="starttime != null">
+                #{starttime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="endtime != null">
+                #{endtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="isdelete != null">
+                #{isdelete,jdbcType=INTEGER},
+            </if>
+            <if test="servicearea != null">
+                #{servicearea,jdbcType=REAL},
+            </if>
+            <if test="typeid != null">
+                #{typeid,jdbcType=INTEGER},
+            </if>
+            <if test="cropsid != null">
+                #{cropsid,jdbcType=VARCHAR},
+            </if>
+            <if test="views != null">
+                #{views,jdbcType=INTEGER},
+            </if>
+            <if test="simulation != null">
+                #{simulation,jdbcType=CHAR},
+            </if>
+            <if test="servicename != null">
+                #{servicename,jdbcType=VARCHAR},
+            </if>
+            <if test="type != null">
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="serviceregion != null">
+                #{serviceregion,jdbcType=VARCHAR},
+            </if>
+            <if test="demandname != null">
+                #{demandname,jdbcType=VARCHAR},
+            </if>
+            <if test="demandtype != null">
+                #{demandtype,jdbcType=INTEGER},
+            </if>
+            <if test="synopsis != null">
+                #{synopsis,jdbcType=VARCHAR},
+            </if>
+            <if test="cropsname != null">
+                #{cropsname,jdbcType=VARCHAR},
+            </if>
+            <if test="pid != null">
+                #{pid,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.Demand">
+        update my_base_demand
+        <set>
+            <if test="title != null">
+                title = #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="unit != null">
+                unit = #{unit,jdbcType=VARCHAR},
+            </if>
+            <if test="supplydemandnumber != null">
+                supplyDemandNumber = #{supplydemandnumber,jdbcType=VARCHAR},
+            </if>
+            <if test="numberunit != null">
+                numberUnit = #{numberunit,jdbcType=VARCHAR},
+            </if>
+            <if test="price != null">
+                price = #{price,jdbcType=REAL},
+            </if>
+            <if test="images != null">
+                images = #{images,jdbcType=VARCHAR},
+            </if>
+            <if test="content != null">
+                content = #{content,jdbcType=VARCHAR},
+            </if>
+            <if test="telphone != null">
+                telphone = #{telphone,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                address = #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="xzqhcode != null">
+                xzqhcode = #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="createdate != null">
+                createdate = #{createdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="contact != null">
+                contact = #{contact,jdbcType=VARCHAR},
+            </if>
+            <if test="accountid != null">
+                accountId = #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="longitude != null">
+                longitude = #{longitude,jdbcType=VARCHAR},
+            </if>
+            <if test="latitude != null">
+                latitude = #{latitude,jdbcType=VARCHAR},
+            </if>
+            <if test="starttime != null">
+                startTime = #{starttime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="endtime != null">
+                endTime = #{endtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="isdelete != null">
+                isdelete = #{isdelete,jdbcType=INTEGER},
+            </if>
+            <if test="servicearea != null">
+                serviceArea = #{servicearea,jdbcType=REAL},
+            </if>
+            <if test="typeid != null">
+                typeid = #{typeid,jdbcType=INTEGER},
+            </if>
+            <if test="cropsid != null">
+                cropsid = #{cropsid,jdbcType=VARCHAR},
+            </if>
+            <if test="views != null">
+                views = #{views,jdbcType=INTEGER},
+            </if>
+            <if test="simulation != null">
+                simulation = #{simulation,jdbcType=CHAR},
+            </if>
+            <if test="servicename != null">
+                serviceName = #{servicename,jdbcType=VARCHAR},
+            </if>
+            <if test="type != null">
+                `type` = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="serviceregion != null">
+                serviceRegion = #{serviceregion,jdbcType=VARCHAR},
+            </if>
+            <if test="demandname != null">
+                demandName = #{demandname,jdbcType=VARCHAR},
+            </if>
+            <if test="demandtype != null">
+                demandType = #{demandtype,jdbcType=INTEGER},
+            </if>
+            <if test="synopsis != null">
+                synopsis = #{synopsis,jdbcType=VARCHAR},
+            </if>
+            <if test="cropsname != null">
+                cropsName = #{cropsname,jdbcType=VARCHAR},
+            </if>
+            <if test="pid != null">
+                pid = #{pid,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

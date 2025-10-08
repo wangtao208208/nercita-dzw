@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.SubPriceMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.SubPrice">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="ptitle" jdbcType="VARCHAR" property="ptitle"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="price" jdbcType="DECIMAL" property="price"/>
+        <result column="unit" jdbcType="VARCHAR" property="unit"/>
+        <result column="createdate" jdbcType="TIMESTAMP" property="createdate"/>
+        <result column="address" jdbcType="VARCHAR" property="address"/>
+        <result column="accountid" jdbcType="INTEGER" property="accountid"/>
+        <result column="xzqhcode" jdbcType="VARCHAR" property="xzqhcode"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, ptitle, title, price, unit, createdate, address, accountid, xzqhcode
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_sub_price
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_sub_price
+        where 1=1
+        order by createdate desc
+        <if test="pageNum1!=null and pageSize1!=null">limit ${pageNum1},${pageSize1}</if>
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from my_sub_price
+        where id in(${ids})
+    </delete>
+
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.nercita.platform.domain.SubPrice" useGeneratedKeys="true">
+        insert into my_sub_price
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ptitle != null">
+                ptitle,
+            </if>
+            <if test="title != null">
+                title,
+            </if>
+            <if test="price != null">
+                price,
+            </if>
+            <if test="unit != null">
+                unit,
+            </if>
+            <if test="createdate != null">
+                createdate,
+            </if>
+            <if test="address != null">
+                address,
+            </if>
+            <if test="accountid != null">
+                accountid,
+            </if>
+            <if test="xzqhcode != null">
+                xzqhcode,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ptitle != null">
+                #{ptitle,jdbcType=VARCHAR},
+            </if>
+            <if test="title != null">
+                #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="price != null">
+                #{price,jdbcType=DECIMAL},
+            </if>
+            <if test="unit != null">
+                #{unit,jdbcType=VARCHAR},
+            </if>
+            <if test="createdate != null">
+                #{createdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="address != null">
+                #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="accountid != null">
+                #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="xzqhcode != null">
+                #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.SubPrice">
+        update my_sub_price
+        <set>
+            <if test="ptitle != null">
+                ptitle = #{ptitle,jdbcType=VARCHAR},
+            </if>
+            <if test="title != null">
+                title = #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="price != null">
+                price = #{price,jdbcType=DECIMAL},
+            </if>
+            <if test="unit != null">
+                unit = #{unit,jdbcType=VARCHAR},
+            </if>
+            <if test="createdate != null">
+                createdate = #{createdate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="address != null">
+                address = #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="accountid != null">
+                accountid = #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="xzqhcode != null">
+                xzqhcode = #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

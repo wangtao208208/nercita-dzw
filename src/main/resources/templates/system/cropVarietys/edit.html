@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<form class="layui-form form-80" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">品种名称</label>
+        <div class="layui-input-block">
+            <input id="varietyName" name="varietyName" th:value="${model.varietyName}" type="text" class="layui-input" placeholder="请输入品种名称" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">品种类型</label>
+        <div class="layui-input-block">
+            <input id="cropType" name="cropType" th:value="${model.cropType}" type="text" class="layui-input" placeholder="请输入品种类型" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">品种来源</label>
+        <div class="layui-input-block">
+            <input id="varietyOrigin" name="varietyOrigin" th:value="${model.varietyOrigin}" type="text" class="layui-input" placeholder="请输入品种来源" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">品种来源</label>
+        <div class="layui-input-block">
+            <input id="registrationNumber" name="registrationNumber" th:value="${model.registrationNumber}" type="text" class="layui-input" placeholder="请输入审定编号" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">特性特征</label>
+        <div class="layui-input-block">
+            <input id="characteristics" name="characteristics" th:value="${model.characteristics}" type="text" class="layui-input" placeholder="请输入特性特征" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">栽培/养殖要点</label>
+        <div class="layui-input-block">
+            <input id="cultivationTechniques"  name="cultivationTechniques" th:value="${model.cultivationTechniques}" type="text" class="layui-input" placeholder="请输入栽培/养殖要点" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">适应区域</label>
+        <div class="layui-input-block">
+            <input id="suitablePlantingArea"  name="suitablePlantingArea" th:value="${model.suitablePlantingArea}" type="text" class="layui-input" placeholder="请输入适应区域" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">申请单位</label>
+        <div class="layui-input-block">
+            <input id="applicant"  name="applicant" th:value="${model.applicant}" type="text" class="layui-input" placeholder="请输入申请单位" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">选育单位</label>
+        <div class="layui-input-block">
+            <input id="breeder"  name="breeder" th:value="${model.breeder}" type="text" class="layui-input" placeholder="请输入选育单位" lay-verify="required"/>
+        </div>
+    </div>
+
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">注意事项</label>
+        <div class="layui-input-block">
+            <textarea id="precautions" name="precautions" class="layui-textarea " lay-verify="content"/>[[${model.precautions}]]</textarea>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/cropVarietys/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+</body>
+</html>

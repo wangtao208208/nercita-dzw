@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.ExpertLiveMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.ExpertLive">
+        <id column="Id" jdbcType="INTEGER" property="id"/>
+        <result column="Title" jdbcType="VARCHAR" property="title"/>
+        <result column="RoomNo" jdbcType="VARCHAR" property="roomno"/>
+        <result column="AccountId" jdbcType="INTEGER" property="accountid"/>
+        <result column="Name" jdbcType="VARCHAR" property="name"/>
+        <result column="State" jdbcType="INTEGER" property="state"/>
+        <result column="PicUrl" jdbcType="VARCHAR" property="picurl"/>
+        <result column="LiveBeginTime" jdbcType="TIMESTAMP" property="livebegintime"/>
+        <result column="LiveEndTime" jdbcType="TIMESTAMP" property="liveendtime"/>
+        <result column="PrepareBeginTime" jdbcType="TIMESTAMP" property="preparebegintime"/>
+        <result column="PrepareEndTime" jdbcType="TIMESTAMP" property="prepareendtime"/>
+        <result column="VideoUrl" jdbcType="VARCHAR" property="videourl"/>
+        <result column="PlayCount" jdbcType="INTEGER" property="playcount"/>
+        <result column="LiveModel" jdbcType="INTEGER" property="livemodel"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="xzqhcode" jdbcType="VARCHAR" property="xzqhcode"/>
+        <result column="industryId" jdbcType="VARCHAR" property="industryid"/>
+        <result column="createtime" jdbcType="TIMESTAMP" property="createtime"/>
+        <result column="LivePlay" jdbcType="INTEGER" property="liveplay"/>
+        <result column="LiveFile" jdbcType="VARCHAR" property="livefile"/>
+        <result column="PushAddress" jdbcType="VARCHAR" property="pushaddress"/>
+        <result column="ChatId" jdbcType="VARCHAR" property="chatid"/>
+        <result column="VodId" jdbcType="VARCHAR" property="vodid"/>
+        <result column="TaskId" jdbcType="VARCHAR" property="taskid"/>
+        <result column="InavId" jdbcType="VARCHAR" property="inavid"/>
+        <result column="Guests" jdbcType="VARCHAR" property="guests"/>
+        <result column="WorkUnit" jdbcType="VARCHAR" property="workunit"/>
+        <result column="Status" jdbcType="INTEGER" property="status"/>
+        <result column="ExpertPhoto" jdbcType="VARCHAR" property="expertphoto"/>
+        <result column="IsTop" jdbcType="INTEGER" property="istop"/>
+        <result column="IsShow" jdbcType="INTEGER" property="isshow"/>
+        <result column="Intro" jdbcType="LONGVARCHAR" property="intro"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        Id, Title, RoomNo, AccountId, `Name`, `State`, PicUrl, LiveBeginTime, LiveEndTime,
+        PrepareBeginTime, PrepareEndTime, VideoUrl, PlayCount, LiveModel, sort, xzqhcode,
+        industryId, createtime, LivePlay, LiveFile, PushAddress, ChatId, VodId, TaskId, InavId,
+        Guests, WorkUnit, `Status`, ExpertPhoto, IsTop, IsShow,Intro
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from base_expert_live
+        where Id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from base_expert_live
+        where 1=1 and IsShow=0
+        <if test="state != null">
+            and state = #{state,jdbcType=INTEGER}
+        </if>
+        order by id desc
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from base_expert_live
+        where id in(${ids})
+    </delete>
+
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.nercita.platform.domain.ExpertLive" useGeneratedKeys="true">
+        insert into base_expert_live
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                Title,
+            </if>
+            <if test="roomno != null">
+                RoomNo,
+            </if>
+            <if test="accountid != null">
+                AccountId,
+            </if>
+            <if test="name != null">
+                `Name`,
+            </if>
+            <if test="state != null">
+                `State`,
+            </if>
+            <if test="picurl != null">
+                PicUrl,
+            </if>
+            <if test="livebegintime != null">
+                LiveBeginTime,
+            </if>
+            <if test="liveendtime != null">
+                LiveEndTime,
+            </if>
+            <if test="preparebegintime != null">
+                PrepareBeginTime,
+            </if>
+            <if test="prepareendtime != null">
+                PrepareEndTime,
+            </if>
+            <if test="videourl != null">
+                VideoUrl,
+            </if>
+            <if test="playcount != null">
+                PlayCount,
+            </if>
+            <if test="livemodel != null">
+                LiveModel,
+            </if>
+            <if test="sort != null">
+                sort,
+            </if>
+            <if test="xzqhcode != null">
+                xzqhcode,
+            </if>
+            <if test="industryid != null">
+                industryId,
+            </if>
+            <if test="createtime != null">
+                createtime,
+            </if>
+            <if test="liveplay != null">
+                LivePlay,
+            </if>
+            <if test="livefile != null">
+                LiveFile,
+            </if>
+            <if test="pushaddress != null">
+                PushAddress,
+            </if>
+            <if test="chatid != null">
+                ChatId,
+            </if>
+            <if test="vodid != null">
+                VodId,
+            </if>
+            <if test="taskid != null">
+                TaskId,
+            </if>
+            <if test="inavid != null">
+                InavId,
+            </if>
+            <if test="guests != null">
+                Guests,
+            </if>
+            <if test="workunit != null">
+                WorkUnit,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="expertphoto != null">
+                ExpertPhoto,
+            </if>
+            <if test="istop != null">
+                IsTop,
+            </if>
+            <if test="isshow != null">
+                IsShow,
+            </if>
+            <if test="intro != null">
+                Intro,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="roomno != null">
+                #{roomno,jdbcType=VARCHAR},
+            </if>
+            <if test="accountid != null">
+                #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="state != null">
+                #{state,jdbcType=INTEGER},
+            </if>
+            <if test="picurl != null">
+                #{picurl,jdbcType=VARCHAR},
+            </if>
+            <if test="livebegintime != null">
+                #{livebegintime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="liveendtime != null">
+                #{liveendtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="preparebegintime != null">
+                #{preparebegintime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="prepareendtime != null">
+                #{prepareendtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="videourl != null">
+                #{videourl,jdbcType=VARCHAR},
+            </if>
+            <if test="playcount != null">
+                #{playcount,jdbcType=INTEGER},
+            </if>
+            <if test="livemodel != null">
+                #{livemodel,jdbcType=INTEGER},
+            </if>
+            <if test="sort != null">
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="xzqhcode != null">
+                #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="industryid != null">
+                #{industryid,jdbcType=VARCHAR},
+            </if>
+            <if test="createtime != null">
+                #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="liveplay != null">
+                #{liveplay,jdbcType=INTEGER},
+            </if>
+            <if test="livefile != null">
+                #{livefile,jdbcType=VARCHAR},
+            </if>
+            <if test="pushaddress != null">
+                #{pushaddress,jdbcType=VARCHAR},
+            </if>
+            <if test="chatid != null">
+                #{chatid,jdbcType=VARCHAR},
+            </if>
+            <if test="vodid != null">
+                #{vodid,jdbcType=VARCHAR},
+            </if>
+            <if test="taskid != null">
+                #{taskid,jdbcType=VARCHAR},
+            </if>
+            <if test="inavid != null">
+                #{inavid,jdbcType=VARCHAR},
+            </if>
+            <if test="guests != null">
+                #{guests,jdbcType=VARCHAR},
+            </if>
+            <if test="workunit != null">
+                #{workunit,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="expertphoto != null">
+                #{expertphoto,jdbcType=VARCHAR},
+            </if>
+            <if test="istop != null">
+                #{istop,jdbcType=INTEGER},
+            </if>
+            <if test="isshow != null">
+                #{isshow,jdbcType=INTEGER},
+            </if>
+            <if test="intro != null">
+                #{intro,jdbcType=LONGVARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.ExpertLive">
+        update base_expert_live
+        <set>
+            <if test="title != null">
+                Title = #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="roomno != null">
+                RoomNo = #{roomno,jdbcType=VARCHAR},
+            </if>
+            <if test="accountid != null">
+                AccountId = #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="name != null">
+                `Name` = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="state != null">
+                `State` = #{state,jdbcType=INTEGER},
+            </if>
+            <if test="picurl != null">
+                PicUrl = #{picurl,jdbcType=VARCHAR},
+            </if>
+            <if test="livebegintime != null">
+                LiveBeginTime = #{livebegintime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="liveendtime != null">
+                LiveEndTime = #{liveendtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="preparebegintime != null">
+                PrepareBeginTime = #{preparebegintime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="prepareendtime != null">
+                PrepareEndTime = #{prepareendtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="videourl != null">
+                VideoUrl = #{videourl,jdbcType=VARCHAR},
+            </if>
+            <if test="playcount != null">
+                PlayCount = #{playcount,jdbcType=INTEGER},
+            </if>
+            <if test="livemodel != null">
+                LiveModel = #{livemodel,jdbcType=INTEGER},
+            </if>
+            <if test="sort != null">
+                sort = #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="xzqhcode != null">
+                xzqhcode = #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="industryid != null">
+                industryId = #{industryid,jdbcType=VARCHAR},
+            </if>
+            <if test="createtime != null">
+                createtime = #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="liveplay != null">
+                LivePlay = #{liveplay,jdbcType=INTEGER},
+            </if>
+            <if test="livefile != null">
+                LiveFile = #{livefile,jdbcType=VARCHAR},
+            </if>
+            <if test="pushaddress != null">
+                PushAddress = #{pushaddress,jdbcType=VARCHAR},
+            </if>
+            <if test="chatid != null">
+                ChatId = #{chatid,jdbcType=VARCHAR},
+            </if>
+            <if test="vodid != null">
+                VodId = #{vodid,jdbcType=VARCHAR},
+            </if>
+            <if test="taskid != null">
+                TaskId = #{taskid,jdbcType=VARCHAR},
+            </if>
+            <if test="inavid != null">
+                InavId = #{inavid,jdbcType=VARCHAR},
+            </if>
+            <if test="guests != null">
+                Guests = #{guests,jdbcType=VARCHAR},
+            </if>
+            <if test="workunit != null">
+                WorkUnit = #{workunit,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="expertphoto != null">
+                ExpertPhoto = #{expertphoto,jdbcType=VARCHAR},
+            </if>
+            <if test="istop != null">
+                IsTop = #{istop,jdbcType=INTEGER},
+            </if>
+            <if test="isshow != null">
+                IsShow = #{isshow,jdbcType=INTEGER},
+            </if>
+            <if test="intro != null">
+                Intro = #{intro,jdbcType=LONGVARCHAR},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

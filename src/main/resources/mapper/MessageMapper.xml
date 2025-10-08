@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.MessageMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.Message">
+        <id column="Id" jdbcType="INTEGER" property="id"/>
+        <result column="Title" jdbcType="VARCHAR" property="title"/>
+        <result column="Pic" jdbcType="VARCHAR" property="pic"/>
+        <result column="Href" jdbcType="VARCHAR" property="href"/>
+        <result column="ShareUrl" jdbcType="VARCHAR" property="shareurl"/>
+        <result column="SourceName" jdbcType="VARCHAR" property="sourcename"/>
+        <result column="Type" jdbcType="INTEGER" property="type"/>
+        <result column="StartTime" jdbcType="TIMESTAMP" property="starttime"/>
+        <result column="EndTime" jdbcType="TIMESTAMP" property="endtime"/>
+        <result column="CreateTime" jdbcType="TIMESTAMP" property="createtime"/>
+        <result column="AccountId" jdbcType="INTEGER" property="accountid"/>
+        <result column="Color" jdbcType="VARCHAR" property="color"/>
+        <result column="SplashType" jdbcType="INTEGER" property="splashtype"/>
+        <result column="RemainTime" jdbcType="INTEGER" property="remaintime"/>
+        <result column="isnative" jdbcType="INTEGER" property="isnative"/>
+        <result column="XzqhCode" jdbcType="VARCHAR" property="xzqhcode"/>
+        <result column="Click" jdbcType="INTEGER" property="click"/>
+        <result column="LiveId" jdbcType="INTEGER" property="liveid"/>
+        <result column="ShopId" jdbcType="INTEGER" property="shopid"/>
+        <result column="LiveType" jdbcType="VARCHAR" property="livetype"/>
+        <result column="Content" jdbcType="LONGVARCHAR" property="content"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        Id, Title, Pic, Href, ShareUrl, SourceName, `Type`, StartTime, EndTime, CreateTime,
+        AccountId, Color, SplashType, RemainTime, isnative, XzqhCode, Click, LiveId, ShopId,
+        LiveType, Content
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_message
+        where Id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_message
+        where 1=1
+        <if test="type != null">
+            and type = #{type}
+        </if>
+        <if test="types != null">
+            and type in(${types})
+        </if>
+        <if test="xzqhcode != null">
+            and XzqhCode = #{xzqhcode,jdbcType=VARCHAR}
+        </if>
+        order by id desc
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from my_message
+        where Id in(${ids})
+    </delete>
+
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.nercita.platform.domain.Message"
+            useGeneratedKeys="true">
+        insert into my_message
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                Title,
+            </if>
+            <if test="pic != null">
+                Pic,
+            </if>
+            <if test="href != null">
+                Href,
+            </if>
+            <if test="shareurl != null">
+                ShareUrl,
+            </if>
+            <if test="sourcename != null">
+                SourceName,
+            </if>
+            <if test="type != null">
+                `Type`,
+            </if>
+            <if test="starttime != null">
+                StartTime,
+            </if>
+            <if test="endtime != null">
+                EndTime,
+            </if>
+            <if test="createtime != null">
+                CreateTime,
+            </if>
+            <if test="accountid != null">
+                AccountId,
+            </if>
+            <if test="color != null">
+                Color,
+            </if>
+            <if test="splashtype != null">
+                SplashType,
+            </if>
+            <if test="remaintime != null">
+                RemainTime,
+            </if>
+            <if test="isnative != null">
+                isnative,
+            </if>
+            <if test="xzqhcode != null">
+                XzqhCode,
+            </if>
+            <if test="click != null">
+                Click,
+            </if>
+            <if test="liveid != null">
+                LiveId,
+            </if>
+            <if test="shopid != null">
+                ShopId,
+            </if>
+            <if test="livetype != null">
+                LiveType,
+            </if>
+            <if test="content != null">
+                Content,
+            </if>
+        </trim>
+
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="pic != null">
+                #{pic,jdbcType=VARCHAR},
+            </if>
+            <if test="href != null">
+                #{href,jdbcType=VARCHAR},
+            </if>
+            <if test="shareurl != null">
+                #{shareurl,jdbcType=VARCHAR},
+            </if>
+            <if test="sourcename != null">
+                #{sourcename,jdbcType=VARCHAR},
+            </if>
+            <if test="type != null">
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="starttime != null">
+                #{starttime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="endtime != null">
+                #{endtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createtime != null">
+                #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="accountid != null">
+                #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="color != null">
+                #{color,jdbcType=VARCHAR},
+            </if>
+            <if test="splashtype != null">
+                #{splashtype,jdbcType=INTEGER},
+            </if>
+            <if test="remaintime != null">
+                #{remaintime,jdbcType=INTEGER},
+            </if>
+            <if test="isnative != null">
+                #{isnative,jdbcType=INTEGER},
+            </if>
+            <if test="xzqhcode != null">
+                #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="click != null">
+                #{click,jdbcType=INTEGER},
+            </if>
+            <if test="liveid != null">
+                #{liveid,jdbcType=INTEGER},
+            </if>
+            <if test="shopid != null">
+                #{shopid,jdbcType=INTEGER},
+            </if>
+            <if test="livetype != null">
+                #{livetype,jdbcType=VARCHAR},
+            </if>
+            <if test="content != null">
+                #{content,jdbcType=LONGVARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.Message">
+        update my_message
+        <set>
+            <if test="title != null">
+                Title = #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="pic != null">
+                Pic = #{pic,jdbcType=VARCHAR},
+            </if>
+            <if test="href != null">
+                Href = #{href,jdbcType=VARCHAR},
+            </if>
+            <if test="shareurl != null">
+                ShareUrl = #{shareurl,jdbcType=VARCHAR},
+            </if>
+            <if test="sourcename != null">
+                SourceName = #{sourcename,jdbcType=VARCHAR},
+            </if>
+            <if test="type != null">
+                `Type` = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="starttime != null">
+                StartTime = #{starttime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="endtime != null">
+                EndTime = #{endtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createtime != null">
+                CreateTime = #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="accountid != null">
+                AccountId = #{accountid,jdbcType=INTEGER},
+            </if>
+            <if test="color != null">
+                Color = #{color,jdbcType=VARCHAR},
+            </if>
+            <if test="splashtype != null">
+                SplashType = #{splashtype,jdbcType=INTEGER},
+            </if>
+            <if test="remaintime != null">
+                RemainTime = #{remaintime,jdbcType=INTEGER},
+            </if>
+            <if test="isnative != null">
+                isnative = #{isnative,jdbcType=INTEGER},
+            </if>
+            <if test="xzqhcode != null">
+                XzqhCode = #{xzqhcode,jdbcType=VARCHAR},
+            </if>
+            <if test="click != null">
+                Click = #{click,jdbcType=INTEGER},
+            </if>
+            <if test="liveid != null">
+                LiveId = #{liveid,jdbcType=INTEGER},
+            </if>
+            <if test="shopid != null">
+                ShopId = #{shopid,jdbcType=INTEGER},
+            </if>
+            <if test="livetype != null">
+                LiveType = #{livetype,jdbcType=VARCHAR},
+            </if>
+            <if test="content != null">
+                Content = #{content,jdbcType=LONGVARCHAR},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

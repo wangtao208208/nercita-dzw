@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+
+
+<!--产品详情三级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <!--    <div class="site-container">-->
+    <!--        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>-->
+    <!--        <span class="site-container-content">首页<i class="fa fa-angle-right"></i>资讯<i class="fa fa-angle-right"></i>资讯详情</span>-->
+    <!--    </div>-->
+    <!--当前位置 end-->
+
+    <!--三级内容背景 start-->
+    <div class="secondlevel-container-bg">
+        <div class="width1160">
+            <!--产品详情内容 end-->
+            <div class="title-thirdtext-container">
+                <h4 style="width: 100%; text-align: center">[[${model.title}]]</h4>
+                <span style="text-align: center">来源：[[${model.sourcename}]]</span>
+                <span style="text-align: center"></span>
+                <span style="text-align: center">日期：[[${#dates.format(model.createtime, 'yyyy-MM-dd')}]]</span>
+            </div>
+            <!--详细介绍 start-->
+            <div class="introduction3-border clearfix">
+                <img style="width: 60%;margin: 15px 20%;" th:if="${model.pic ne null and model.pic ne '' and  not #strings.contains(model.pic,'http')}" th:src="@{'/profile/'+${model.pic}} "/>
+                <img style="width: 60%;margin: 15px 20%;" th:if="${model.pic ne null and model.pic ne '' and    #strings.contains(model.pic,'http') }" th:src="${model.pic}"/>
+                [(${model.content})]
+            </div>
+            <!--详细介绍 end-->
+        </div>
+    </div>
+    <!--三级内容背景 end-->
+</div>
+<!--产品详情三级页面 end-->
+
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nercita.platform.mapper.TopicMapper">
+    <resultMap id="BaseResultMap" type="com.nercita.platform.domain.Topic">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="pic" jdbcType="VARCHAR" property="pic"/>
+        <result column="content_pic" jdbcType="VARCHAR" property="contentPic"/>
+        <result column="link_url" jdbcType="VARCHAR" property="linkUrl"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+        <result column="createtime" jdbcType="TIMESTAMP" property="createtime"/>
+        <result column="click_num" jdbcType="INTEGER" property="clickNum"/>
+        <result column="enable" jdbcType="TINYINT" property="enable"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="isnative" jdbcType="INTEGER" property="isnative"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="tag" jdbcType="VARCHAR" property="tag"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, title, pic, content_pic, link_url, description, createtime, click_num, `enable`,
+        sort, isnative, `type`, tag
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_base_topic
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete from my_base_topic
+        where id in(${ids})
+    </delete>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from my_base_topic
+        where 1=1
+        <if test="type != null">
+            and type = #{type,jdbcType=INTEGER}
+        </if>
+        order by id desc
+    </select>
+
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.nercita.platform.domain.Topic" useGeneratedKeys="true">
+        insert into my_base_topic
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                title,
+            </if>
+            <if test="pic != null">
+                pic,
+            </if>
+            <if test="contentPic != null">
+                content_pic,
+            </if>
+            <if test="linkUrl != null">
+                link_url,
+            </if>
+            <if test="description != null">
+                description,
+            </if>
+            <if test="createtime != null">
+                createtime,
+            </if>
+            <if test="clickNum != null">
+                click_num,
+            </if>
+            <if test="enable != null">
+                `enable`,
+            </if>
+            <if test="sort != null">
+                sort,
+            </if>
+            <if test="isnative != null">
+                isnative,
+            </if>
+            <if test="type != null">
+                `type`,
+            </if>
+            <if test="tag != null">
+                tag,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null">
+                #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="pic != null">
+                #{pic,jdbcType=VARCHAR},
+            </if>
+            <if test="contentPic != null">
+                #{contentPic,jdbcType=VARCHAR},
+            </if>
+            <if test="linkUrl != null">
+                #{linkUrl,jdbcType=VARCHAR},
+            </if>
+            <if test="description != null">
+                #{description,jdbcType=VARCHAR},
+            </if>
+            <if test="createtime != null">
+                #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="clickNum != null">
+                #{clickNum,jdbcType=INTEGER},
+            </if>
+            <if test="enable != null">
+                #{enable,jdbcType=TINYINT},
+            </if>
+            <if test="sort != null">
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="isnative != null">
+                #{isnative,jdbcType=INTEGER},
+            </if>
+            <if test="type != null">
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="tag != null">
+                #{tag,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.nercita.platform.domain.Topic">
+        update my_base_topic
+        <set>
+            <if test="title != null">
+                title = #{title,jdbcType=VARCHAR},
+            </if>
+            <if test="pic != null">
+                pic = #{pic,jdbcType=VARCHAR},
+            </if>
+            <if test="contentPic != null">
+                content_pic = #{contentPic,jdbcType=VARCHAR},
+            </if>
+            <if test="linkUrl != null">
+                link_url = #{linkUrl,jdbcType=VARCHAR},
+            </if>
+            <if test="description != null">
+                description = #{description,jdbcType=VARCHAR},
+            </if>
+            <if test="createtime != null">
+                createtime = #{createtime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="clickNum != null">
+                click_num = #{clickNum,jdbcType=INTEGER},
+            </if>
+            <if test="enable != null">
+                `enable` = #{enable,jdbcType=TINYINT},
+            </if>
+            <if test="sort != null">
+                sort = #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="isnative != null">
+                isnative = #{isnative,jdbcType=INTEGER},
+            </if>
+            <if test="type != null">
+                `type` = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="tag != null">
+                tag = #{tag,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<style>
+    .introduction3-border p, span {
+        font-size: 16px !important;
+        line-height: 30px;
+        color: #333;
+    }
+</style>
+
+<!--产品详情三级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--当前位置 start-->
+    <div class="site-container">
+        <span class="site-container-header"><i class="fa fa-home"></i>当前位置：</span>
+        <span class="site-container-content">农技<i class="fa fa-angle-right"></i>农业专家<i class="fa fa-angle-right"></i>专家简介</span>
+    </div>
+    <!--当前位置 end-->
+
+    <!--三级内容背景 start-->
+    <div class="secondlevel-container-bg">
+        <div class="width1160">
+            <!--产品详情内容 start-->
+            <div class="attribute-company3-border clearfix" style="padding-left: 220px;">
+                <div class="Bigbmp" style="width: 200px;"><img style="object-fit: cover; width: 180px; border-radius: 5px;" th:src="${model.photo}" onerror="this.src='/images/photo.jpg'"></div>
+                <h4 style="height: 50px;">[[${model.name}]]</h4>
+                <div class="incharge" style="line-height: 40px;">职称：<span>[[${model.tectitle}]]</span></div>
+                <div class="phone" style="line-height: 40px;">联系电话：<span>[[${model.telephone}]]</span></div>
+                <div class="phone" style="line-height: 40px;">工作单位：<span>[[${model.workunit}]]</span></div>
+                <div class="dress" style="line-height: 40px;">主要产业：<span>[[${model.boardindustry eq null ? '暂无' : model.boardindustry}]]</span></div>
+            </div>
+            <!--产品详情内容 end-->
+            <!--三级标题 start-->
+            <div class="title-thirdtext-container">
+                <h4>专家介绍</h4>
+            </div>
+            <!--三级标题 end-->
+            <!--详细介绍 start-->
+            <div class="company3-details-border clearfix">
+            [(${model.description eq '' ? '暂无' : model.description})]
+            </div>
+        </div>
+    </div>
+    <!--三级内容背景 end-->
+</div>
+<!--产品详情三级页面 end-->
+
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

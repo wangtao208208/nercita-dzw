@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<form class="layui-form form-80" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <input id="pic" name="pic" type="hidden" th:value="${model.pic}"/>
+    <input id="typeid" name="typeid" type="hidden" th:value="${typeid eq null ? model.typeid : typeid}"/>
+    <input id="video" name="videourl" type="hidden" th:value="${model.videourl}"/>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">标题</label>
+        <div class="layui-input-block">
+            <input id="title" name="title" th:value="${model.title}" type="text" class="layui-input" placeholder="请输入标题" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">类型</label>
+        <div class="layui-input-block">
+            <select name="xzqhcode">
+                <option value="99" th:selected="${model.xzqhcode eq '99'}">全国</option>
+                <option value="44" th:selected="${model.xzqhcode eq '44'}">广东</option>
+                <option value="4402" th:selected="${model.xzqhcode eq '4402'}">韶关</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">来源</label>
+        <div class="layui-input-block">
+            <input id="sourcename" name="sourcename" th:value="${model.sourcename}" type="text" class="layui-input" placeholder="请输入来源" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">作者</label>
+        <div class="layui-input-block">
+            <input id="author"  name="author" th:value="${model.author}" type="text" class="layui-input" placeholder="请输入作者" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">发布日期</label>
+        <div class="layui-input-block">
+            <input id="createtime" name="createtime" th:value="${#dates.format(model.createtime, 'yyyy-MM-dd')}" type="text" class="layui-input datetime" placeholder="请选择日期" readonly="readonly" lay-verify="date"/>
+        </div>
+    </div>
+    <!--图片上传-->
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">封面图</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="img_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传图片</p>
+            </div>
+        </div>
+        <div class="layui-input-inline" th:if="${model.pic !=null and model.pic !=''}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" th:src="${model.pic}" onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+        <div class="layui-input-inline" th:if="${model.pic ==null or model.pic ==''}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+    </div>
+    <!--视频上传-->
+
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">内容</label>
+        <div class="layui-input-block">
+            <textarea id="content" name="content" class="layui-textarea layui-hide" lay-verify="content"/>[[${model.content}]]</textarea>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/baseinfosStandard/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+</body>
+</html>

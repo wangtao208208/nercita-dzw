@@ -1,0 +1,620 @@
+.clearfix:after {content: "";display: table;clear: both;font-size: 0;height: 0;}
+.clearit:after {content: "";display: table;clear: both;font-size: 0;height: 0;}
+
+.width1160{ margin: 0 auto; width:1200px;  }
+
+
+/* 图片鼠标上移动放大css 20200804 */
+@keyframes scaleDraw{  /*定义关键帧、scaleDrew是需要绑定到选择器的关键帧名称*/
+    0%{
+        transform: scale(1);  /*开始为原始大小*/
+    }
+    25%{
+        transform: scale(1.05); /*放大1.1倍*/
+    }
+    50%{
+        transform: scale(1);
+    }
+    75%{
+        transform: scale(1.05);
+    }
+}
+.Bigbmp {overflow: hidden;}
+.Bigbmp img:hover {overflow: hidden;
+    animation: scaleDraw 1.5s ease-in-out infinite;
+}
+
+
+
+/* 实用技术 二级列表页面css 20200803 */
+.bodytwo-container-bg{background-color: #f7f9fc; padding:15px;}
+.secondlevel-container-bg{background-color: #fff; padding:15px;}
+
+.site-container{margin:5px auto 10px auto;width: 1200px; height: 30px; overflow: hidden;}
+.site-container .site-container-header{font-size: 16px; color:#666;}
+.site-container .site-container-content{font-size: 16px; color:#333;}
+.site-container i{font-size: 16px; color:#666; margin:0 8px;}
+.fa-home{font-size: 18px; color:#00b558 !important;}
+.title-secondlevel-container{margin:15px auto;width: 1160px; height: 40px; overflow: hidden;}
+.title-secondlevel-container-header{font-size: 24px; color:#333;}
+.title-secondlevel-container-content{padding-left: 25px; font-size: 14px; color:#666;}
+
+.technical-container{margin:15px auto 0 auto;width: 1160px; }
+.technical-container ul li{ padding: 15px 10px; margin:0 1% 20px 1%; width:46%; float: left; border-radius:10px; background-color: #f9f9f9;box-shadow: 0px 0px 5px #c2c2c2;}
+.technical-container ul li .publisher{ height: 20px; margin-bottom: 10px; font-size: 14px; }
+.technical-container ul li .publisher span{color: #333;}
+.technical-container ul li .publisher b{padding-left:25px; color: #666; font-weight: normal;}
+.technical-container ul li h4{font-size: 18px; font-weight: bold; color: #333; line-height: 30px; margin-bottom: 10px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.technical-container ul li h4 img{padding-right: 8px; width:18px; line-height: 30px; vertical-align: middle}
+.technical-container ul li p{ margin-bottom: 10px; font-size: 14px; color:#666; height: 40px; line-height: 20px; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 2;overflow: hidden;}
+.technical-container ul li .identification{ height: 24px; font-size: 14px;}
+.technical-container ul li .identification .carefullychosen{float: left;margin-right: 15px; width:76px; height: 22px; border:1px solid #ff751a; border-radius: 5px; color:#ff751a; text-align: center; line-height: 22px;}
+.technical-container ul li .identification .browse{float: left; margin-right: 15px; color:#666;}
+
+/* 分页开始 */
+.paging{height:33px; line-height:33px; margin:15px auto; width:800px;}
+.paging-nr2{text-align:center; height: 33px;line-height: 33px;}
+.paging-nr2 ul li{font-size:14px; color:#666; display:inline; padding:10px 20px; margin:0 5px; line-height: 14px; background: #fff; border:1px solid #d9d9d9;-moz-border-radius:2px; -webkit-border-radius: 2px; border-radius:2px;}
+.paging-nr2 ul li a{color:#666;cursor: pointer;}
+.paging-nr2 ul li a:hover{ text-decoration:underline;}
+.paging-nr2 ul li.current{font-size:16px; color:#fff; background: #00c657; border:1px solid #00c657;}
+.paging-nr2 ul li.current a{font-size:16px; color:#fff;}
+.paging-nr2 ul li:hover{font-size:16px; color:#fff; background: #00c657; border:1px solid #00c657;}
+.paging-nr2 ul li:hover a{font-size:16px; color:#fff;}
+/* 分页结束 */
+
+
+/* 资讯 样式 20200803 */
+.information_box{ margin:20px auto 45px auto; width:1200px;}
+.second_top_Bigbmp_box{ position: relative; width:100%; height: 288px;}
+.second_top_Bigbmp_bg01{ background:url("../images/banner01.png") no-repeat 0 0;}
+.second_top_Bigbmp_box .second_top_Bigbmp_content{ position: absolute; top:128px; left:687px; width:466px; height: 130px; padding:15px 30px 20px 30px; background:url("../images/icon12.png") no-repeat center 30px rgba(2,101,0,0.65); box-sizing: border-box; }
+.second_top_Bigbmp_box .second_top_Bigbmp_content h6{font-size: 18px; height: 38px; color:#fff; text-align:center;}
+.second_top_Bigbmp_box .second_top_Bigbmp_content p{font-size: 14px; line-height: 28px; height:90px; overflow: hidden; color:#fff;}
+.second_top_Bigbmp_box .second_top_Bigbmp_content2{ position: absolute; bottom:0; left:0; right: 0; height: 76px; padding:5px 120px 0 120px; background:url("../../images/home/icon12.png") no-repeat center 20px rgba(0,0,0,0.6); box-sizing: border-box; }
+.second_top_Bigbmp_box .second_top_Bigbmp_content2 h6{font-size: 18px; height: 34px; color:#fff; text-align:center;}
+.second_top_Bigbmp_box .second_top_Bigbmp_content2 p{font-size: 14px; line-height: 28px; height:90px; overflow: hidden; color:#fff; text-align: center;}
+
+.information_content_box1200{margin: 15px auto; width:1200px; background-color:#f7f9fc;}
+.leftsidebar{width: 199px; margin-right: 50px; background-color:#f7f9fc; padding-right:20px; display: block; float: left;}
+.leftsidebar li{width: 199px;height: 49px;line-height: 49px;color: #666666;font-size: 18px;display: flex;align-items: center; background: #ffffff;margin-bottom: 4px;padding:0px 34px;box-sizing: border-box;justify-content: space-between;cursor: pointer;}
+#About .sideBar{flex: 1}
+#About .sideBar{margin-bottom: 30px;}
+/*.bg_color{background:#00af5b !important;color:#fff !important;}*/
+.bg_color{background:#4cacff !important;color:#fff !important;}
+.leftsidebar li{transition: all .3s;}
+.leftsidebar li:hover{ background: #4cacff !important; color: #fff !important; margin-left:-10px;}
+
+.Agriculturalnews-content-border{ float: right; width: 920px; background: #fff; padding:0 20px; overflow: hidden;}
+.Agriculturalnews-content-ul ul{margin-bottom: 20px;}
+.Agriculturalnews-content-ul ul li{width:100%; padding-bottom: 15px; margin-top: 20px; border-bottom: 1px dashed #ddd; clear: both; height: 116px;}
+.Agriculturalnews-content-ul ul li .Bigbmp{ float:left; margin-right: 30px; width:174px; height: 116px; overflow: hidden;}
+.Agriculturalnews-content-ul ul li .Bigbmp img{width:100%; height: 100%;}
+.Agriculturalnews-content-ul ul li .right-body{ float:left; width:716px; height: 116px; overflow: hidden;}
+.Agriculturalnews-content-ul ul li h4{ font-size: 18px; height: 24px; padding-bottom:10px; color:#333; font-weight: bold; }
+.Agriculturalnews-content-ul ul li p{ font-size: 14px;line-height: 24px; height: 48px;color:#666; margin-bottom:10px; overflow: hidden;}
+.Agriculturalnews-content-ul ul li p a{color:#ff751a;}
+.Agriculturalnews-content-ul ul li p a:hover{color:#ff751a; font-weight: bold;}
+.Agriculturalnews-content-ul ul li .time{ font-size: 14px;height: 24px;color:#666; }
+
+/* 农技小一级 主要模块css 20200804 */
+
+.agrtechnology-body-bg{background-color: #f7f9fc;}
+.agrtechnology-border{margin:0px auto; padding:15px 0; width:1200px; background: #fff;}
+
+.agrtech-LiveClass-border{margin:0 auto 40px auto; width:1160px;}
+.agrtech-title{padding-top: 12px; margin-bottom: 20px; height: 42px; width: 100%; clear: both;}
+.agrtech-title h4{ float: left; width: 80%; font-size: 24px; line-height: 42px; color: #333; font-weight: 500;}
+.agrtech-title h4 i:before{ display: block;  float: left; margin-right:20px; width:42px; height: 42px; content: "";}
+.agrtech-title h4 i.title-icon01:before{background:url("../images/nongji01.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon02:before{background:url("../images/nongji02.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon03:before{background:url("../images/nongji03.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon04:before{background:url("../images/nongji04.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon05:before{background:url("../images/nongji05.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon06:before{background:url("../images/nongji06.png") no-repeat center center;}
+.title-more01{ float: left; width: 20%; padding-top: 10px; line-height: 22px; text-align: right; font-size: 18px;}
+.title-more01 a{ font-size: 16px; color: #666;}
+.title-more01 a:hover{color: #36ac51; padding-right: 1px;}
+
+.agrtech-content-border{ width: 100%; height: 385px; }
+.agrtech-content-left{ float: left; width:658px; height: 385px; margin-right: 20px; }
+.agrtech-content-right{ float: left; width:482px; height: 385px; }
+
+.agrtech-living-content-border{ width:100%; position: relative;}
+.agrtech-living-content-border .Bigbmp img{ width:708px; height: 385px; object-fit:cover;}
+.agrtech-living-content-border .videoplay{position: absolute; top:50%; left: 50%;margin-left:-45px;margin-top:-45px;}
+.agrtech-living-content-border .videoplay img{width:90px; height: 90px}
+.agrtech-living-content-border .living{position: absolute; top:0px; left: 0px; padding-left: 36px; width:80px; height: 42px; line-height: 42px; font-size: 16px; color: #fff; background:url("../images/nongji-icon02.png") no-repeat 13px center #ff751a; border-bottom-right-radius:20px; }
+.agrtech-living-content-border h4{width:100%; height: 40px; line-height: 30px; font-size: 22px; color:#333; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agrtech-living-content-border .speaker{ margin-bottom: 15px; width:100%; line-height: 24px; font-size: 16px; color:#666;}
+.agrtech-living-content-border .speaker span:nth-child(1){margin-right: 15px;}
+
+
+.agrtech-title02{padding-top: 15px; margin-bottom: 15px; height: 20px; width: 100%; clear: both;}
+.agrtech-title02 h4{ float: left; width: 80%; font-size:16px; font-weight: bold; line-height:20px; color: #00c657;}
+.agrtech-title02 h4 i:before{ display: block;  float: left; margin-right:10px; width:22px; height: 20px;background:url("../images/nongji01.png") no-repeat center center; content: "";}
+.agrtech-title02 h4 i.title02-icon01:before{background:url("../images/nongji-icon03.png") no-repeat center center;}
+.title02-more01{ float: left; width: 20%; text-align: right; font-size: 12px; color: #999;}
+.title02-more01 a{ color: #999;}
+.title02-more01 a:hover{color: #36ac51; font-weight: bold; padding-right: 1px;}
+
+.agrtech-livelist-content-border{width: 100%; clear: both;}
+.agrtech-livelist-content-border ul li{ position: relative; float: left; width: 231px; height: 185px; margin-bottom: 15px; margin-right: 20px; }
+.agrtech-livelist-content-border ul li:nth-child(2n){margin-right: 0; }
+.agrtech-livelist-content-border ul li .Bigbmp img{ width:100%; height: 135px; object-fit:cover;}
+.agrtech-livelist-content-border ul li .videoplay{position: absolute;left: 50%;margin-left:-18px;top:50px;}
+.agrtech-livelist-content-border ul li .videoplay img{width:36px; height: 36px}
+.agrtech-livelist-content-border ul li h4{width:100%; height: 24px; line-height: 24px; font-size: 14px; color:#333; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agrtech-livelist-content-border ul li .speaker{ width:100%; line-height: 24px; font-size: 12px; color:#666;}
+.agrtech-livelist-content-border ul li .speaker span:nth-child(1){margin-right: 20px;}
+
+.agrtech-secLine-border{width:100%; margin-bottom: 10px;}
+.agrtech-qanda-border{float: left; width:580px; margin:0 15px;}
+.agrtech-agrsituation-border{float: left; width:580px; overflow: hidden;}
+
+.qanda-content-nav ul{margin-bottom: 15px; width: 100%; height: 32px; margin-bottom: 20px;}
+.qanda-content-nav ul li a{ float: left; display: block; width:80px; font-size: 20px; color: #666; text-align: center; line-height: 32px; margin: 0 10px; background: #f7f9fc; border-radius: 32px; }
+.qanda-content-nav ul li.current a{color: #fff; font-weight: bold; background: #ff751a;}
+.qanda-content-nav ul li a:hover{color: #fff; font-weight: bold; background: #ff751a;}
+
+.qanda-content-border ul{width:100%;}
+.qanda-content-border ul li{width:100%; padding:10px 20px; box-sizing: border-box; height:76px; margin-bottom: 20px; background: #f7f9fc; border-radius: 20px; }
+.qanda-content-border ul li:hover{background: #ff00;}
+.qanda-content-border ul li .question{height: 24px; line-height: 24px; background:url("../images/nongji-icon09.png") no-repeat left center; padding-left: 34px; margin-bottom: 6px;}
+.qanda-content-border ul li span{ display:inline-block; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.qanda-content-border ul li .content{max-width: 80%; color:#333; font-size: 16px; font-weight: bold;}
+.qanda-content-border ul li .content a{ color:#333;}
+.qanda-content-border ul li a:hover{ color:#ff751a;}
+.qanda-content-border ul li .bmp{ background:url("../images/nongji-icon04.png") no-repeat left center; padding-left:20px; color:#666; font-size: 16px;}
+.qanda-content-border ul li .bmp a{ color:#666;}
+.qanda-content-border ul li .author{height: 24px; line-height: 24px; font-size: 14px;}
+.qanda-content-border ul li .smallbmp img{height: 24px; width:24px; margin-right: 10px; border-radius: 24px;}
+.qanda-content-border ul li .name{width: 50px; color: #666; margin-right: 10px;}
+.qanda-content-border ul li .dress{width: 245px;  color: #666; margin-right: 10px;}
+.qanda-content-border ul li .likes{width: 30px; color: #666; background:url("../images/nongji-icon05.png") no-repeat left center; padding-left:20px;}
+.qanda-content-border ul li .browse{width: 30px; color: #666;background:url("../images/nongji-icon06.png") no-repeat left center; padding-left:20px;}
+.qanda-content-border ul li .talks{width: 30px; color: #666; background:url("../images/nongji-icon07.png") no-repeat left center; padding-left:20px;}
+
+.agrsituation-content-border ul li{width:100%; padding:20px; box-sizing: border-box; height:110px; margin-bottom: 20px; background: #f7f9fc; border-radius: 20px; }
+.agrsituation-content-border ul li .Bigbmp{float: left; width:160px; height: 80px; margin-right: 20px;}
+.agrsituation-content-border ul li h4{float: left; width:345px; height: 24px; font-size: 16px; color: #333; font-weight: bold; display:inline-block; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agrsituation-content-border ul li h4 span{color: #ff751a; font-weight:normal;}
+.agrsituation-content-border ul li h4 a{ color: #333; font-weight: bold;}
+.agrsituation-content-border ul li p{float: left; width:345px; height: 40px; line-height: 20px; font-size: 14px; color: #666; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 2;overflow: hidden;}
+.agrsituation-content-border ul li .dress{float: left; width:265px; line-height: 24px; font-size: 14px; color: #666; display:inline-block; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agrsituation-content-border ul li .time{float: left; width:80px; line-height: 24px; font-size: 14px; color: #666; display:inline-block; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.dailyrecord-content-border{height: 450px;}
+.dailyrecord-content-left{ float: left; width: 375px; height: 450px; margin-right: 10px; position: relative;}
+.dailyrecord-content-right{ float: left; width: 681px; height: 450px;}
+
+.dailyrecord-content-left img{ width: 100%; height: 320px; z-index: 1;object-fit: cover;
+    box-shadow: 0px 0px 10px #878787;border-radius: 5px;}
+.dailyrecord-content-left span{  width:100%; line-height: 32px;font-size: 16px; color:#666; text-align: left; overflow: hidden;}
+.dailyrecord-content-left .title{width:100%; line-height: 28px; margin-top:8px;font-size: 16px; color:#333;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2; }
+.dailyrecord-content-right ul li{ float: left; width:32%; height: 131px; margin-right: 2%; margin-bottom: 12px; position: relative; }
+.dailyrecord-content-right ul li:nth-child(3n){margin-right:0; }
+.dailyrecord-content-right ul li .Bigbmp img{ width: 100%; height: 131px; z-index: 1;}
+.dailyrecord-content-right ul li .videoplay{position: absolute; top:50%; left: 50%;margin-left:-18px;margin-top:-18px; }
+.dailyrecord-content-right ul li .videoplay img{width:36px; height: 36px}
+.dailyrecord-content-right ul li .h4-bg{position: absolute; bottom: 0; left: 0; right: 0; height:18px; padding: 9px; background: rgba(0,0,0,0.5);}
+.dailyrecord-content-right ul li h4{ float:left; width:75%; line-height: 18px; font-size: 14px; color:#fff; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dailyrecord-content-right ul li span{ float:left; width:25%; line-height: 18px;font-size: 14px; color:#fff; text-align: right; overflow: hidden;}
+
+.agrlecturehall-content-border ul li{ float: left; width:24.25%; margin-right: 1%; height: 210px; margin-bottom: 20px; position: relative; cursor: pointer}
+.agrlecturehall-content-border ul li:nth-child(4n){ margin-right:0;}
+.agrlecturehall-content-border ul li .Bigbmp img{ width:100%; height: 141px;object-fit: cover; box-shadow: 0px 0px 10px #878787;border-radius: 5px;}
+.agrlecturehall-content-border ul li .videoplay{position: absolute; top:62px; left: 50%;margin-left:-18px; }
+.agrlecturehall-content-border ul li .videoplay img{width:36px; height: 36px}
+.agrlecturehall-content-border ul li h4{ float:left; margin: 10px auto; width:100%; line-height: 24px; font-size: 16px; color:#333; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agrlecturehall-content-border ul li .time{ float:left; width:40%; margin-right: 10%; line-height: 24px;font-size: 14px; color:#666;overflow: hidden;}
+.agrlecturehall-content-border ul li .browse{ float:left; width:50%;line-height: 24px;font-size: 14px; color:#666; text-align: right; overflow: hidden;}
+
+/* 培训课堂 二级列表页面css 20200804 */
+.agrlecturehall-news-border{ margin: 0 auto; width:1160px; }
+.agrlecturehall-news-left{float: left; width:49%; margin-right: 2%; position: relative;}
+.agrlecturehall-news-right{float: left; width:49%;}
+
+.agrlecturehall-news-left .Bigbmp img{ width:100%; height: 371px; z-index: 1;border-top-left-radius:10px;border-top-right-radius:10px;}
+.agrlecturehall-news-left .videoplay{position: absolute; top:158px; left: 50%;margin-left:-27px; }
+.agrlecturehall-news-left .videoplay img{width:54px; height: 54px}
+.agrlecturehall-news-left h4{ float:left; margin: 10px auto; width:100%; line-height: 24px; font-size: 18px; font-weight: bold; color:#333; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agrlecturehall-news-left .time{ float:left; width:40%; margin-right: 10%; line-height: 24px;font-size: 14px; color:#666;overflow: hidden;}
+.agrlecturehall-news-left .browse{ float:left; width:50%;line-height: 24px;font-size: 14px; color:#666; text-align: right; overflow: hidden;}
+
+.agrlecturehall-news-right ul li{ float: left; width:48%; margin-right: 4%; height: 210px; background: #f7f9fc; border-radius: 10px; margin-bottom: 20px; position: relative;}
+.agrlecturehall-news-right ul li:nth-child(2n){ margin-right:0;}
+.agrlecturehall-news-right ul li .Bigbmp img{ width:100%; height: 141px; z-index: 1;border-top-left-radius:10px;border-top-right-radius:10px;}
+.agrlecturehall-news-right ul li .videoplay{position: absolute; top:52px; left: 50%;margin-left:-18px; }
+.agrlecturehall-news-right ul li .videoplay img{width:36px; height: 36px}
+.agrlecturehall-news-right ul li h4{ float:left; margin: 10px auto; width:100%; line-height: 24px; font-size: 16px; color:#333; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agrlecturehall-news-right ul li .time{ float:left; width:40%; margin-right: 10%; line-height: 24px;font-size: 14px; color:#666;overflow: hidden;}
+.agrlecturehall-news-right ul li .browse{ float:left; width:50%;line-height: 24px;font-size: 14px; color:#666; text-align: right; overflow: hidden;}
+
+/* 公司名录 二级列表页面css 20200804 */
+.companylist2-content-border{ margin: 0 auto; width:1160px; }
+
+.companylist2-content-border ul li{ float: left; width:23.5%; margin-right: 2%; height: 340px; background: #f7f9fc; margin-bottom: 20px;box-shadow: 0px 0px 5px #cfcfcf; position: relative;}
+.companylist2-content-border ul li:nth-child(4n){ margin-right:0;}
+.companylist2-content-border ul li .Bigbmp img{ width:100%; height: 183px; z-index: 1;}
+.companylist2-content-border ul li h4{ float:left; margin:10px 2% 5px 2%; width:100%; line-height: 24px; font-size: 18px; color:#333; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.companylist2-content-border ul li .name{width:96%; padding:0 2%; line-height: 28px;font-size: 14px; color:#666; overflow: hidden;}
+.companylist2-content-border ul li .name span{ color:#333;}
+
+/* 清远名片 二级列表页面css 20200804 */
+.qingyuancard2-content-border{ margin: 0 auto; width:1160px; clear: both; }
+
+.qingyuancard2-content-border ul li{float: left;margin-bottom: 13px; position: relative;}
+.qingyuancard2-content-border ul li:nth-child(3n+1){ margin-right: 13px; }
+.qingyuancard2-content-border ul li h4{position: absolute; bottom: 0; left: 0; right: 0; height: 34px; padding-left: 15px; font-size: 18px; line-height: 24px; color: #fff;}
+.qingyuancard2-content-border ul li img{ border-radius: 10px; object-fit: cover; }
+.qingyuancard2-content-border ul li:nth-child(1) img{ width:690px; height: 433px; }
+.qingyuancard2-content-border ul li:nth-child(2) img{ width:457px; height: 210px; }
+.qingyuancard2-content-border ul li:nth-child(3) img{ width:457px; height: 210px; }
+.qingyuancard2-content-border ul li:nth-child(4) img{ width:310px; height: 623px; }
+.qingyuancard2-content-border ul li:nth-child(5) img{ width:837px; height: 304px; }
+.qingyuancard2-content-border ul li:nth-child(6) img{ width:837px; height: 304px; }
+
+/* 过渡背景色 */
+.gradient{background: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0.5), rgba(0,0,0,0));background-size: 200%;transition:
+        background-position .5s; }
+.gradient:hover {background-position: 100% 0;
+}
+
+/* 农情 二级列表页面css 20200805 */
+.agrsituation2-secondlevel-container{margin:15px auto;width: 100%; height: 40px; overflow: hidden; position: relative;}
+.agrsituation2-container-leftborder{float: left; width:850px; margin-right: 35px;}
+.agrsituation2-container-rightborder{float: left; width:275px; }
+
+.search-border{position: absolute; top: 0; right: 0; width:292px; height: 40px; border-radius: 12px; background: #ff751a; color: #fff; font-size: 16px; }
+.search-border a{ margin-left: 10px; color: #fff; }
+.search-border input{padding-left:27px; width:200px; height: 40px;border:0px; border-top-left-radius: 12px; border-bottom-left-radius: 12px; background:url("../images/nongji-icon10.png") no-repeat 5px center #f7f9fc; color:#999; }
+.agrsituation2-secondnav-border{ margin:20px auto; height: 38px; border-bottom: 1px solid #e8edfd; width:100%;}
+.agrsituation2-secondnav-border ul li{float: left;height: 37px; margin-right: 30px;font-size: 16px; color:#666;}
+.agrsituation2-secondnav-border ul li a{color:#666;}
+.agrsituation2-secondnav-border ul li.current{color: #00c657; border-bottom: 2px solid #00c657;}
+.agrsituation2-secondnav-border ul li.current a{color: #00c657; font-weight: bold;}
+.agrsituation2-secondnav-border ul li:hover{color: #00c657; border-bottom: 2px solid #00c657;}
+.agrsituation2-secondnav-border ul li:hover a{color: #00c657; font-weight: bold;}
+
+.agrsituation2-content-border ul li{width:100%; height: 133px; margin-bottom: 20px; background:#fff; position: relative;}
+.agrsituation2-content-border ul li .Bigbmp{float: left; width: 264px; height: 133px; margin-right: 20px;}
+.agrsituation2-content-border ul li .Bigbmp img{ width:100%; height: 133px; z-index: 1;}
+.agrsituation2-content-border ul li h4{ float:left; width:555px; line-height: 24px; font-size: 18px; color:#333; font-weight: bold; margin: 10px 0 15px 0; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agrsituation2-content-border ul li .name{width:100%; line-height: 22px;font-size: 14px; color:#999; overflow: hidden;}
+.agrsituation2-content-border ul li .name span{ color:#333;}
+.agrsituation2-content-border ul li p{float: left; width:555px; height: 40px; margin-bottom: 15px; line-height: 20px; font-size: 14px; color: #666; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 2;overflow: hidden;}
+.agrsituation2-content-border ul li p a{color: #3eb987;}
+.agrsituation2-content-border ul li .category{float: left; width:555px; height: 20px;line-height: 20px; font-size: 14px; color: #666; overflow: hidden;}
+.agrsituation2-content-border ul li .category span{margin-right: 20px;}
+.agrsituation2-content-border ul li .category span b{color: #3eb987;}
+.agrsituation2-content-border ul li .time{position: absolute; bottom: 0; left: 0; padding-left: 14px; width:250px; height: 32px; line-height: 32px; font-size: 16px; color: #fff; background: rgba(0,0,0,0.4);}
+
+.agrsituation2-sublime-border{width:100%; margin-bottom: 35px;}
+.agrsituation2-sublime-border a{display: block; width:100%; height: 60px; line-height: 60px; background: #ff7e1e; border-radius: 15px; font-size: 30px; color: #fff; font-weight: bold; text-align: center;}
+.agrsituation2-sublime-border a:hover{background: #34ab4f; color: #fff;}
+
+.agrsituation2-carechosen-border{width:100%;}
+.agrtech-title03{margin: 20px 0; height: 24px; width: 100%; clear: both;}
+.agrtech-title03 h4{ float: left; width: 80%; font-size: 24px; font-weight: bold; line-height: 24px; color: #00c657; font-weight: bold;}
+.agrtech-title03 h4 i:before{ display: block;  float: left; margin-right:20px; width:2px; height: 24px; content: ""; background: #00c657;}
+.title03-more01{ float: left; width: 20%; padding-top: 4px; line-height: 22px; text-align: right; font-size: 14px;}
+.title03-more01 a{ font-size: 14px; color: #666;}
+.title03-more01 a:hover{color: #36ac51; font-weight: bold; padding-right: 1px;}
+
+.agrsituation2-carechosen-content ul li{position: relative; width: 100%; min-height: 88px; max-height:198px; clear: both; padding-bottom: 24px; border-bottom: 1px solid #e8edfd; margin-bottom: 24px;}
+.agrsituation2-carechosen-content ul li.current {height:198px; }
+.agrsituation2-carechosen-content ul li .Bigbmp{float: left; width: 88px; height: 88px; margin-right: 20px;}
+.agrsituation2-carechosen-content ul li .Bigbmp img{ width:100%; height: 100%;}
+.agrsituation2-carechosen-content ul li p{float: left; width:160px; height: 76px; line-height: 24px; font-size: 14px; color: #666; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 3;overflow: hidden;}
+.agrsituation2-carechosen-content ul li.current .Bigbmp{float: left; width:100%; height:198px; margin-right: 20px;}
+.agrsituation2-carechosen-content ul li.current .Bigbmp img{ width:100%; height: 100%;}
+.agrsituation2-carechosen-content ul li.current  p{ position: absolute; left: 0; right: 0; width:100%; bottom:24px; height: 52px; background: rgba(0,0,0,0.5); line-height: 24px; font-size: 14px; color: #fff; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp:2;overflow: hidden;}
+
+/* 日志 二级列表页面css 20200805 */
+.dailyrecord2-content-border{width: 100%;}
+.dailyrecord2-content-border ul li{ float: left; height: 310px; width:24.2%; margin-right: 1%; background: #fafafa; position: relative; margin-bottom: 20px; }
+.dailyrecord2-content-border ul li:nth-child(4n){ margin-right:0;}
+.dailyrecord2-content-border ul li a{ display: block; height: 310px;box-shadow: 0px 0px 5px #cfcfcf; }
+.dailyrecord2-content-border ul li .Bigbmp{width: 100%; height: 193px;}
+.dailyrecord2-content-border ul li .Bigbmp img{ width:100%; height: 100%; object-fit:cover;}
+.dailyrecord2-content-border ul li .category{position: absolute; left: 10px;top:165px; line-height: 20px; font-size: 14px; color: #fff; width:100px;}
+.dailyrecord2-content-border ul li .time{position: absolute; right: 10px;top:165px; line-height: 20px; font-size: 14px; color: #fff; width:200px; text-align: right;}
+.dailyrecord2-content-border ul li a p{ margin: 5px auto 20px auto; width:96%; height: 50px; line-height: 24px; font-size: 14px; color: #333; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp:3;overflow: hidden;}
+.dailyrecord2-content-border ul li .smallbmp{ float: left; height: 32px; width:32px; margin:0  10px;}
+.dailyrecord2-content-border ul li .smallbmp img{height: 32px; width:32px;  border-radius: 32px;}
+.dailyrecord2-content-border ul li .name{ float: left; width:60px; line-height: 32px; font-size: 16px; color: #333; margin-right: 10px;}
+.dailyrecord2-content-border ul li .dress{ float: left; width: 140px; line-height: 32px; height: 32px; color: #666; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dailyrecord2-content-border ul li .videoplay{ position: absolute; top: 115px; right: 15px; width: 55px; height: 39px; line-height: 39px; border-radius: 40px; color: #fff; font-size: 16px; background:url("../images/nongji-icon11.png") no-repeat 15px center rgba(0,0,0,0.7); padding-left:40px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.dailyrecord2-carechosen-content ul li{position: relative; width: 100%; min-height: 88px; max-height:198px; clear: both; padding-bottom: 24px; border-bottom: 1px solid #e8edfd; margin-bottom: 24px;}
+.dailyrecord2-carechosen-content ul li.current {height:198px; }
+.dailyrecord2-carechosen-content ul li .Bigbmp{float: left; width: 88px; height: 88px; margin-right: 20px;}
+.dailyrecord2-carechosen-content ul li .Bigbmp img{ width:100%; height: 100%;}
+.dailyrecord2-carechosen-content ul li p{float: left; width:160px; margin-bottom: 20px; height: 48px; line-height: 24px; font-size: 14px; color: #666; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp:2;overflow: hidden;}
+.dailyrecord2-carechosen-content ul li .category{float: left; width:160px; line-height: 24px; font-size: 14px; color: #34ab4f;}
+.dailyrecord2-carechosen-content ul li .category label{color: #666;}
+.dailyrecord2-carechosen-content ul li.current .Bigbmp{float: left; width:100%; height:198px; margin-right: 20px;}
+.dailyrecord2-carechosen-content ul li.current .Bigbmp img{ width:100%; height: 198px;}
+.dailyrecord2-carechosen-content ul li.current  p{ position: absolute; left: 0; right: 0; width:100%; top:148px; height: 50px; background: rgba(0,0,0,0.5); line-height: 24px; font-size: 14px; color: #fff; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp:2;overflow: hidden;}
+.dailyrecord2-carechosen-content ul li.current .category{position: absolute; left: 0; top: 0; width:88px;height: 32px; line-height: 32px; font-size: 16px; color: #fff; font-weight: bold; padding-left: 12px; border-bottom-right-radius:32px; background: #34ab4f}
+.dailyrecord2-carechosen-content ul li.current .category label{display: none;}
+
+/* 市场行情 二级列表页面css 20200805 */
+.marketprice2-content-border{ margin: 20px auto; width:1160px; }
+.marketprice2-content-border table{ margin: 20px auto; width:100%; border-collapse: collapse;}
+.marketprice2-content-border thead tr{background: #4db98b;}
+.marketprice2-content-border thead tr th{ width:25%; height: 54px; font-size: 18px; color: #fff; text-align: center; vertical-align: middle;}
+.marketprice2-content-border tbody tr td{ width:25%; height: 54px; font-size: 16px; color: #333; text-align: center; vertical-align: middle;}
+.marketprice2-content-border tbody tr:hover{ background: #fffcb0;}
+.marketprice2-content-border tbody tr:nth-child(odd){background:#f4f4f4;}
+
+/* 清远优品 小一级页面css 20200805 */
+.agrtech-title h4 i.title-icon07:before{background:url("../images/nongji07.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon08:before{background:url("../images/nongji08.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon09:before{background:url("../images/nongji09.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon10:before{background:url("../images/nongji10.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon11:before{background:url("../images/nongji11.png") no-repeat center center;}
+.agrtech-title h4 i.title-icon12:before{background:url("../images/nongji12.png") no-repeat center center;}
+
+.excellent-category-border{ margin-bottom: 30px; width: 100%; height: 480px; clear: both; overflow: hidden;}
+.excellent-category-leftborder{ float: left; margin-right: 10px; width: 150px; height: 480px;}
+.excellent-category-rightborder{ float: left; width: 1040px; height: 480px;}
+
+.excellent-category-title{width:100%; padding: 15px 0; height: 30px; margin-bottom: 7px; background:url("../images/youpin/youpin001.png") no-repeat 25px center #00c657;}
+.excellent-category-title h4{ line-height: 30px; font-size: 20px; padding-left:60px; color: #fff; letter-spacing:1em;}
+.excellent-category-content ul li{padding:7px; line-height: 30px; margin-bottom: 5px; background: #fafafa; font-size: 20px; letter-spacing:1em; }
+.excellent-category-content ul li a{color:#333; font-size: 20px; letter-spacing:1em;}
+.excellent-category-content ul li i:before{display:inline-block;content:""; width:20px; height: 20px; margin: 0 18px 0 15px;}
+.excellent-category-content ul li i.cate-icon02:before{ background:url("../images/youpin/youpin002.png") no-repeat left center;}
+.excellent-category-content ul li i.cate-icon03:before{ background:url("../images/youpin/youpin003.png") no-repeat left center;}
+.excellent-category-content ul li i.cate-icon04:before{ background:url("../images/youpin/youpin004.png") no-repeat left center;}
+.excellent-category-content ul li i.cate-icon05:before{ background:url("../images/youpin/youpin005.png") no-repeat left center;}
+.excellent-category-content ul li i.cate-icon06:before{ background:url("../images/youpin/youpin006.png") no-repeat left center;}
+.excellent-category-content ul li i.cate-icon07:before{ background:url("../images/youpin/youpin007.png") no-repeat left center;}
+.excellent-category-content ul li i.cate-icon08:before{ background:url("../images/youpin/youpin008.png") no-repeat left center;}
+.excellent-category-content ul li i.cate-icon09:before{ background:url("../images/youpin/youpin009.png") no-repeat left center;}
+.excellent-category-content ul li a{color:#333; font-size: 20px; letter-spacing:1em;}
+.excellent-category-content ul li:hover{background-color: #00c74d; border-radius: 10px;}
+.excellent-category-content ul li:hover a{color: #fff}
+
+.excellent-recommend-border{margin:0 auto 10px auto; width:1160px;padding: 15px;}
+.excellent-recommend-content{width:1160px; height: 165px; overflow: hidden;}
+.excellent-recommend-content ul{width:1200px;}
+.excellent-recommend-content ul li{float:left; width:223px; height: 165px; margin-right: 12px; position: relative;}
+.excellent-recommend-content ul li img{float:left; width:223px; object-fit: cover; height: 165px; margin-right: 12px; position: relative;}
+.excellent-recommend-content ul li h4{position:absolute; left: 0; right: 0; bottom: 0; height: 40px; line-height: 50px; color: #fff; font-size: 16px; text-align: center; z-index: 10;background: linear-gradient(to top, rgba(0,198,87,1), rgba(0,198,87,0.5), rgba(0,198,87,0));background-size: 200%;transition:
+        background-position .5s; white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.excellent-recommend-content ul li h4:hover{background-position: 100% 0;
+}
+
+.excellent-transaction-contert ul li{float: left; width:22.75%; margin-right: 3%; height: 106px; margin-bottom: 35px; position: relative;}
+.excellent-transaction-contert ul li:nth-child(4n){margin-right:0;}
+.excellent-transaction-contert ul li:hover{background: #eefff6;}
+.excellent-transaction-contert ul li:hover h4{font-weight: bold; color:#009341;}
+.excellent-transaction-contert ul li h4{ width:100%; height: 30px; line-height: 30px; color: #333; font-size: 18px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.excellent-transaction-contert ul li .number{ margin-top: 30px; width:70%;height: 24px; line-height: 24px; color: #666; font-size: 14px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.excellent-transaction-contert ul li .time{ width:70%;height: 24px; line-height: 24px; color: #666; font-size: 14px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.excellent-transaction-contert ul li .Bigbmp{position: absolute; bottom: 0; right: 0; width: 84px; height: 73px; overflow: hidden;}
+.excellent-transaction-contert ul li .Bigbmp img{width: 100%; height: 100%}
+
+.propagate-banner-container{ margin-bottom: 30px; width:100%; }
+
+.fruits-content-left{float: left; width:200px; height: 298px; margin-right: 30px; }
+.fruits-content-left img{ width:200px; height: 298px;}
+.fruits-content-right{width:100%;}
+.fruits-content-right ul li{float: left; width:19%; margin-right: 1.2%; height: 298px; background: #fafafa;}
+.fruits-content-right ul li:nth-child(5n){margin-right:0;}
+.fruits-content-right ul li .Bigbmp{width:100%; height:201px; overflow: hidden;box-shadow:0px 0px 10px #cfcfcf;}
+.fruits-content-right ul li .Bigbmp img{ margin:0 auto; width: 231px; height: 100%; border-radius: 5px;}
+.fruits-content-right ul li h4{ margin:10px 0; width:100%; height: 30px; line-height: 30px; color: #333; font-size: 18px; text-align: center; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fruits-content-right ul li .price{ width:100%; height: 30px; line-height: 30px; color: #ff751a; font-size:24px; text-align: center; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* 交易圈 二级列表页面css 20200805 */
+.transactionq2-content-border{ margin:15px auto 30px auto; width: 1160px; }
+.transactionq2-content-border ul li{float: left; width:22.75%; margin-right: 3%; height: 106px; margin-bottom: 35px; position: relative;}
+.transactionq2-content-border ul li:nth-child(4n){margin-right:0;}
+.transactionq2-content-border ul li:hover{background: #eefff6;}
+.transactionq2-content-border ul li:hover h4{font-weight: bold; color:#009341;}
+.transactionq2-content-border ul li h4{ width:100%; height: 30px; line-height: 30px; color: #333; font-size: 18px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.transactionq2-content-border ul li .number{ margin-top: 30px; width:70%;height: 24px; line-height: 24px; color: #666; font-size: 14px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.transactionq2-content-border ul li .time{ width:70%;height: 24px; line-height: 24px; color: #666; font-size: 14px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.transactionq2-content-border ul li .Bigbmp{position: absolute; bottom: 0; right: 0; width: 84px; height: 73px; overflow: hidden;}
+.transactionq2-content-border ul li .Bigbmp img{width: 100%; height: 100%}
+
+/* 产品详情 三级详情页面css 20200805 */
+.title-thirdtext-container{ margin: 15px auto; width:100%; height: 50px; line-height: 50px; font-size: 30px; color:#000; font-weight: bold; }
+.title-thirdtext-container span{ width:33%; height: 50px; line-height: 50px; font-size: 16px; color:#666; float: left; display: block; font-weight: normal;}
+.attribute3-border{ position: relative; margin-bottom: 50px; padding-left:380px; height: 268px; clear: both;}
+.attribute3-border .Bigbmp{position: absolute;top:0; left: 0; width:348px; height: 268px; z-index: 1;}
+.attribute3-border .Bigbmp img{width:100%; height:100%; background: #000;}
+.attribute3-border .videoplay{position: absolute;top:140px; left:140px; width:68px; height:68px; z-index: 10;}
+.attribute3-border h4{ width:100%; max-height: 180px; line-height: 36px; color: #333; font-size: 24px; overflow: hidden; }
+.attribute3-border .price{ width:100%; color: #333; line-height: 40px; font-size:18px; }
+.attribute3-border label{color: #666666;}
+.attribute3-border .price span.price-new{color: #ff751a; font-size: 42px; line-height: 70px; margin-right: 10px;}
+.attribute3-border .price span.price-new-end{color: #ff751a; font-size: 28px; margin-right: 20px;}
+.attribute3-border .price span.price-old{color: #999; font-size: 28px;text-decoration:line-through;}
+.attribute3-border .buybutton{ position: absolute; left: 380px; bottom: 0; width: 180px; height: 48px; background: #ff751a; vertical-align:bottom;}
+.attribute3-border .buybutton a{ padding-left: 50px; width: 140px; line-height: 48px; font-size: 30px; font-weight: bold; color:#fff; background:url("../images/youpin/youpin-icon01.png") no-repeat 10px center #ff751a; }
+.attribute3-border .dress{ position: absolute; left: 580px; bottom: 0; width:560px; height: 48px; text-align: right; font-size: 24px; line-height: 48px; color: #666;  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.attribute3-border .dress b{color:#333;}
+.introduction3-border p{ line-height: 24px; font-size: 16px; color: #333; margin-bottom: 20px; text-align: justify; word-break: break-all;}
+.attribute3-img-border{ width: 480px; margin-bottom: 20px;}
+.attribute3-img-border img{ width: 480px;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 问答 二级列表页面css 20200807 */
+.search2-border{width:100%; padding: 20px;}
+.search2-title h4{font-size: 16px; color:#333; height: 24px; margin-bottom: 10px;}
+.search2-content{padding: 20px; border:1px solid #ebebeb;}
+.search2-content .search2-online{ position: relative; padding-left: 70px; padding-bottom: 10px; margin-bottom: 10px; min-height: 24px; border-bottom: 1px solid #ebebeb;}
+.search2-content .search2-online:last-child{padding-bottom: 0; margin-bottom: 0;border-bottom: 0 solid #ebebeb;}
+.search2-content .search2-online label{ position: absolute; left: 0; top: 0; font-size: 14px; line-height: 24px; width:70px; color:#666; text-align: justify; text-align-last: justify; }
+.search2-content .search2-online ul li{float: left; margin:0 10px; width:57px; text-align: center; font-size: 14px; line-height: 24px; margin-bottom: 10px; color:#333;}
+.search2-content .search2-online ul li a{ color:#333;}
+.search2-content .search2-online ul li a:hover{ color:#00c657; font-weight: bold;}
+.search2-content .search2-online ul li.current a{ color:#00c657;}
+
+.qanda2-content-border ul{width:100%;}
+.qanda2-content-border ul li{width:100%; padding:10px 20px; margin-bottom: 20px; background: #f7f9fc; border-radius: 10px; box-shadow: 0px 0px 10px #dddddd;}
+.qanda2-content-border ul li:hover{background: #ff00;}
+.qanda2-content-border ul li .question{height: 24px; line-height: 24px; margin-bottom: 6px;}
+.qanda2-content-border ul li .reply{height:30px; line-height: 30px; margin-bottom: 15px;}
+.qanda2-content-border ul li .reply .content{ font-weight: normal; }
+.qanda2-content-border ul li span{ display:inline-block; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.qanda2-content-border ul li .content{max-width: 100%; color:#333; font-size: 16px; font-weight: bold;}
+.qanda2-content-border ul li .content a{ color:#333;}
+.qanda2-content-border ul li .content a span{ color:#333!important; display: inline!important;}
+.qanda2-content-border ul li a:hover{ color:#ff751a;}
+.qanda2-content-border ul li .bmp{ background:url("../images/nongji-icon04.png") no-repeat left center; padding-left:20px; color:#666; font-size: 16px;}
+.qanda2-content-border ul li .bmp a{ color:#666;}
+.qanda2-content-border ul li .author{height: 24px; line-height: 24px; font-size: 14px;}
+.qanda2-content-border ul li .smallbmp img{height: 24px; width:24px; margin-right: 10px; border-radius: 24px;}
+.qanda2-content-border ul li .name{width: 80px; color: #666; margin-right: 10px;}
+.qanda2-content-border ul li .dress{width: 345px;  color: #666; margin-right: 10px;}
+.qanda2-content-border ul li .time{width: 345px;  color: #666; margin-right: 10px;}
+.qanda2-content-border ul li .likes{width: 60px; color: #666; background:url("../images/nongji-icon05.png") no-repeat left center; padding-left:20px;}
+.qanda2-content-border ul li .browse{width: 60px; color: #666;background:url("../images/nongji-icon06.png") no-repeat left center; padding-left:20px;}
+.qanda2-content-border ul li .talks{width: 60px; color: #666; background:url("../images/nongji-icon07.png") no-repeat left center; padding-left:20px;}
+.qanda2-content-border ul li .keyword{width:100%; margin-bottom: 15px;}
+.qanda2-content-border ul li .keyword span{display:inline-block; margin-right: 15px; height: 30px; line-height: 30px; padding:0 15px; font-size: 14px; color: #00c657; text-align: center; border:1px solid #dddddd; border-radius: 30px;}
+.qanda2-content-border ul li .Bigbmp{ margin: 15px; height:120px; overflow: hidden;}
+.qanda2-content-border ul li .Bigbmp a{margin-right: 15px; width:200px; height: 120px; overflow: hidden; display:inline-table;}
+.qanda2-content-border ul li .Bigbmp img{ width:200px; height: 120px; border-radius:5px; object-fit:cover}
+
+/* 直播课堂 二级列表页面css 20200807 */
+.liveclass2-secondlevel-container{margin:15px auto;width: 100%;}
+.liveclass2-container-leftborder{float: left; width:724px; margin-right: 15px; overflow: hidden;}
+.dailyrecord2-content-border{width:100%; }
+.liveclass2-container-rightborder{float: left; width:421px; overflow: hidden; }
+.liveclass2-record-border{width:100%; padding-top:6px;}
+
+.liveclass2-rightlist-content ul li{padding-right: 221px; height: 110px; margin-bottom: 15px; position: relative;}
+.liveclass2-rightlist-content ul li h4{float: flex; flex-direction: row;/* 默认值*/ align-items: flex-start;/* 默认值*/ justify-content: flex-start; width:100%; font-size: 18px; font-weight: bold; color:#333; line-height: 28px; height: 84px; margin-bottom: 9px; display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 3;overflow: hidden;}
+.liveclass2-rightlist-content ul li h4 .tar{ font-size: 16px; color:#fff; background: #00c657; line-height: 26px; padding:4px 10px; margin-right:10px; align-self: baseline; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; }
+.liveclass2-rightlist-content ul li .speaker{float: left; width:50%; font-size: 14px; color:#666; line-height: 24px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.liveclass2-rightlist-content ul li .involvement{float: left; width:50%; font-size: 14px; color:#666; line-height: 24px; text-align: right; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liveclass2-rightlist-content ul li .Bigbmp{position: absolute; right: 0; top: 0; width:206px; height: 110px; z-index: 1;}
+.liveclass2-rightlist-content ul li .Bigbmp img{width:100%; height: 100%;}
+.liveclass2-rightlist-content ul li .living{position: absolute; top:0px; left:215px; padding-left: 36px; width:80px; height: 42px; line-height: 42px; font-size: 16px; color: #fff; background:url("../images/nongji-icon02.png") no-repeat 13px center #ff751a; border-bottom-right-radius:20px;  z-index: 10;}
+
+.liveclass2-recordlist-content-border{width: 100%; clear: both;}
+.liveclass2-recordlist-content-border ul li{ position: relative; float: left; width: 23.5%; height: 224px; margin-bottom: 25px; margin-right: 2%; }
+.liveclass2-recordlist-content-border ul li:nth-child(4n){margin-right: 0; }
+.liveclass2-recordlist-content-border ul li .Bigbmp img{ width:100%; height: 163px;}
+.liveclass2-recordlist-content-border ul li .videoplay{position: absolute;left: 50%;margin-left:-18px;top:76px;}
+.liveclass2-recordlist-content-border ul li .videoplay img{width:36px; height: 36px}
+.liveclass2-recordlist-content-border ul li h4{width:100%; height: 30px; line-height: 30px; font-size: 16px; color:#333; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liveclass2-recordlist-content-border ul li .speaker{ width:100%; line-height: 24px; font-size: 14px; color:#666;}
+.liveclass2-recordlist-content-border ul li .speaker span:nth-child(1){margin-right: 20px;}
+
+
+/* 小视频 二级列表页面css 20200808 */
+.microvideo2-content-border{margin:0 auto; width: 1160px;}
+
+/** 瀑布流布局 */
+.masonry{
+    -moz-column-count:4; /* Firefox 列数*/
+    -webkit-column-count:4; /* Safari 和 Chrome 列数 */
+    column-count:4; /* 列数 */
+    -moz-column-gap: 15px;
+    -webkit-column-gap: 15px;
+    column-gap: 15px;
+    　　display:inline-block;
+}
+/** 行布局 */
+.masonry .column{ display: flex; flex-flow: column wrap; }
+.masonry .column .photo-wrapper{ padding: 0 15px 30px 0; box-sizing: border-box; position: relative;}
+.masonry .column .photo-wrapper .photo{ width: 100%; height:100%; }
+.masonry .column .photo-wrapper h4{font-size: 18px; line-height: 40px; width:100%;}
+.masonry .column .photo-wrapper .browse{float: left;width: 50%; font-size: 14px; margin-right: 15px; color:#666;}
+.masonry .column .photo-wrapper .time{float: left; font-size: 14px;color:#666;}
+.masonry .column .photo-wrapper .videoplay{ position: absolute; bottom: 105px; right:35px; width: 55px; height: 39px; line-height: 39px; border-radius: 40px; color: #fff; font-size: 16px; background:url("../images/nongji-icon11.png") no-repeat 15px center rgba(0,0,0,0.7); padding-left:40px; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* 直播课堂 三级列表页面css 20200808 */
+.text-living-header-bg{background: #2f3035; padding:10px 0; height: 42px;}
+.text-living-width{ margin:0 auto; width: 1730px;}
+.text-living-header-bg h3{ float: left; padding-left: 40px;  width:1198px; margin-right: 17px; background:url("../images/living/living-icon01.png") no-repeat left center;font-size: 24px; line-height: 42px; color: #fff;}
+.text-living-header-bg .login-user{ float: left; width:475px; font-size: 18px; line-height: 42px; color: #fff; text-align: right;}
+.text-living-header-bg .login-user span{ font-size: 18px; line-height: 42px; color: #fff; margin-left: 15px;}
+.text-living-header-bg .login-user img{width:42px; height: 42px; border-radius: 42px;}
+
+.text-living-state-border{ margin:25px auto 28px auto; width: 1730px; height: 42px;}
+.text-living-state-left{ float: left; width:1238px; margin-right: 17px; height: 42px;}
+.text-living-state-right{ float: left; width:475px;}
+.text-living-state-left div{ float: left; color: #fff; line-height: 24px; font-size: 18px; height: 24px; padding:9px 0; padding-left: 40px; margin-right: 25px;}
+.text-living-state-left .stating{ background:url("../images/living/living-icon02.png") no-repeat left center;}
+.text-living-state-left .time{ background:url("../images/living/living-icon03.png") no-repeat left center;}
+.text-living-state-left .browse{ background:url("../images/living/living-icon04.png") no-repeat left center;}
+.text-living-state-right div{ float: right; height: 42px;}
+.text-living-state-right .addfollow{width:70px; line-height: 42px; color:#fff; background: #00c657; text-align: center; font-size: 18px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;}
+.text-living-state-right .browse{width:100px; line-height: 42px; color:#fff; font-size: 18px; border-top-left-radius: 10px; border-bottom-left-radius: 10px; background:url("../images/living/living-icon05.png") no-repeat left center #2f3035; padding-left: 30px;}
+.text-living-state-right .name{line-height: 42px; color:#fff; font-size: 18px; margin:0 30px 0 10px;}
+.text-living-state-right .smallphoto img{ padding-top: 5px; width:31px; height: 31px; border-radius: 31px; vertical-align: middle;}
+
+.text-living-content-border{ margin:0 auto 28px auto; width: 1730px; clear: both;}
+.text-living-content-left{ float: left; width:1238px; margin-right: 17px; height: 747px; overflow: hidden;}
+.text-living-content-right{ float: left; width:475px; height: 747px; background: #2f3035; border-radius: 5px; overflow: hidden;}
+
+.living-video{width: 100%; height:700px; overflow: hidden;}
+.living-video-end{ padding: 11px 35px; background: #2f3035;  border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; display: flex;/* 定义flex */ flex-direction: row;/* 默认值*/ align-items: flex-start;/* 默认值*/ justify-content: flex-start;/* 默认值*/}
+.living-video-end div{ padding-left:25px; margin-right: 40px; font-size: 18px; color:#97989a; }
+.living-video-end div a{ font-size: 18px; color:#97989a; }
+.living-video-end div a:hover{ color:#fff; }
+.living-video-end .share{ background:url("../images/living/living-icon06.png") no-repeat left center;}
+.living-video-end .phone{ background:url("../images/living/living-icon07.png") no-repeat left center;}
+.living-video-end .Officialaccoun{ background:url("../images/living/living-icon08.png") no-repeat left center;}
+
+.text-living-talking-h4{ width:100%; padding: 18px; height: 24px; font-size: 24px; color: #fff;letter-spacing:1em; text-align: center; border-bottom: 3px solid #00c657; margin-bottom: 5px;}
+.text-living-talking-content-border{padding: 0 30px; width:90%; height: 530px; overflow-x: hidden; overflow-y: auto;}
+.talking-content-gif{ margin:5px auto 30px auto; width:70%;font-size: 18px; text-align: center; line-height: 24px; height: 24px; color: #fff; background: #383940; border-radius: 10px; padding: 5px 15px; }
+.talking-content-gif b{color:#e4111e;}
+.talking-content-leftphoto{ margin:0 auto 30px auto; padding-left:46px;position: relative; box-sizing: border-box; }
+.talking-content-leftphoto .smallphoto{position: absolute; left: 0; top: 0; width:44px; height: 44px;}
+.talking-content-leftphoto .smallphoto img{ width:44px; height: 44px; border-radius:44px;}
+.talking-content-leftphoto .name{ line-height: 40px; font-size: 16px; color:#aeaeae;}
+.talking-content-leftphoto .name label{ line-height: 40px; font-size: 16px; color:#fff; background: #1787fc; border-radius: 3px; padding: 5px; margin-right: 10px;}
+.talking-content-leftphoto .content p{ line-height: 24px; font-size: 18px; color:#fff;}
+.talking-content-leftphoto .content p b{color:#e4111e;}
+.text-living-talking-end-border{ margin: 15px auto; width:90%; }
+.text-living-talking-end-border textarea{ width: 100%; height:60px; background: #27282e; border-radius: 4px; border: 0; color:#aeaeae; font-size: 18px; line-height: 30px; }
+.sumitline{ margin: 10px auto 0 auto; width:100%; display: flex;flex-direction:row-reverse; height: 30px;}
+.sumitline .submit{ color:#fff; font-size: 18px; text-align: center; width:80px; height: 40px; line-height: 40px; background: #00c657; border-radius: 6px; margin-left: 15px; }
+.sumitline .submit a{ color:#fff; font-size: 18px; }
+.sumitline .submiticon{ width:24px; height: 24px; line-height: 40px; vertical-align: middle;}
+.sumitline .submiticon img{ width:24px; height: 24px;}
+
+/* 企业详情 三级详情页面css 20200811 */
+.attribute-company3-border{ position: relative; margin-bottom: 50px; padding-left:310px; height: 220px; clear: both;}
+.attribute-company3-border .Bigbmp{position: absolute;top:0; left: 0; width:280px; height: 208px; z-index: 1;}
+.attribute-company3-border .Bigbmp img{width:100%; height:100%; background: #000;}
+.attribute-company3-border h4{ width:100%; height: 90px; line-height: 36px; color: #333; font-size: 24px; overflow: hidden; }
+.attribute-company3-border .incharge{ width:70%; line-height: 30px; color: #666; font-size: 16px; overflow: hidden; }
+.attribute-company3-border .incharge b{color: #000; font-size: 16px;}
+.attribute-company3-border .phone{ width:70%; line-height: 30px; color: #666; font-size: 16px; overflow: hidden; }
+.attribute-company3-border .phone b{color: #000; font-size: 16px;}
+.attribute-company3-border .dress{ width:70%; line-height: 30px; color: #666; font-size: 16px; overflow: hidden; }
+.attribute-company3-border .erweima{ position: absolute; right: 0; bottom: 0; width:120px; height: 110px; text-align: center; font-size: 24px; color: #00c657;  }
+.attribute-company3-border .erweima img{ margin:0 auto; width:54px; height: 54px; text-align: center;}
+.attribute-company3-border .erweima p{ width:100%; line-height: 36px; text-align: center; font-size: 18px; color: #00c657;  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.company3-details-border p{ line-height: 24px; font-size: 16px; color: #333; text-indent: 2em; margin-bottom: 20px; text-align: justify; word-break: break-all;}
+.company3-details-border img{ width:60%!important; padding:0 20%}
+.company3-map-border h5{ line-height: 30px; font-size: 18px; color: #333;}

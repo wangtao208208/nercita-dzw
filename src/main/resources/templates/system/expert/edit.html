@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/inc :: header"></head>
+
+<body class="childrenBody">
+<form class="layui-form form-80" id="dataform">
+    <input id="id" name="id" type="hidden" th:value="${model.id}"/>
+    <input id="photo" name="photo" type="hidden" th:value="${model.photo}"/>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">姓名</label>
+        <div class="layui-input-block">
+            <input id="name" name="name" th:value="${model.name}" type="text" class="layui-input" placeholder="请输入专家姓名" lay-verify="required"/>
+        </div>
+    </div>
+
+    <!--图片上传-->
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">头像</label>
+        <div class="layui-input-inline uploadHeadImage">
+            <div class="layui-upload-drag" id="img_upload">
+                <i class="layui-icon"></i>
+                <p>点击此处上传头像</p>
+            </div>
+        </div>
+
+
+        <div class="layui-input-inline" th:if="${model.photo ne null and model.photo ne '' and  not #strings.contains(model.photo,'http')}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" th:src="@{'/profile/'+${model.photo}} " onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+        <div class="layui-input-inline" th:if="${model.photo ne null and model.photo ne '' and    #strings.contains(model.photo,'http')}">
+            <img id="img_logo" name="img_logo" style="height: 100px; border-radius: 5px;" th:src="@{${model.photo}} " onerror="this.onerror='';this.src='/images/notfound.png'"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">手机号码</label>
+        <div class="layui-input-block">
+            <input id="telephone" name="telephone" th:value="${model.telephone}" type="text" class="layui-input" placeholder="请输入手机号码" lay-verify="phone"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">职称</label>
+        <div class="layui-input-block">
+            <input id="tectitle" name="tectitle" th:value="${model.tectitle}" type="text" class="layui-input" placeholder="请输入职称" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs6">
+        <label class="layui-form-label">工作单位</label>
+        <div class="layui-input-block">
+            <input id="workunit" name="workunit" th:value="${model.workunit}" type="text" class="layui-input" placeholder="请输入工作单位" lay-verify="required"/>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12">
+        <label class="layui-form-label">专家简介</label>
+        <div class="layui-input-block">
+            <textarea id="description" name="description" class="layui-textarea layui-hide" lay-verify="description"/>[[${model.description}]]</textarea>
+        </div>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" style="text-align: center">
+        <button class="layui-btn" lay-submit="" lay-filter="subOK"><i class="fa fa-check"></i>确定</button>
+        <button type="reset" class="layui-btn layui-btn-danger"><i class="fa fa-refresh"></i>重置</button>
+    </div>
+</form>
+
+<script type="text/javascript" th:src="@{/layui/layui.js}"></script>
+<script type="text/javascript" th:src="@{/system/expert/edit.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head th:include="common/public :: header"></head>
+<body>
+<div th:include="common/public :: nav"></div>
+<!--资讯二级页面 start-->
+<div class="bodytwo-container-bg">
+    <!--二级内容 start-->
+    <div class="information_content_box1200" id="About">
+        <ul class="leftsidebar" style="margin-right: 0px;">
+            <li  onclick="renwu(5)"><span>农技人员</span><span class="fa fa-angle-right"></span></li>
+            <li th:class="bg_color"  onclick="renwu(6)"><span>农业专家</span><span class="fa fa-angle-right"></span></li>
+            <!--<li th:class="${typeid == 7 ? 'bg_color' : ''}" onclick="renwu(7)"><span>优质茶农</span><span class="fa fa-angle-right"></span></li>-->
+        </ul>
+        <div class="Agriculturalnews-content-border">
+            <div class="fruits-content-right">
+                <ul id="list" class="clearfix">
+
+                </ul>
+                <!--分页 start-->
+                <div id="change_page" style="text-align: center;float:none"></div>
+                <!--分页 end-->
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+    </div>
+    <!--二级内容 end-->
+
+</div>
+<script>
+    function renwu(typeid) {
+        if (typeid==5)
+            window.location.href = ctx + "baseinfos/renwu?typeid=" + typeid;
+        else
+            window.location.href = ctx + "agritech/expert";
+
+    }
+</script>
+
+
+<script type="text/javascript" th:src="@{/front/public.js}"></script>
+<script type="text/javascript" th:src="@{/front/agritech/expert.js?r={r}(r=${new java.util.Date().getTime()})}"></script>
+<div th:include="common/public :: foot" class="footer"></div>
+</body>
+             

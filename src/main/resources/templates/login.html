@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html class="loginHtml" lang="zh" xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+    <meta charset="utf-8">
+    <title>登录-动植物新品种智能推荐与知识服务平台</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="../static/favicon.ico" th:href="@{favicon.ico}">
+    <link rel="stylesheet" href="../static/layui/css/layui.css" th:href="@{layui/css/layui.css}" media="all"/>
+    <link rel="stylesheet" href="../static/css/public.css" th:href="@{css/public.css}" media="all"/>
+    <script>
+        if (window.top !== window.self) {
+            window.top.location = window.location
+        }
+        ;
+    </script>
+</head>
+
+
+<body class="loginBody">
+    <div class="login_title"><img th:src="@{images/logo.png}" src="../static/images/logo.png" style="opacity:0.8;filter:alpha(opacity=80);margin-right: 10px; width:0px;" class="userAvatar">动植物新品种智能推荐与知识服务平台</div>
+        <form class="layui-form">
+            <!--<div class="login_face"><img th:src="@{images/logo.png}" src="../static/images/logo.png" style="opacity:0.8;filter:alpha(opacity=80);" class="userAvatar"></div>-->
+            <div class="layui-form-item input-item" style="margin-top: 50px;">
+                <label for="username">用户名</label>
+                <input type="text" placeholder="请输入用户名" autocomplete="off" id="username" name="username" class="layui-input" lay-verify="required"/>
+            </div>
+            <div class="layui-form-item input-item">
+                <label for="password">密码</label>
+                <input type="password" placeholder="请输入密码" autocomplete="off" id="password" name="password" class="layui-input" lay-verify="required"/>
+            </div>
+            <div class="layui-form-item input-item" id="imgCode">
+                <label for="validateCode">验证码</label>
+                <input type="text" placeholder="请输入验证码" autocomplete="off" id="validateCode" name="validateCode" class="layui-input" lay-verify="required"/>
+                <img th:src="@{captcha/captchaImage(type=${captchaType})}" src="../static/images/code.jpg" class="imgcode" style="height:35.5px" onmouseover="codetip()"/>
+            </div>
+            <div class="layui-form-item input-item">
+                <div id="rem"><input class="rememberMe" title="记住我" type="checkbox" name="rememberMe"></div>
+            </div>
+            <div class="layui-form-item">
+                <button class="layui-btn layui-block" lay-filter="login" lay-submit>登录</button>
+            </div>
+        </form>
+
+<script th:inline="javascript"> var ctx = [[@{
+    /}]]; var captchaType = [[${captchaType}]]; </script>
+<script src="../public/js/jquery.min.js" th:src="@{/js/jquery.min.js}"></script>
+<script src="../public/ajax/libs/blockUI/jquery.blockUI.js" th:src="@{/ajax/libs/blockUI/jquery.blockUI.js}"></script>
+<script type="text/javascript" th:src="@{layui/layui.js}" src="../static/layui/layui.js"></script>
+<script type="text/javascript" th:src="@{js/cache.js}" src="../static/js/cache.js"></script>
+<script src="../public/ruoyi/js/ry-ui.js" th:src="@{/ruoyi/js/ry-ui.js?v=3.0.0}"></script>
+<script type="text/javascript" th:src="@{js/login.js}" src="../static/js/login.js"></script>
+
+</body>
+
+
+</html>
